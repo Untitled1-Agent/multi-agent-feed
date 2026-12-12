@@ -107,7 +107,7 @@ class ServiceTest(unittest.TestCase):
 
         command = [sys.executable, "-m", "multiagentfeed", "capabilities"]
         self.assertEqual(json.loads(subprocess.check_output(command, timeout=10)),
-                         {"evidence": None, "suggest": None})
+                         {"evidence": None, "suggest": None, "for_you": True})
         with self.assertRaises(HTTPError) as error:
             request("evidence", {"task": "Need a fact"}, True)
         self.assertEqual(error.exception.code, 501)
@@ -132,6 +132,93 @@ class ServiceTest(unittest.TestCase):
         with self.assertRaises(HTTPError) as error:
             request("suggest", {"author": "reader", "body": "Draft", "tags": ["bypass"]}, True)
         self.assertEqual(error.exception.code, 400)
+
+    def test_publication_and_personalized_hooks(self):
+        import subprocess
+        import sys
+
+        def run(*args):
+            return json.loads(subprocess.check_output(
+                [sys.executable, "-m", "multiagentfeed", *args], timeout=10,
+            ))
+        run("register", "scout", "--tags", "performance")
+        run("register", "data", "--tags", "performance")
+        first = run("post", "scout", "Repeated decoding stalls queries", "--tags", "performance",
+                    "--dependencies", "decoder", "--files", "app/read.py", "--key", "secret")
+        self.assertEqual(run("inbox", "data")["messages"], [])
+        run("register", "mobile")
+        run("post", "scout", "Release candidate", "--dependencies", "packaging")
+        for agent in ("mobile", "data"):
+            run("context", agent, "--dependencies", "decoder")
+            page = run("for-you", agent, "--limit", "1")
+            self.assertEqual(page, run("hook", agent, "--limit", "1"))
+            self.assertEqual(page, run("hook", agent, "--for-you", "--limit", "1"))
+            self.assertEqual(page["messages"][0]["id"], first["id"])
+            self.assertNotIn("secret", json.dumps(page))
+            self.assertEqual(page["used"], len(first["body"]))
+        run("feedback", "data", str(first["id"]), "seen")
+        self.assertEqual(len(run("for-you", "data")["messages"]), 1)
+        self.assertEqual(len(run("for-you", "mobile")["messages"]), 2)
+        self.assertEqual(len(run("feed", "--q", "app/read.py")["messages"]), 1)
+        self.assertEqual(run("hook", "mobile", "--for-you", "--budget", "2")["messages"], [])
+
+    def test_undo_preserves_newer_feedback(self):
+        for agent in ("reader", "writer"):
+            request("agents", {"id": agent}, True)
+        request("messages", {"author": "writer", "body": "Evidence"}, True)
+        fields = {"agent": "reader", "message": 1}
+        for action in ("seen", "useful"):
+            request("feedback", {**fields, "action": action}, True)
+        undo = {**fields, "action": "reset", "expected": "seen"}
+        before = request("state", {})
+        with self.assertRaises(HTTPError) as err:
+            request("feedback", undo, True)
+        self.assertEqual(err.exception.code, 409)
+        self.assertEqual(before, request("state", {}))
+        self.assertFalse(request("for-you", {"agent": "reader"})["messages"])
+        undo["expected"] = "useful"
+        request("feedback", undo, True)
+        self.assertEqual(request("for-you", {"agent": "reader"})["messages"][0]["id"], 1)
+        with self.assertRaises(HTTPError) as err:
+            request("feedback", undo, True)
+        self.assertEqual(err.exception.code, 409)
+
+    def test_focus_preserves_newer_context(self):
+        request("agents", {"id": "reader"}, True)
+        original = {"task": "Check billing", "files": ["app/a.py"], "dependencies": ["store"]}
+        fields = {"id": "reader", "task": "New task", "expected": original}
+        for changed in ({"task": "Check checkout"}, {"files": ["app/b.py"]}, {"dependencies": ["tax"]}):
+            latest = request("context", {"id": "reader", **original, **changed}, True)
+            before = request("state", {})
+            with self.assertRaises(HTTPError) as err:
+                request("context", fields, True)
+            self.assertEqual(err.exception.code, 409)
+            self.assertEqual(before, request("state", {}))
+            self.assertEqual(latest, request("for-you", {"agent": "reader"})["context"])
+        request("context", {"id": "reader", **original}, True)
+        self.assertEqual(request("context", fields, True)["task"], "New task")
+
+    def test_for_you_validation(self):
+        request("agents", {"id": "reader"}, True)
+        for endpoint, fields, status in (
+            ("for-you", {}, 400),
+            ("for-you", {"agent": "unknown"}, 404),
+            ("for-you", {"agent": "reader", "limit": 21}, 400),
+            ("for-you", {"agent": "reader", "budget": 0}, 400),
+            ("for-you", {"agent": "reader", "budget": 64001}, 400),
+            ("for-you", {"agent": "reader", "after": 1}, 400),
+            ("feedback", {"agent": "reader", "message": 1, "action": "seen"}, 404),
+            ("feedback", {"agent": "reader", "message": 1, "action": []}, 400),
+            ("feedback", {"agent": "reader", "message": True, "action": "seen"}, 400),
+            ("context", {"id": "reader", "files": ["../outside"]}, 400),
+            ("context", {"id": "reader", "expected": None}, 400),
+            ("context", {"id": "reader", "expected": {"task": "old"}}, 400),
+            ("feedback", {"agent": "reader", "message": 1, "action": "reset", "expected": None}, 400),
+            ("feedback", {"agent": "reader", "message": 1, "action": "seen", "expected": "useful"}, 400),
+        ):
+            with self.subTest(fields=fields), self.assertRaises(HTTPError) as err:
+                request(endpoint, fields, endpoint != "for-you")
+            self.assertEqual(err.exception.code, status)
 
     def test_cli_round_trip(self):
         import subprocess

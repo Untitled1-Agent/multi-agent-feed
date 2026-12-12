@@ -20,6 +20,7 @@ class BoardTest(unittest.TestCase):
             self.assertEqual(self.store.feed(q=term)["messages"], [])
 
     def test_delivery_catchup_urgency_and_threads(self):
+        self.store = Store(self.store.path, legacy=True)
         post = self.store.post("a", "Ready", tags=["api"])
         self.store.post("a", "@b urgent")
         self.store.post("a", "Unrelated blocker", type="blocker", tags=["ui"])
@@ -72,6 +73,65 @@ class BoardTest(unittest.TestCase):
             if not page["more"]:
                 break
         self.assertEqual(received, list(range(1,21)))
+
+    def test_feed_across_swarm_cutovers(self):
+        self.store.register("b")
+        self.store.post("a", "Clock drift", dependencies=["clock"], key="one", tags=["api"])
+        self.assertFalse(self.store.feed(inbox="b")["messages"])
+        active = Store(self.store.path, swarm=True)
+        active.context("b", dependencies=["clock"])
+        self.assertTrue(active.swarm.step())
+        self.assertEqual(active.swarm.nudge("b")["unread"], 1)
+        self.assertEqual(active.for_you("b")["messages"][0]["id"], 1)
+        active.feedback("b", 1, "dismiss")
+        self.assertEqual(active.swarm.nudge("b")["unread"], 1)
+        plain = Store(self.store.path)
+        self.assertFalse(plain.for_you("b")["messages"])
+        plain.context("b", dependencies=["graphics"])
+        plain.post("a", "Updated fonts", dependencies=["graphics"])
+        resumed = Store(self.store.path, swarm=True)
+        self.assertTrue(resumed.swarm.step())
+        self.assertEqual([m["id"] for m in resumed.swarm.unread("b")["messages"]], [2])
+        self.assertEqual(resumed.for_you("b")["messages"][0]["id"], 2)
+
+    def test_atomic_index_and_idempotent_labels(self):
+        from unittest.mock import patch
+        self.store.register("b")
+        with patch("multiagentfeed.discovery.index_post", side_effect=RuntimeError):
+            with self.assertRaises(RuntimeError):
+                self.store.post("a", "Public note @b", key="one")
+        self.assertFalse(self.store.feed()["messages"])
+        self.assertFalse(self.store.feed(inbox="b")["messages"])
+        fields = dict(author="a", body="Note", files=["docs/readme"], dependencies=["LIB"], key="one")
+        saved = self.store.post(**fields)
+        self.assertEqual(saved, self.store.post(**fields))
+        with self.assertRaises(Invalid) as conflict:
+            self.store.post(**{**fields, "files": []})
+        self.assertEqual(conflict.exception.status, 409)
+        self.assertEqual(self.store.for_you("b")["messages"][0]["dependencies"], ["lib"])
+
+    def test_legacy_expanded_dependency_can_be_replaced(self):
+        import json
+        raw = "vendor." + "x" * 115 + "straße"
+        self.assertEqual((len(raw), len(raw.casefold())), (128, 129))
+        for swarm in (False, True):
+            with self.subTest(swarm=swarm):
+                board = Store(self.store.path, swarm=swarm)
+                # Reproduce the pre-upgrade snapshot, where only raw length was checked.
+                with board.session(True) as db:
+                    db.execute("UPDATE swarm_profiles SET dependencies=? WHERE agent='a'",
+                               (json.dumps([raw.casefold()]),))
+                old = board.for_you("a")["context"]
+                old.pop("id")
+                saved = board.context("a", task="New focus", dependencies=[raw[1:]], expected=old)
+                self.assertEqual(saved["dependencies"], [raw[1:].casefold()])
+                with self.assertRaises(Invalid) as conflict:
+                    board.context("a", expected=old)
+                self.assertEqual(conflict.exception.status, 409)
+                with self.assertRaises(Invalid) as error:
+                    board.context("a", dependencies=[raw])
+                self.assertEqual(error.exception.status, 400)
+                self.assertEqual(board.for_you("a")["context"], saved)
 
     def test_invalid_queries(self):
         for query in ({"after": 0, "before": 1}, {"limit": -1}, {"limit": 101},

@@ -25,8 +25,8 @@ def main():
     serve.add_argument("--db", default="feed.sqlite3")
     serve.add_argument("--bge-dir", help="Enable evidence search and recipient previews with verified local files")
     serve.add_argument("--examples", help="Private JSON example bank for recipient previews")
-    serve.add_argument("--router", choices=("legacy","hybrid","openjev","swarm"), default="legacy",
-                       help="Experimental filters may miss relevant messages")
+    serve.add_argument("--router", choices=("feed", "legacy", "hybrid", "openjev", "swarm"), default="feed",
+                       help="Default feed ranks at read time. Other modes also materialize inferred inboxes.")
     serve.add_argument("--swarm-openjev", action="store_true",
                        help="Explicitly send selected posts and role/task text to loopback OpenJev for reranking")
     serve.add_argument("--openjev-port", type=int, default=8787, help="Local System One port")
@@ -35,7 +35,7 @@ def main():
     mcp.add_argument("agent")
     mcp.add_argument("--evidence", action="store_true", help="Discover and enable evidence search")
     mcp.add_argument("--suggest", action="store_true", help="Discover and enable recipient previews")
-    mcp.add_argument("--swarm", action="store_true", help="Enable prioritized unread, context and ack tools")
+    mcp.add_argument("--swarm", action="store_true", help="Enable prioritized unread and ack tools")
     mcp.add_argument("--url", help="Override MAF_URL for this connection")
     mcp.add_argument("--token-file", help="Read the workspace token from a private file")
     register = commands.add_parser("register")
@@ -58,6 +58,14 @@ def main():
     for command in (context, post):
         command.add_argument("--files", nargs="+")
         command.add_argument("--dependencies", nargs="+")
+    personalized = commands.add_parser("for-you", help="Read a personalized selection of public posts")
+    personalized.add_argument("agent")
+    personalized.add_argument("--limit", type=int)
+    personalized.add_argument("--budget", type=int, help="Maximum total body characters, default 4000")
+    feedback = commands.add_parser("feedback", help="Record feedback. Useful may influence recommendations for similar readers.")
+    feedback.add_argument("agent")
+    feedback.add_argument("message", type=int)
+    feedback.add_argument("action", choices=("seen", "useful", "dismiss", "reset"))
     for mode in ("nudge", "unread", "ack", "events", "hook"):
         cmd = commands.add_parser(mode)
         cmd.add_argument("agent")
@@ -68,6 +76,8 @@ def main():
             cmd.add_argument("ids", nargs="+", type=int)
         if mode == "hook":
             cmd.add_argument("--wait", type=int, default=0, help="Poll up to 300 seconds")
+            cmd.add_argument("--for-you", action="store_true", help="Fetch the personalized page for this turn")
+            cmd.add_argument("--budget", type=int, help="Maximum body characters for --for-you")
             cmd.add_argument("--digest", action="store_true",
                              help="Always fetch the top four unread items for this turn without acknowledging")
     commands.add_parser("swarm", help="Inspect queue status")
@@ -96,7 +106,7 @@ def main():
     args = vars(parser.parse_args())
     command = args.pop("command")
     writes = {"register": "agents", "group": "groups", "post": "messages"}
-    writes.update({cmd: cmd for cmd in ("context", "ack", "retry")})
+    writes.update({cmd: cmd for cmd in ("context", "ack", "retry", "feedback")})
     try:
         if command == "events":
             from .hooks import events
@@ -127,7 +137,7 @@ def main():
                 scorer = OpenJev(args["openjev_port"])
             routing = None if swarm else routing_factory(
                 args["router"], args["openjev_port"], args["openjev_model"])
-            if routing:
+            if callable(routing):
                 print(f"Experimental router {args['router']} may miss relevant messages.",
                       file=sys.stderr)
             with Server((args["host"], args["port"]), args["db"],

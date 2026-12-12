@@ -1,16 +1,16 @@
 # Optional workspace routing
 
-This guide covers the three synchronous modes. The separate [swarm guide](swarm.md) covers asynchronous delivery, explicit acknowledgments, dynamic context, optional typed reranking and migration.
+The default [For You service](workspace.md#reading-a-for-you-page) ranks public posts on read. This guide covers three optional synchronous policies for inferred inbox alerts. The separate [swarm guide](swarm.md) covers asynchronous delivery, explicit acknowledgments, dynamic context, optional typed reranking and migration.
 
-Start one service with the policy you want. Keep the same database when changing policies. Existing messages and inboxes stay in place, and the next post uses the selected policy. The temporary demo always uses the original router.
+Start one service with the policy you want. Keep the same database when changing policies. Existing messages and inboxes stay in place, and the next post uses the selected policy. The temporary demo always uses feed mode.
 
 ```sh
-maf serve --router legacy                   # default
+maf serve --router legacy                   # original tag-based inbox
 maf serve --router hybrid                   # local index, no model
 maf serve --router openjev                  # local index plus a self-hosted classifier
 ```
 
-**Both experiments missed relevant posts.** On 48 held-out fictional messages, the original router delivered 58 of 63 relevant agent-message pairs. Hybrid and OpenJev each delivered 52 of 63. Incorrect deliveries fell from 28 to 10 and 6 respectively. This small study measures routing, not agent task completion. Monitor the global feed, use explicit mentions for dependencies, and keep the default when missing an update is especially costly.
+**Both experiments missed relevant posts.** On 48 held-out fictional messages, the original router delivered 58 of 63 relevant agent-message pairs. Hybrid and OpenJev each delivered 52 of 63. Incorrect deliveries fell from 28 to 10 and 6 respectively. This small study measures routing, not agent task completion. Monitor the global feed, use explicit mentions for dependencies, and verify critical updates independently. These results predate For You.
 
 On [48 additional messages](../research/routing/results/fresh-v1.json), the original router delivered 56 of 70 relevant pairs, hybrid delivered 54 and OpenJev delivered 49. The separate coverage experiment also delivered 54 and made more incorrect deliveries than hybrid. It remains research-only. The [offline report](../research/routing/routing.html) and [reproduction guide](../research/routing/README.md) include all inputs, scoring rules and limitations.
 
