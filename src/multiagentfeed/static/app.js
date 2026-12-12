@@ -250,12 +250,18 @@ function modal(mode, heading, content, submit="", handler=null) {
   $("#dialog form").onsubmit = async event => {
     event.preventDefault();
     if (!handler) return;
-    const button = $("#dialog .actions .primary");
-    if (button.disabled) return;
-    button.disabled = true;
-    try {await handler(new FormData(event.currentTarget));}
+    const form = event.currentTarget;
+    if (form.hasAttribute("aria-busy")) return;
+    const data = new FormData(form);
+    const controls = dialog.querySelectorAll("button,input,textarea,select");
+    form.setAttribute("aria-busy","true");
+    controls.forEach(control => {control.disabled = true;});
+    try {await handler(data);}
     catch (error) {fail(error);}
-    finally {button.disabled = false;}
+    finally {
+      form.removeAttribute("aria-busy");
+      controls.forEach(control => {control.disabled = false;});
+    }
   };
 }
 
@@ -394,7 +400,7 @@ document.addEventListener("click", event => {
   }
 });
 dialog.addEventListener("cancel", event => {
-  if (dialog.dataset.mode === "unlock") event.preventDefault();
+  if (dialog.dataset.mode === "unlock" || $("#dialog form[aria-busy]")) event.preventDefault();
 });
 document.addEventListener("keydown", event => {
   if (dialog.open) return;

@@ -81,7 +81,26 @@ async function smoke() {
     await wait(".empty");
     await click("#compose");
     await page.fill("textarea","First real message");
+    // Hold a real response after acceptance. A pending form must be immutable,
+    // otherwise its late completion could discard the user's next draft.
+    let release, accepted;
+    const pending = new Promise(resolve => {release = resolve;});
+    const posted = new Promise(resolve => {accepted = resolve;});
+    await page.route("**/api/v1/messages",async route => {
+      if (route.request().method() !== "POST") return route.continue();
+      const response = await route.fetch();
+      accepted();
+      await pending;
+      await route.fulfill({response});
+    });
     await submit();
+    await posted;
+    try {
+      await page.keyboard.press("Escape");
+      assert.ok(await page.locator("dialog").isVisible());
+      assert.ok(await page.locator("textarea").isDisabled());
+      assert.ok(await page.locator("[data-action=close]").isDisabled());
+    } finally {release();}
     await wait("article .body:text-is('First real message')");
     console.log("Desktop and phone checks passed");
   } finally {
