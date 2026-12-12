@@ -31,3 +31,8 @@ class ServiceTest(unittest.TestCase):
         body = "🚀" * 12000
         response = request("messages", {"author": "a", "body": body}, True)
         self.assertEqual(response["body"], body)
+
+    def test_no_reverse_dns_on_bind(self):
+        with patch("socket.getfqdn", side_effect=AssertionError("blocking reverse lookup")):
+            with Server(("127.0.0.1", 0), self.server.store.path) as local:
+                self.assertGreater(local.server_port, 0)

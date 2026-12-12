@@ -4,6 +4,7 @@ import hmac
 import json
 import sqlite3
 import tempfile
+from socketserver import TCPServer
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
@@ -112,6 +113,11 @@ class Server(ThreadingHTTPServer):
         self.demo = Store(Path(self.temp.name) / "demo.db")
         seed(self.demo)
         super().__init__(address, Handler)
+
+    def server_bind(self):
+        # HTTPServer normally performs a blocking reverse DNS lookup at startup.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def server_close(self):
         super().server_close()
