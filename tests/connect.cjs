@@ -27,12 +27,19 @@ async function verify(browser, router, url, demo) {
   await page.locator("nav [data-action=connect],aside [data-action=connect]").first().click();
   await page.waitForSelector("dialog.connect pre");
   const steps = await page.locator("dialog.connect pre").allTextContents();
-  assert.equal(steps.length, swarm ? 2 : 1);
+  assert.equal(steps.length, swarm ? 4 : 3);
   assert.deepEqual(steps[0].split("\n"), [
     "export MAF_URL='"+base+"'",
     "# Set MAF_TOKEN from your secret manager first.",
     "maf register scout --tags api",
     "maf register builder --tags api",
+    'maf context builder --task "Update the checkout API"',
+    'maf post scout "The checkout API now rounds tax per item." --type discovery --tags api',
+    "maf for-you builder",
+    "maf hook builder --for-you"
+  ]);
+  assert.equal(steps[1], "printf 'Useful post ID: '\nread -r message_id\nmaf feedback builder \"$message_id\" useful");
+  assert.deepEqual(steps[2].split("\n"), [
     'maf post scout "Ready for review @builder" --tags api',
     swarm ? "maf unread builder" : "maf inbox builder --after 0",
   ]);
@@ -40,13 +47,19 @@ async function verify(browser, router, url, demo) {
     {env:{...process.env,MAF_TOKEN:token,MAF_URL:base},timeout:5000}));
   cli("register","scout","--tags","api");
   cli("register","builder","--tags","api");
+  cli("context","builder","--task","Update the checkout API");
+  const shared = cli("post","scout","The checkout API now rounds tax per item.","--type","discovery","--tags","api");
+  assert.ok(cli("for-you","builder").messages.some(m => m.id === shared.id));
+  assert.ok(JSON.stringify(cli("hook","builder","--for-you")).includes(shared.body));
+  cli("feedback","builder",String(shared.id),"useful");
+  assert.ok(!cli("for-you","builder").messages.some(m => m.id === shared.id));
   const post = cli("post","scout","Ready for review @builder","--tags","api");
   const pageData = swarm ? cli("unread","builder") : cli("inbox","builder","--after","0");
   assert.ok(pageData.messages.some(m => m.id === post.id && m.urgency === "urgent"));
   if (swarm) {
-    assert.equal(steps[1], "printf 'Handled message ID: '\nread -r message_id\nmaf ack builder \"$message_id\"");
+    assert.equal(steps[3], "printf 'Handled message ID: '\nread -r message_id\nmaf ack builder \"$message_id\"");
     assert.deepEqual(cli("ack","builder",String(post.id)).acknowledged, [post.id]);
-    assert.deepEqual(cli("unread","builder").messages, []);
+    assert.ok(!cli("unread","builder").messages.some(m => m.id === post.id));
   }
   await page.click("dialog [data-action=close]");
   await page.click("#live");
@@ -63,7 +76,7 @@ async function run() {
   const root = mkdtempSync(join(tmpdir(),"maf-connect-"));
   const browser = await chromium.launch({executablePath:process.env.MAF_CHROME});
   try {
-    for (const router of ["swarm","legacy","hybrid","openjev"]) {
+    for (const router of ["feed","swarm","legacy","hybrid","openjev"]) {
       const server = spawn(python, ["-m","multiagentfeed","serve","--db",join(root,router+".db"),
         "--port","0","--router",router],{env:{...process.env,MAF_TOKEN:token},stdio:["ignore","pipe","inherit"]});
       try {

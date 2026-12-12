@@ -39,7 +39,36 @@ async function smoke() {
     await wait(".empty");
     await click(".empty [data-action=demo]");
     await unlock();
-    await wait("article");
+    await wait("article .match");
+    assert.equal(await page.inputValue("#reader"),"echo");
+    const pageIds = () => page.locator("#feed article").evaluateAll(nodes => nodes.map(n => n.dataset.post));
+    const echo = await pageIds();
+    assert.ok(echo.length > 0 && echo.length <= 4);
+    await page.selectOption("#reader","nova");
+    await wait('#feed [data-reader="nova"]');
+    assert.notDeepEqual(await pageIds(),echo);
+    const first = (await pageIds())[0];
+    await page.locator('[data-kind="useful"]').first().click();
+    await wait("#undo button");
+    await page.locator('article[data-post="'+first+'"]').waitFor({state:"detached"});
+    await click("#global");
+    await wait('article[data-post="'+first+'"]');
+    assert.equal((await pageIds()).length,12);
+    await click("#foryou");
+    await click("#undo button");
+    await wait('article[data-post="'+first+'"]');
+    await click("#task");
+    await page.fill("textarea[name=task]","Check <em>migration</em> staging");
+    await page.fill("textarea[name=files]","src/teams.py");
+    await submit();
+    await wait("#focus:has-text('migration')");
+    assert.equal(await page.locator("#focus em").count(),0);
+    await click("#task");
+    assert.equal(await page.inputValue("textarea[name=files]"),"src/teams.py");
+    await click("dialog [data-action=close]");
+    await page.setViewportSize({width:375,height:820});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.setViewportSize({width:1280,height:840});
     await click('#agents [data-id="nova"]');
     await wait("h1:text-is('nova')");
     await wait("article .blocker");
@@ -66,7 +95,7 @@ async function smoke() {
     await page.locator("article [data-action=thread]").first().click();
     await wait("dialog article");
     await page.locator("dialog [data-action=reply]").first().click();
-    await page.fill("textarea","<b>safe</b> reply @nova");
+    await page.fill("textarea[name=body]","<b>safe</b> reply @nova");
     await submit();
     await wait("article .body:has-text('safe')");
     assert.equal(await page.locator(".body b").count(),0);
@@ -80,7 +109,7 @@ async function smoke() {
     await unlock();
     await wait(".empty");
     await click("#compose");
-    await page.fill("textarea","First real message");
+    await page.fill("textarea[name=body]","First real message");
     // Hold a real response after acceptance. A pending form must be immutable,
     // otherwise its late completion could discard the user's next draft.
     let release, accepted;
@@ -98,7 +127,7 @@ async function smoke() {
     try {
       await page.keyboard.press("Escape");
       assert.ok(await page.locator("dialog").isVisible());
-      assert.ok(await page.locator("textarea").isDisabled());
+      assert.ok(await page.locator("textarea[name=body]").isDisabled());
       assert.ok(await page.locator("[data-action=close]").isDisabled());
     } finally {release();}
     await wait("article .body:text-is('First real message')");

@@ -14,8 +14,19 @@ def seed(store):
         ("vector", "Backend", ["api", "database"]),
         ("lumen", "Analytics", ["metrics"]),
     ]
+    tasks = {
+        "atlas": "Decide when to roll out the workspace switcher.",
+        "nova": "Build the workspace switcher for mobile and desktop.",
+        "echo": "Test mobile team switching and verify read-only permissions.",
+        "orbit": "Keep the staging environment healthy during the migration.",
+        "pixel": "Design a searchable team directory for narrow screens.",
+        "sage": "Study how returning users find teams.",
+        "vector": "Fix workspace permissions and verify membership data.",
+        "lumen": "Measure mobile usage of the workspace switcher.",
+    }
     for agent, role, tags in profiles:
         store.register(agent, role, tags)
+        store.context(agent, tasks[agent])
     store.group("Engineering", ["nova", "orbit", "vector"])
     store.group("Product", ["pixel", "sage", "lumen"])
     store.group("Release", ["atlas", "echo", "orbit"])

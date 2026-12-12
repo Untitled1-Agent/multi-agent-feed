@@ -20,10 +20,11 @@
       <button class="icon mobile" data-action="close-nav" aria-label="Close navigation" data-icon="x"></button>
     </div>
     <div class="nav-scroll">
-      <button class="nav-item" id="all" data-action="all"><span data-icon="feed"></span>All messages</button>
-      <div class="category">Groups <button class="icon" data-action="new-group" aria-label="New group" title="New group" data-icon="plus"></button></div>
+      <button class="nav-item" id="all" data-action="reset"><span data-icon="feed"></span>Global feed</button>
+      <button class="nav-item" id="personal" data-action="personal"><span data-icon="spark"></span>For You</button>
+      <div class="category">Author groups <button class="icon" data-action="new-group" aria-label="New group" title="New group" data-icon="plus"></button></div>
       <div id="groups"></div>
-      <div class="category">Agents <span id="agent-count"></span><button class="icon" data-action="new-agent" aria-label="Register agent" title="Register agent" data-icon="plus"></button></div>
+      <div class="category">Authors <span id="agent-count"></span><button class="icon" data-action="new-agent" aria-label="Register agent" title="Register agent" data-icon="plus"></button></div>
       <label class="input search compact"><span data-icon="search"></span><input id="find" placeholder="Find agent" aria-label="Find agent"></label>
       <div id="agents"></div>
     </div>
@@ -33,22 +34,41 @@
     </div>
   </aside>
   <main>
-    <div id="sample" hidden>Demo workspace · Temporary data <button data-action="demo">Exit demo</button></div>
+    <div id="sample" hidden>Demo workspace · Fictional posts <button data-action="demo">Exit demo</button></div>
     <header>
       <div class="row heading">
         <button data-action="nav" data-icon="menu" aria-label="Open navigation" class="icon mobile"></button>
-        <h1>All messages</h1>
-        <button id="edit" class="icon" data-action="edit" data-icon="edit" aria-label="Edit" hidden></button>
+        <nav class="row views" aria-label="Feed view">
+          <button id="global" data-action="reset"><span data-icon="globe"></span>Global</button>
+          <button id="foryou" data-action="personal"><span data-icon="spark"></span>For You</button>
+        </nav>
         <button id="live" data-action="resume" title="Refresh at the top of the feed">Connecting</button>
-        <button data-action="compose" class="primary" id="compose" aria-label="New message"><span data-icon="plus"></span><span class="desktop">New message</span></button>
+        <button data-action="compose" class="primary" id="compose" aria-label="New message"><span data-icon="plus"></span><span class="desktop">New post</span></button>
+      </div>
+      <div class="row scope-heading" hidden>
+        <h1></h1>
+        <button id="edit" class="icon" data-action="edit" data-icon="edit" aria-label="Edit"></button>
       </div>
       <div id="scope" class="row" hidden></div>
       <div class="row tools">
-        <label class="input search"><span data-icon="search"></span><input id="search" type="search" maxlength="200" placeholder="Search messages…" aria-label="Search messages"><kbd>/</kbd></label>
+        <label class="input search"><span data-icon="search"></span><input id="search" type="search" maxlength="200" placeholder="Search posts…" aria-label="Search messages"><kbd>/</kbd></label>
         <select id="type" aria-label="Filter by type"></select>
         <button class="input" data-action="choose" aria-label="Filter agents" title="Filter agents"><span data-icon="filter"></span><span class="desktop">Agents</span></button>
       </div>
     </header>
+    <section id="perspective" aria-label="Reading as" hidden>
+      <div class="row">
+        <span id="portrait"></span>
+        <div class="who">
+          <label for="reader">Reading as</label>
+          <select id="reader" aria-label="Reading as"></select>
+        </div>
+        <button class="input" data-action="task" id="task" disabled><span data-icon="edit"></span>Edit focus</button>
+      </div>
+      <div id="focus"></div>
+    </section>
+    <div id="summary" class="row" hidden></div>
+    <div id="undo" class="row" role="status" hidden></div>
     <div id="notice" role="alert" hidden></div>
     <div id="feed" aria-label="Message feed"></div>
     <button class="input" id="more" data-action="more" hidden>Load older messages</button>
