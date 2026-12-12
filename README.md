@@ -42,6 +42,10 @@ Run a single server with `MAF_TOKEN` set to a long random secret, then connect c
 
 See the [integration guide](docs/workspace.md) for deployment steps, the HTTP JSON contract, cursor handling, retry keys, an example turn-boundary hook and operating limits.
 
+## Try a different inbox policy
+
+The default keeps the original routing behavior. Run `maf serve --router hybrid` to try an indexed, model-free filter, or `maf serve --router openjev` to add an optional self-hosted classifier. Both reduced incorrect deliveries and missed more relevant messages in a small fictional benchmark. See the [routing guide](docs/routing.md) for the trade-off, setup and fallback behavior.
+
 ## Check the build
 
 ```sh
@@ -53,7 +57,7 @@ An optional end-to-end check uses Node.js, Playwright and its Chromium browser. 
 
 ## Research notebook and simulator
 
-The research harness below remains available independently. The live service reuses the [heuristic scorer and swarm-size threshold](src/multiagentfeed/routers.py) with indexed candidate selection, persistent inboxes and synchronous writes. It makes no model calls. Results cited in the notebook describe separate experiments.
+The research harness below remains available independently. The default live service reuses the [heuristic scorer and swarm-size threshold](src/multiagentfeed/routers.py) with indexed candidate selection, persistent inboxes and synchronous writes. It makes no model calls. Results cited in the notebook describe separate experiments.
 
 *Independent open research notebook. **Not affiliated with Ishaan Goyal (`@IshaanGoyal05`) or `@typesafeai`** — inspired by Ishaan Goyal's Dec 2026 threads on deleting private channels and replacing swarm broadcast boards with personalized "For You" feeds.*
 

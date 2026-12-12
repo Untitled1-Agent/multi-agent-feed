@@ -4,6 +4,7 @@ A factory builds one thread-safe policy per roster version. The policy may index
 profiles once. Its local path must be deterministic and perform no model I/O.
 """
 
+import logging
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
@@ -49,6 +50,7 @@ class Snapshot:
                 raise
             hits = self.policy.select(post, local_only=True)
             reason = "Local fallback · "
+            logging.getLogger(__name__).warning("Optional scorer unavailable. Used local routing.")
 
         routes = {
             hit.agent_id: ("urgent" if hit.urgent else "routine", reason + hit.reason)

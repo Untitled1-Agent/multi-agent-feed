@@ -42,9 +42,10 @@ class OpenJev:
 
 
 class Ranked:
-    def __init__(self, profiles, *, scorer=None):
+    def __init__(self, profiles, *, scorer=None, model="verdict-1.4"):
         self.index = ProfileIndex(profiles)
         self.scorer = scorer
+        self.model = model
 
     def select(self, post, *, local_only):
         if local_only or self.scorer is None:
@@ -62,7 +63,7 @@ class Ranked:
 
         people = [self.index.profiles[a] for a in ordinary]
         roles = [p.role.strip() or ", ".join(sorted(p.active_tags)) for p in people]
-        query = typed_v1.payload(post.body, roles)
+        query = typed_v1.payload(post.body, roles, self.model)
         result = self.scorer(query)
         if not isinstance(result, dict) or result.get("model") != query["model"]:
             raise Unavailable("Wrong OpenJev model")
@@ -80,11 +81,13 @@ class Ranked:
         ]
 
 
-def routing_factory(name, port=8787):
+def routing_factory(name, port=8787, model="verdict-1.4"):
     if name == "legacy":
         return None
     if name == "hybrid":
         return Ranked
     if name == "openjev":
-        return partial(Ranked, scorer=OpenJev(port))
+        if not model.strip():
+            raise ValueError("Provide the model alias served by OpenJev")
+        return partial(Ranked, scorer=OpenJev(port), model=model)
     raise ValueError("Unknown router")
