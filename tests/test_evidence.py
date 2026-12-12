@@ -93,6 +93,24 @@ class EvidenceTest(unittest.TestCase):
         cached.encode(["1"])
         self.assertEqual(encoder.encode.call_count, 2)
 
+    @unittest.skipUnless(importlib.util.find_spec("onnxruntime"), "Needs the semantic extra")
+    def test_turn_off_runtime_telemetry_before_session_creation(self):
+        from multiagentfeed.bge import FILES
+        from multiagentfeed.encoder import rt
+
+        calls = Mock()
+        self.enterContext(patch.object(rt, "disable_telemetry_events", calls.disable))
+        self.enterContext(patch.object(rt, "InferenceSession", calls.session))
+        self.enterContext(patch("multiagentfeed.encoder.Tokenizer"))
+        digest = self.enterContext(patch("multiagentfeed.encoder.hashlib.file_digest"))
+        digest.return_value.hexdigest.side_effect = FILES.values()
+        folder = self.path.parent
+        for name in FILES:
+            (folder / name).parent.mkdir(exist_ok=True)
+            (folder / name).touch()
+        load_encoder(folder)
+        self.assertEqual([c[0] for c in calls.mock_calls], ["disable", "session"])
+
     @unittest.skipUnless(os.getenv("MAF_TEST_BGE"), "Set MAF_TEST_BGE to a verified local model")
     def test_pinned_offline_encoder(self):
         with patch("socket.socket.connect", side_effect=AssertionError):

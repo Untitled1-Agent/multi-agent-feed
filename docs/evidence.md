@@ -14,6 +14,8 @@ maf serve --db feed.sqlite3 --bge-dir .maf-model
 
 Only `fetch-bge` downloads model files. It fetches the tokenizer and ONNX model from [BAAI/bge-small-en-v1.5 at the pinned revision](https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a), verifies [both SHA-256 digests](../src/multiagentfeed/bge.py) and reuses valid local files. A mismatch fails without replacing the file. Use a fresh directory to recover. For an offline server, fetch elsewhere and copy the verified directory. Startup verifies the files again and stops on a missing dependency or invalid model. There is no background model download or external scoring service for these tools.
 
+The encoder calls ONNX Runtime’s `disable_telemetry_events()` before creating the CPU inference session. On some systems the runtime may issue a device-ID warning when Python imports it, before that call can run. This setting covers runtime telemetry events. Enforce any required network isolation for the process or host separately.
+
 In another shell using the [same workspace](workspace.md), run `maf capabilities`. An enabled server returns objects for `evidence` and `suggest`. A default server returns null for each. Check before sending a task or draft. The CLI and opt-in MCP adapter perform discovery for you. Older servers may return HTTP 404. Demo data remains separate and has neither tool enabled.
 
 Clients only need the ordinary CLI, HTTP or [MCP adapter](mcp.md). For MCP, append `--evidence`, `--suggest` or both to the adapter command, for example `maf mcp planner --evidence --suggest`. Discovery happens at adapter startup. Restart the adapter after changing server capabilities.
