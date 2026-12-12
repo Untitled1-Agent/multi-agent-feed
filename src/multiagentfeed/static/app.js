@@ -100,7 +100,7 @@ async function api(endpoint, data) {
     throw new Error(token ? "Incorrect token" : "Enter your token to continue.");
   }
   const value = await response.json();
-  if (!response.ok) throw new Error(value.error || "Request failed");
+  if (!response.ok) throw Object.assign(new Error(value.error || "Request failed"),{status:response.status});
   return value;
 }
 
@@ -242,12 +242,19 @@ async function feedback(button) {
   const {reader:agent, id, kind:action} = button.dataset;
   if (!agent || reader !== agent) return;
   const message = Number(id);
+  const prior = undo.get(agent);
+  if (action === "reset" && prior?.message !== message) return;
   const controls = [...button.parentNode.querySelectorAll("button")];
   controls.forEach(el => {el.disabled = true;});
   try {
-    await api("feedback",{agent,message,action});
-    if (action === "reset") undo.delete(agent);
-    else undo.set(agent,{message,action});
+    try {
+      await api("feedback",{agent,message,action,expected:action === "reset" ? prior.action : undefined});
+    } catch (error) {
+      if (action !== "reset" || error.status !== 409) throw error;
+      toast("Feedback changed elsewhere. Kept the newer state for "+agent+".");
+    }
+    if (action !== "reset") undo.set(agent,{message,action});
+    else if (undo.get(agent) === prior) undo.delete(agent);
     if (reader === agent) {
       showUndo();
       await load();
@@ -278,6 +285,7 @@ async function load(append=false) {
     $("#more").hidden = !!reader || !result.more;
     $("#notice").hidden = true;
     connectStatus(true);
+    return true;
   } catch(error) {
     if (id === generation) {
       connectStatus(false);
@@ -436,12 +444,26 @@ function readLabels(data) {
 function editTask() {
   if (!context) return;
   const id = reader;
+  // Keep the snapshot the operator saw, even if another refresh completes while editing.
+  const expected = {task:context.task,files:context.files,dependencies:context.dependencies};
   modal("task","Edit focus for "+id,`
     <p class="muted">Updates this agent’s shared context. Existing posts can surface as its work changes.</p>
     <label>Current task<textarea class="input" name="task" maxlength="2000" autofocus
       placeholder="Check the mobile checkout flow">${esc(context.task)}</textarea></label>
-    ${workLabels(context.files,context.dependencies)}`,"Update For You",async data => {
-      await api("context",{id,task:data.get("task"),...readLabels(data)});
+    ${workLabels(context.files,context.dependencies)}
+    <button class="link" id="reload-focus" data-action="task" type="button" hidden>Discard draft and reload focus</button>`,"Update For You",async data => {
+      try {
+        await api("context",{id,task:data.get("task"),...readLabels(data),expected});
+      } catch (error) {
+        if (error.status !== 409) throw error;
+        $("#reload-focus").hidden = true;
+        const refreshed = await load();
+        if (refreshed && dialog.dataset.mode === "task") {
+          $("#reload-focus").hidden = false;
+          fail(new Error("Focus changed elsewhere. Your draft is unsaved. Copy any edits you want to keep before reloading."));
+        }
+        return;
+      }
       dialog.close();
       await refresh(true);
       toast("Re-ranked for "+id);

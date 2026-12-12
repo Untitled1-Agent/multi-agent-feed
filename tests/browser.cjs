@@ -57,7 +57,38 @@ async function smoke() {
     await click("#foryou");
     await click("#undo button");
     await wait('article[data-post="'+first+'"]');
+
+    // Another harness replaces this same reader's feedback while the UI still offers Undo.
+    const demoWrite = async (endpoint,data) => {
+      const result = await page.request.post(url+"/demo/api/v1/"+endpoint,{
+        headers:{Authorization:"Bearer "+token},data
+      });
+      assert.ok(result.ok(),await result.text());
+    };
+    await click('article[data-post="'+first+'"] [data-kind=seen]');
+    await wait("#undo button");
+    const mark = {agent:"nova",message:Number(first)};
+    await demoWrite("feedback",{...mark,action:"useful"});
+    await click("#live");
+    await click("#undo button");
+    await wait("#toast:has-text('Feedback changed elsewhere')");
+    assert.ok(await page.locator("#undo").isHidden());
+    // An atomic reset conditioned on Useful can succeed only if the stale Undo did not remove it.
+    await demoWrite("feedback",{...mark,action:"reset",expected:"useful"});
+
+    // Keep an unsaved draft while a harness updates the task, files and dependencies.
     await click("#task");
+    await page.fill("textarea[name=task]","My unsaved draft");
+    await demoWrite("context",{id:"nova",task:"External change",files:["src/current.py"],dependencies:["tax"]});
+    await submit();
+    await wait("dialog .error:has-text('Focus changed elsewhere')");
+    assert.equal(await page.inputValue("textarea[name=task]"),"My unsaved draft");
+    await click("#reload-focus");
+    assert.equal(await page.inputValue("textarea[name=task]"),"External change");
+    assert.equal(await page.inputValue("textarea[name=files]"),"src/current.py");
+    assert.equal(await page.inputValue("textarea[name=dependencies]"),"tax");
+    // Unrelated changes on the shared board must not veto an edit.
+    await demoWrite("messages",{author:"orbit",body:"Checking staging health."});
     await page.fill("textarea[name=task]","Check <em>migration</em> staging");
     await page.fill("textarea[name=files]","src/teams.py");
     await submit();
