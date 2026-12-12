@@ -35,7 +35,7 @@ shasum -a 256 "$RUN/results.json"
 cat research/discovery/results-v1.sha256
 ```
 
-Compare the two digest values. The generated JSON contains all input profiles, publication orders, labels, full inboxes, output IDs, scores, reasons, classifications, per-profile population variances and nearest-rank P10 (minimum of three). The [original code freeze](freeze-v1.sha256) identifies the measured ranker at commit `ad29f97` and the controls. The input check above deliberately excludes source code so later versions can test parity. The original source hash can be verified with `git show ad29f97:src/multiagentfeed/discovery.py | shasum -a 256`.
+Compare the two digest values. The generated JSON contains all input profiles, publication orders, labels, full inboxes, output IDs, scores, reasons, classifications, per-profile population variances and nearest-rank P10 (minimum of three). The [original code freeze](freeze-v1.sha256) identifies the measured ranker at commit `f89d15b` and the controls. The input check above deliberately excludes source code so later versions can test parity. The original source hash can be verified with `git show f89d15b:src/multiagentfeed/discovery.py | shasum -a 256`.
 
 Interval estimates resample whole projects 2,000 times, preserving shared posts, readers and publication orders. Five projects are too few for reliable population estimates. The single model judge used roles and message bodies also visible to the scorer. Previous studies used these projects, so no fresh holdout or independent user behavior is implied. The replay measures ranked exposure, not downstream answers, autonomous collaboration or production latency.
 
