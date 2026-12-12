@@ -25,6 +25,8 @@ Three development boards had 59 posts and 54 reader pages. For You filled 166 us
 
 ## Reproduce
 
+> This is the original experiment. After the [ranking update](../discovery-v2/README.md), run these commands from a checkout of `7306bfd` to reproduce the original digest. The new comparison also verifies this baseline.
+
 From the repository root with Python 3.11, use a fresh output directory.
 
 ```sh
