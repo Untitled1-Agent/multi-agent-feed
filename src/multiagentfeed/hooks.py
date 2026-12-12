@@ -10,8 +10,12 @@ from .store import identifier, string
 from .swarm import labels
 
 
-def poll(agent, *, urgent=False, limit=None, wait=0):
+def poll(agent, *, urgent=False, limit=None, wait=0, digest=False):
     """Wait for a due batch or an urgent item. Never advances a read marker."""
+    if digest:
+        if urgent or wait:
+            raise ValueError("--digest reads immediately and cannot be combined with --urgent or --wait")
+        return request("unread", {"agent": agent, "limit": 4 if limit is None else limit})
     deadline = time.monotonic() + wait
     while True:
         hint = request("nudge", {"agent": agent})

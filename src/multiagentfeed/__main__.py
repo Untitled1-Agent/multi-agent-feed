@@ -68,6 +68,8 @@ def main():
             cmd.add_argument("ids", nargs="+", type=int)
         if mode == "hook":
             cmd.add_argument("--wait", type=int, default=0, help="Poll up to 300 seconds")
+            cmd.add_argument("--digest", action="store_true",
+                             help="Always fetch the top four unread items for this turn without acknowledging")
     commands.add_parser("swarm", help="Inspect queue status")
     commands.add_parser("retry", help="Requeue failed swarm scoring jobs")
     commands.add_parser("state")

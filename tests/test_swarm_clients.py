@@ -63,6 +63,29 @@ class ClientTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.cli("unread", "buyer")["messages"], [])
         self.assertEqual(self.cli("retry"), {"retried": 0})
 
+    def test_turn_digest_opens_without_waiting_for_nudge_or_acknowledging(self):
+        for agent in ("reader", "writer"):
+            request("agents", {"id": agent}, True)
+        request("context", {"id": "reader", "files": ["src/orders.py"]}, True)
+        def post(body):
+            request("messages", {"author": "writer", "body": body, "files": ["src/orders.py"]}, True)
+            for _ in range(100):
+                if not request("swarm", {})["pending"]:
+                    return
+                time.sleep(.02)
+            self.fail("Queue did not drain")
+        post("first update")
+        self.assertFalse(self.cli("hook", "reader")["messages"])
+        digest = self.cli("hook", "reader", "--digest")
+        self.assertEqual([m["id"] for m in digest["messages"]], [1])
+        self.assertEqual(digest, self.cli("hook", "reader", "--digest"))
+        for i in range(4):
+            post(f"update {i}")
+        self.assertEqual(len(self.cli("hook", "reader", "--digest")["messages"]), 4)
+        self.assertEqual(self.cli("nudge", "reader")["unread"], 5)
+        self.cli("ack", "reader", "1")
+        self.assertEqual(self.cli("nudge", "reader")["unread"], 4)
+
     def test_bounded_coalescing_and_no_file_contents(self):
         events = queue.Queue()
         for i in range(10):
