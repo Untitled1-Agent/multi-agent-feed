@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 from multiagentfeed.client import request
 from multiagentfeed.hooks import batches, snapshot
-from multiagentfeed.server import Server
+from multiagentfeed.server import Handler, Server
 
 
 class ClientTest(unittest.IsolatedAsyncioTestCase):
@@ -96,6 +96,42 @@ class ClientTest(unittest.IsolatedAsyncioTestCase):
         for extra in ({"content": "private"}, {"files": ["../other"]}):
             with self.assertRaises(ValueError):
                 snapshot(json.dumps({"task": "", "files": [], "dependencies": [], **extra}))
+
+    @unittest.skipUnless(importlib.util.find_spec("mcp"), "Install the mcp extra for adapter tests")
+    async def test_hint_transport_failure_preserves_successful_write(self):
+        from mcp import Client
+        from mcp.client.stdio import StdioServerParameters
+
+        params = StdioServerParameters(command=sys.executable,
+                                       args=["-m", "multiagentfeed", "mcp", "writer", "--swarm"],
+                                       env={k: os.getenv(k, "") for k in ("PYTHONPATH", "MAF_URL", "MAF_TOKEN")})
+        self.server.store.register("writer")
+        dispatch = Handler.dispatch
+        posts = []
+
+        def intercept(handler):
+            if handler.path.startswith("/api/v1/nudge?"):
+                if len(posts) == 1:
+                    handler.send_response(200)
+                    handler.send_header("Content-Length", "200")
+                    handler.end_headers()
+                    handler.wfile.write(b"private incomplete response")
+                    handler.close_connection = True
+                    return
+                return handler.respond(200, b"[" * 2000 + b"0" + b"]" * 2000)
+            if handler.command == "POST":
+                posts.append(handler.path)
+            return dispatch(handler)
+
+        with patch.object(Handler, "dispatch", intercept):
+            async with Client(params, read_timeout_seconds=15) as client:
+                for i in (1, 2):
+                    result = await client.call_tool("post_message", {"body": "Ready", "key": str(i)})
+                    self.assertFalse(result.is_error, result.content)
+                    self.assertEqual(result.structured_content["id"], i)
+                    self.assertEqual(result.structured_content["nudge"], {"unavailable": True})
+                    self.assertNotIn("private", str(result.content))
+                    self.assertEqual(posts, ["/api/v1/messages"] * i)
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "Install the mcp extra for adapter tests")
     async def test_piggybacked_nudges_and_bound_identity(self):

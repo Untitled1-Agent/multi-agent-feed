@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any, Literal
 from urllib.error import HTTPError
@@ -30,7 +31,7 @@ async def call(endpoint, *, write=False, **fields):
             503: "The workspace is temporarily unavailable",
         }.get(error.code, "Request failed")
         raise ToolError(f"Feed HTTP {error.code}: {reason}") from None
-    except (OSError, ValueError):
+    except (HTTPException, OSError, ValueError, RecursionError):
         raise ToolError("Check the feed server and MAF_URL") from None
 
 
