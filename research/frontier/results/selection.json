@@ -1,0 +1,22 @@
+{
+  "C": 10,
+  "alpha": 0.1,
+  "comparator": "char",
+  "cuts": {
+    "bge100": 0.685,
+    "bge60": 0.735,
+    "bge75": 0.7,
+    "bge85": 0.675,
+    "bge90": 0.66,
+    "bge95": 0.66,
+    "five43_bge": 0.74,
+    "five43_tfidf": 0.32,
+    "five44_bge": 0.735,
+    "five44_tfidf": 0.35,
+    "five_bge": 0.735,
+    "five_tfidf": 0.38,
+    "full_bge": 0.75,
+    "full_tfidf": 0.305
+  },
+  "weight": 100
+}

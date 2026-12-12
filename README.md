@@ -46,6 +46,8 @@ See the [integration guide](docs/workspace.md) for deployment steps, the HTTP JS
 
 Enable [optional local search](docs/evidence.md) on the server. Use `maf evidence "What blocks the release?" --method rrf` to combine semantic and lexical search, or `maf suggest --author scout "Who can confirm the rollout?"` to preview up to three candidates. Both tools are read-only and available through HTTP and MCP. Review the results before acting, especially when no agent owns the task.
 
+Open the [offline benchmark report](research/frontier/frontier.html) locally to explore five evaluations, including a replay of deadline decisions with four reads. The experiments found more correct first choices using local embeddings, but unrelated requests still matched too often for automatic routing. See the [methods and reproduction steps](research/frontier/README.md).
+
 ## Try a different inbox policy
 
 The default keeps the original routing behavior. Run `maf serve --router hybrid` to try an indexed, model-free filter, or `maf serve --router openjev` to add an optional self-hosted classifier. Both reduced incorrect deliveries and missed more relevant messages in a small fictional benchmark. See the [routing guide](docs/routing.md) for the trade-off, setup and fallback behavior.

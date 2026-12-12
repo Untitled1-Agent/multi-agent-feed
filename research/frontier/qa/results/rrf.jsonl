@@ -1,0 +1,10 @@
+{"project":"orchard","method":"rrf","seconds":4.8102,"prompt_sha256":"decf6955dadb8b45242e8b9133bac8eb7e922594e230c50cb019beb1c3e76e25","response":"B","finish":"stop","prompt_tokens":231,"output_tokens":2}
+{"project":"lantern","method":"rrf","seconds":1.6665,"prompt_sha256":"54754903a297f3355946a7bf44123f7723cf34227e2c135e02fb4e98e9ab4738","response":"D","finish":"stop","prompt_tokens":221,"output_tokens":2}
+{"project":"atlas","method":"rrf","seconds":1.7763,"prompt_sha256":"b6b1b809ecd0ca36028ba16fd5d9f258c17c939d547fba1cab259eb83d455658","response":"D","finish":"stop","prompt_tokens":237,"output_tokens":2}
+{"project":"bay","method":"rrf","seconds":1.7447,"prompt_sha256":"d922b88b571f225825f2f888a3346d41c2af675ccb6d01678609e165644b2b9c","response":"B","finish":"stop","prompt_tokens":233,"output_tokens":2}
+{"project":"caption","method":"rrf","seconds":1.8206,"prompt_sha256":"50f380369bba2128defcaa1b5e4cfe54e71cc7893f55b77ee82319a35ac74f8f","response":"D","finish":"stop","prompt_tokens":230,"output_tokens":2}
+{"project":"canopy","method":"rrf","seconds":0.3437,"prompt_sha256":"24a47c9272b577bb2a4294b8b0c10779aee92f873fa7afc4e24ff3fbd849321f","response":"B","finish":"stop","prompt_tokens":233,"output_tokens":2}
+{"project":"pack","method":"rrf","seconds":1.6312,"prompt_sha256":"e2f3487ff44ea8ba7ba51bf613942c9daca2d56e6b8b3a30603e19e3b50e2f95","response":"D","finish":"stop","prompt_tokens":247,"output_tokens":2}
+{"project":"patch","method":"rrf","seconds":1.7486,"prompt_sha256":"b7a6a3d3e731a9e29bda0951606ee780d6b7afa83e36f973738d819597d8ad39","response":"D","finish":"stop","prompt_tokens":229,"output_tokens":2}
+{"project":"studio","method":"rrf","seconds":1.6942,"prompt_sha256":"f707ae2bdfb5d28463563b29436d84ebafe7eeb6efbd8c781cc19207e308a4c8","response":"B","finish":"stop","prompt_tokens":250,"output_tokens":2}
+{"project":"train","method":"rrf","seconds":1.3458,"prompt_sha256":"6d041001c0064c9f7160801ece7ed2bbe377d72d102b766a2418cf4666952dc4","response":"B","finish":"stop","prompt_tokens":255,"output_tokens":2}

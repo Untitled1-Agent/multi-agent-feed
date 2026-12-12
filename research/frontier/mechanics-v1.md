@@ -1,0 +1,7 @@
+# Mechanics lock
+
+After computing embeddings on training and development texts, before any scoring, add these deterministic details.
+
+* Synthetic IDs are r000, r001 and so on in ascending order of label text. Ties follow that ID, independent of order in the dataset files. No-hit rows tie all roles at zero in the forced lexical comparison. In a development tie choose the shipped hybrid score over character TF-IDF. The shipped thresholded hybrid also gets separate one and two reader metrics, including conditional accuracy and fraction of requests reaching any reader. Untagged unaddressed messages never match legacy.
+* All TF-IDF uses lowercase, sublinear term frequency, smoothed IDF and L2-normalized rows. In the labeled controls scale each of the word and character channels by sqrt(0.5) before concatenation. Fit vocabulary and IDF on only the allowed training inputs. Use LinearSVC with the default squared hinge loss, dual formulation and random_state 20261212. L2 normalize both prototype and ridge score vectors separately before their fixed equal blend.
+* For each ordinary lexical or dense prototype, use the same CLINC validation calibration test. Also show the distribution of top-one test differences against each lexical control. Inspect exact duplicates after freeze. No interval or estimate permits changing the setting. Official A and B are single-receiver proxies. Fan-out two appears separately as an operating diagnostic without a second chance to pass the decision gate.
