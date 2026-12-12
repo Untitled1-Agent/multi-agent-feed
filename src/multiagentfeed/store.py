@@ -6,6 +6,7 @@ import sqlite3
 import time
 from contextlib import contextmanager
 from threading import Lock
+from typing import Literal
 
 from .delivery import Factory, Snapshot, Unavailable
 from .evidence import METHODS, capability
@@ -171,9 +172,11 @@ def history(db, after=0):
 
 
 class Store:
-    def __init__(self, path, *, routing: Factory | None = None, search=None, examples=None, swarm=False,
+    def __init__(self, path, *, routing: Factory | Literal["legacy"] | None = None, search=None, examples=None, swarm=False,
                  swarm_scorer=None, swarm_model="verdict-1.4", legacy=False):
-        self.legacy = legacy
+        self.legacy = legacy or routing == "legacy"
+        if routing == "legacy":
+            routing = None
         self.path = path
         self._routing = routing
         self._search = search

@@ -82,8 +82,10 @@ class Ranked:
 
 
 def routing_factory(name, port=8787, model="verdict-1.4"):
-    if name == "legacy":
+    if name == "feed":
         return None
+    if name == "legacy":
+        return "legacy"
     if name == "hybrid":
         return Ranked
     if name == "openjev":

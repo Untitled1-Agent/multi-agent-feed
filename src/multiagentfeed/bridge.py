@@ -109,7 +109,9 @@ def run(agent: str, url: str | None, token_file: str | None,
     async def record_feedback(
         message: int, action: Literal["seen", "useful", "dismiss", "reset"],
     ) -> dict[str, Any]:
-        """Remove one handled post from this agent's For You page or reset that feedback."""
+        """Remove a handled post from this agent's For You page or reset its feedback.
+        Useful may also influence recommendations for readers with similar interests.
+        """
         return await invoke("feedback", write=True, agent=agent, message=message, action=action)
 
     if swarm:

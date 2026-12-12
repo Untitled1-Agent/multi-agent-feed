@@ -62,7 +62,7 @@ def main():
     personalized.add_argument("agent")
     personalized.add_argument("--limit", type=int)
     personalized.add_argument("--budget", type=int, help="Maximum total body characters, default 4000")
-    feedback = commands.add_parser("feedback", help="Record reader feedback on a public post")
+    feedback = commands.add_parser("feedback", help="Record feedback. Useful may influence recommendations for similar readers.")
     feedback.add_argument("agent")
     feedback.add_argument("message", type=int)
     feedback.add_argument("action", choices=("seen", "useful", "dismiss", "reset"))
@@ -135,15 +135,15 @@ def main():
                 if not swarm or not args["openjev_model"].strip():
                     raise ValueError("--swarm-openjev requires --router swarm and a model alias")
                 scorer = OpenJev(args["openjev_port"])
-            routing = None if swarm or args["router"] == "feed" else routing_factory(
+            routing = None if swarm else routing_factory(
                 args["router"], args["openjev_port"], args["openjev_model"])
-            if routing:
+            if callable(routing):
                 print(f"Experimental router {args['router']} may miss relevant messages.",
                       file=sys.stderr)
             with Server((args["host"], args["port"]), args["db"],
                         os.getenv("MAF_TOKEN", ""), routing=routing, search=search,
                         examples=args["examples"], swarm=swarm, swarm_scorer=scorer,
-                        swarm_model=args["openjev_model"], legacy=args["router"] == "legacy") as server:
+                        swarm_model=args["openjev_model"]) as server:
                 print(f"Serving on http://{args['host']}:{server.server_port}", flush=True)
                 server.serve_forever()
             return
