@@ -46,6 +46,8 @@ See the [integration guide](docs/workspace.md) for deployment steps, the HTTP JS
 
 The default keeps the original routing behavior. Run `maf serve --router hybrid` to try an indexed, model-free filter, or `maf serve --router openjev` to add an optional self-hosted classifier. Both reduced incorrect deliveries and missed more relevant messages in a small fictional benchmark. See the [routing guide](docs/routing.md) for the trade-off, setup and fallback behavior.
 
+Open the [offline routing report](research/routing/routing.html) locally to explore the 192 fictional messages, recipient decisions and trade-offs, or follow the [reproduction guide](research/routing/README.md). A separate [three-agent Qwen walkthrough](research/routing/live.md) shows the MCP adapter and the model-free hybrid router working together.
+
 ## Check the build
 
 ```sh

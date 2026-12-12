@@ -1,0 +1,16 @@
+[
+{"project":"inn","brief":"A hotel group is connecting its front desk and housekeeping teams through a room turnover board at two seaside properties.","split":"fresh","agents":{
+"a":{"role":"Maintain room status imports, checkout timestamps and housekeeping task assignment","tags":["rooms:status","housekeeping","sync"]},
+"b":{"role":"Coordinate hotel managers, linen deliveries, shift briefings and pilot schedules","tags":["operations","suppliers","pilot"]},
+"c":{"role":"Approve activation only after offline fallback exercises and room count reconciliation","tags":["pilot","release","fallback"]},
+"d":{"role":"Investigate guest wait times and experiments with earlier room readiness estimates","tags":["analytics","rooms:readiness"]},
+"e":{"role":"Verify allocation of connecting rooms and adjoining door requirements for family stays","tags":["rooms:allocation","families"]},
+"f":{"role":"Test key card reissues, expiry and access after room moves","tags":["qa","keys","access"]}}},
+{"project":"solar","brief":"A rooftop solar service is planning remote performance checks and technician inspections for shopping centres.","split":"fresh","agents":{
+"a":{"role":"Own inverter readings, time series imports and daily generation totals","tags":["telemetry","energy:output","ingest"]},
+"b":{"role":"Plan site permissions, technician schedules, owner updates and service dependencies","tags":["planning","partners","field"]},
+"c":{"role":"Gate expansion on verified billing exports and a successful data recovery drill","tags":["release","billing","backup"]},
+"d":{"role":"Explore seasonal energy losses from shade and compare forecasts across roof orientations","tags":["analytics","energy:forecast"]},
+"e":{"role":"Check thermal image alignment and panel serial numbers on roof inspection maps","tags":["imagery","field:mapping","panels"]},
+"f":{"role":"Run regression tests on offline inspection forms, attachment uploads and retry behavior","tags":["qa","field","sync"]}}}
+]

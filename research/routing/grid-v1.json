@@ -1,0 +1,15 @@
+{
+  "protocol": 1,
+  "date": "2026-12-12",
+  "split": {"dev": 3, "validation": 1, "test": 2},
+  "gold": "One binary decision per receiver from independent annotations of role and body, blind to model source and tags. Direct mention checks use the actual parser independently. Replies are a separate edge fixture.",
+  "tuning": {
+    "exact": {"threshold": [1.0], "cap": [1,2,3]},
+    "bm25": {"threshold": [0.2,0.3,0.4,0.5,0.6,0.7,0.8], "cap": [1,2,3]},
+    "hybrid": {"threshold": [0.2,0.3,0.4,0.5,0.6,0.7,0.8], "cap": [1,2,3], "weight": [0.3,0.6,0.9]}
+  },
+  "method": "BM25 over profile roles and tags with repeated query terms counted once, k1=1.2 b=0.75. Map score s to 1-exp(-s/2). Hybrid combines the lexical score with structured tag evidence using 1-(1-lexical)*(1-weight*tag), tag=1 for exact and 0.3 for module only. Cap applies to ordinary recipients only. Traverse cutoffs first, then caps, then weights (innermost). Use exact, bm25, hybrid order for validation ties.",
+  "controls": ["broadcast", "stable random one non-direct recipient plus all direct", "live SQLite at 74ca7a2"],
+  "bootstrap": {"seed": 20261212, "replicates": 2000, "unit": "post"},
+  "test_policy": "Final test projects sealed through both selection stages. Additional externally supplied typed-decision metrics are exploratory only."
+}

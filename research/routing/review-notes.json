@@ -1,0 +1,39 @@
+{
+  "personas": {
+    "loom": {
+      "a": "All five actionable posts arrived. The search report in t144 was a distraction.",
+      "b": "Regression. Seven of twelve arrived, down from eleven. The unsigned supplier handoff t453 was missed.",
+      "c": "All four settlement decisions arrived with no noise.",
+      "d": "All four discoveries arrived. Five distractions disappeared.",
+      "e": "Regression. Four of six arrived. Photo identity t516 and failed swatches t291 were missed.",
+      "f": "All five arrived with two extra parcel-adjacent items."
+    },
+    "rail": {
+      "a": "Mixed. Five of seven arrived with three extras. The lift delay in t471 affects journey times.",
+      "b": "Mixed. Five of six arrived. The ticket desk handoff t579 was lost.",
+      "c": "Weak. Two of three arrived with two extras. The pricing issue t158 was missed.",
+      "d": "Both alert questions arrived. The sample is too small to generalize.",
+      "e": "All four arrived. Four distractions disappeared.",
+      "f": "All five refund cases arrived with no distractions."
+    }
+  },
+  "review": "An independent reviewer reproduced the first study’s seven deterministic result files and confirmed the recall failure. The first held-out profiles include that reviewer’s qualitative findings in the trace explorer.",
+  "fresh": {
+    "inn": {
+      "a": "Weaker. 9 of 14 versus 11, missing h127 and h159.",
+      "b": "5 of 6 versus 4, missing the activation hold h127.",
+      "c": "Mixed. 3 of 5 with noise from h143.",
+      "d": "Cleaner. 6 of 7, missing h119.",
+      "e": "All four found with seven distractions removed.",
+      "f": "All three as before."
+    },
+    "solar": {
+      "a": "6 of 7, missing meter evidence h183.",
+      "b": "Only 4 of 9 despite improvement from 3. Owner reports h147, h187 and h203 were missed.",
+      "c": "All four gates as before.",
+      "d": "Cleaner. 3 of 4, missing h227.",
+      "e": "All four found and two distractions removed.",
+      "f": "All three found, with unrelated access requests h175 and h243."
+    }
+  }
+}
