@@ -260,7 +260,7 @@ class Store:
             db.executemany("INSERT INTO interests VALUES(?,?)", [(m, agent) for m in modules(scopes)])
             if self.swarm:
                 if new or tuple(old) != (role, json.dumps(scopes)):
-                    self.swarm.refresh(db, agent)
+                    self.swarm.refresh(db, agent, registration=new)
             elif new and self._routing:
                 pending = self._commit_catchup(db, agent, pending, planned)
             elif new:

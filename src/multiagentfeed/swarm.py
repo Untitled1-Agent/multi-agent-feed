@@ -9,7 +9,7 @@ from threading import Event, Thread
 from . import typed_v1
 from .delivery import Unavailable
 from .ranking import Hit
-from .store import Invalid, as_post, items, number, placeholders, require_agent, string, unpack
+from .store import MENTION, Invalid, as_post, items, number, placeholders, require_agent, string, unpack
 from .swarm_rank import SwarmIndex, cutoff
 
 SCHEMA = """
@@ -114,13 +114,22 @@ class Swarm:
         if self.worker.is_alive():
             self.worker.join(timeout=12)
 
-    def refresh(self, db, agent):
+    def refresh(self, db, agent, *, registration=False):
         db.execute("INSERT OR IGNORE INTO swarm_profiles(agent) VALUES(?)", (agent,))
         db.execute("UPDATE swarm_profiles SET generation=generation+1 WHERE agent=?", (agent,))
         db.execute("UPDATE swarm_epoch SET version=version+1")
         db.execute("""INSERT OR REPLACE INTO swarm_cutover
                       SELECT id,(SELECT coalesce(max(id),0) FROM messages),role,tags FROM agents WHERE id=?""",
                    (agent,))
+        # Commit direct matches in the original registration window before a
+        # subsequent context change can supersede its asynchronous seed job.
+        if registration:
+            rows = db.execute("""SELECT id,body FROM (
+                                 SELECT id,body FROM messages ORDER BY id DESC LIMIT 64
+                                 ) WHERE instr(body,'@')>0""")
+            for mid, body in rows:
+                if agent in MENTION.findall(body):
+                    save(db, mid, Hit(agent, 1.0, True, "Direct @mention or reply"), -1)
         # Supersede stale seed jobs, never touch regular publication jobs.
         db.execute("DELETE FROM swarm_jobs WHERE reader=?", (agent,))
         db.execute("""INSERT INTO swarm_jobs(message,reader)

@@ -57,6 +57,30 @@ class SwarmTest(unittest.TestCase):
             self.store.feed(inbox="b", after=0)
         self.assertEqual(self.store.feed(q="LIB.PY")["messages"][0]["id"], 1)
 
+    def test_registration_mentions_survive_replaced_seed_under_both_worker_schedules(self):
+        for delayed in (False, True):
+            with self.subTest(delayed=delayed):
+                self.store = Store(self.path.parent / f"schedule-{delayed}.db", swarm=True)
+                self.board = self.store.swarm
+                self.store.register("a")
+                self.store.post("a", "Too old @late")
+                for _ in range(63):
+                    self.store.post("a", "Noise @late-not-this-reader")
+                self.store.post("a", "Action @late @late")
+                self.store.register("late")
+                if not delayed:
+                    self.drain()
+                for _ in range(64):
+                    self.store.post("a", "Further unrelated update")
+                self.board.context("late", task="Audit pricing")
+                self.drain()
+                self.assertEqual(self.ids("late"), [65])
+                self.assertEqual(self.board.nudge("late")["urgent"], 1)
+                self.board.ack("late", [65])
+                self.board.context("late", task="Check tax")
+                self.drain()
+                self.assertEqual(self.ids("late"), [])
+
     def test_backlog_and_cutover_keep_seed_bounded(self):
         for _ in range(70):
             self.store.post("a", "changed", files=["a.py"])
