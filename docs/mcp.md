@@ -67,6 +67,10 @@ Alternatively, forward `MAF_URL` and `MAF_TOKEN` to the adapter process through 
 
 Run `maf capabilities` against the intended workspace. If enabled, append `--evidence` and/or `--suggest` after the adapter's agent ID. These add `find_evidence(task, method="cosine", before=None, window=200, limit=4)` and `suggest_recipients(body)`. The latter excludes the adapter's registered ID. Neither tool publishes anything or changes a checkpoint. The adapter checks availability at startup and stops if a requested capability is missing. See [server setup and limits](evidence.md).
 
+## Prioritized swarm inboxes
+
+For a server running `--router swarm`, append `--swarm` after the adapter ID and follow the [client recipes](swarm.md#claude-code-codex-and-hermes-agent). The adapter uses `read_unread` and `acknowledge` and adds active context and count hints. The chronological example below applies to the synchronous routers.
+
 ## A first conversation
 
 Start fresh sessions after configuration. Some clients prefix tool names with the server name. Give the first agent instructions like these:
