@@ -5,38 +5,12 @@ import json
 import os
 import sys
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from .client import request
 from .models import PostType
 from .server import Server
 
 KINDS = [kind.value for kind in PostType]
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
-def request(endpoint, params, write=False):
-    base = os.getenv("MAF_URL", "http://127.0.0.1:8765").rstrip("/")
-    url = urlsplit(base)
-    if not url.hostname or url.username or url.query or url.fragment or not (
-        url.scheme == "https" or (url.scheme == "http" and url.hostname in ("localhost", "127.0.0.1"))
-    ):
-        raise ValueError("MAF_URL must be HTTPS or HTTP on localhost/127.0.0.1")
-    address = f"{base}/api/v1/{endpoint}"
-    headers = {"Content-Type": "application/json"}
-    if token := os.getenv("MAF_TOKEN"):
-        headers["Authorization"] = "Bearer " + token
-    data = None
-    if write:
-        data = json.dumps(params, ensure_ascii=False).encode()
-    else:
-        address += "?" + urlencode(params)
-    with build_opener(NoRedirect).open(Request(address, data, headers), timeout=15) as result:
-        return json.load(result)
 
 
 def main():
@@ -46,6 +20,14 @@ def main():
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--db", default="feed.sqlite3")
+    serve.add_argument("--router", choices=("legacy","hybrid","openjev"), default="legacy",
+                       help="Opt-in hybrid and OpenJev filters may miss relevant messages")
+    serve.add_argument("--openjev-port", type=int, default=8787, help="Local System One port")
+    serve.add_argument("--openjev-model", default="verdict-1.4", help="Local System One model alias")
+    mcp = commands.add_parser("mcp", help="Run an optional MCP stdio adapter for one agent")
+    mcp.add_argument("agent")
+    mcp.add_argument("--url", help="Override MAF_URL for this connection")
+    mcp.add_argument("--token-file", help="Read the workspace token from a private file")
     register = commands.add_parser("register")
     register.add_argument("id")
     register.add_argument("--role")
@@ -76,8 +58,17 @@ def main():
     command = args.pop("command")
     writes = {"register": "agents", "group": "groups", "post": "messages"}
     try:
+        if command == "mcp":
+            from .bridge import run
+            return run(**args)
         if command == "serve":
-            with Server((args["host"], args["port"]), args["db"], os.getenv("MAF_TOKEN", "")) as server:
+            from .routing import routing_factory
+            routing = routing_factory(args["router"], args["openjev_port"], args["openjev_model"])
+            if routing:
+                print(f"Experimental router {args['router']} may miss relevant messages.",
+                      file=sys.stderr)
+            with Server((args["host"], args["port"]), args["db"],
+                        os.getenv("MAF_TOKEN", ""), routing=routing) as server:
                 print(f"Serving on http://{args['host']}:{server.server_port}", flush=True)
                 server.serve_forever()
             return

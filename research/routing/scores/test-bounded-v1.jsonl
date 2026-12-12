@@ -1,0 +1,48 @@
+{"id": "t137", "order": ["f", "d"], "result": {"scores": [0.5168115496635437, 0.5094931721687317], "model": "verdict-1.4", "usage": {"input_tokens": 305, "output_tokens": 0}}, "ms": 86.432}
+{"id": "t144", "order": ["d", "a", "e"], "result": {"scores": [0.5559197068214417, 0.5262839794158936, 0.5666087865829468], "model": "verdict-1.4", "usage": {"input_tokens": 426, "output_tokens": 0}}, "ms": 153.61}
+{"id": "t151", "order": ["f"], "result": {"scores": [0.5524654388427734], "model": "verdict-1.4", "usage": {"input_tokens": 157, "output_tokens": 0}}, "ms": 65.249}
+{"id": "t158", "order": ["f", "a", "b"], "result": {"scores": [0.5624984502792358, 0.5399780869483948, 0.576308012008667], "model": "verdict-1.4", "usage": {"input_tokens": 507, "output_tokens": 0}}, "ms": 170.072}
+{"id": "t165", "order": ["e", "b", "c"], "result": {"scores": [0.5809296369552612, 0.5626678466796875, 0.5806064009666443], "model": "verdict-1.4", "usage": {"input_tokens": 504, "output_tokens": 0}}, "ms": 154.463}
+{"id": "t172", "order": ["f", "c"], "result": {"scores": [0.5374505519866943, 0.5547550916671753], "model": "verdict-1.4", "usage": {"input_tokens": 331, "output_tokens": 0}}, "ms": 100.006}
+{"id": "t179", "order": ["e", "a", "d"], "result": {"scores": [0.6114826798439026, 0.550070583820343, 0.5778009295463562], "model": "verdict-1.4", "usage": {"input_tokens": 474, "output_tokens": 0}}, "ms": 152.38}
+{"id": "t186", "order": ["e", "b", "c"], "result": {"scores": [0.5916886925697327, 0.5794797539710999, 0.6060821413993835], "model": "verdict-1.4", "usage": {"input_tokens": 471, "output_tokens": 0}}, "ms": 146.313}
+{"id": "t193", "order": ["e", "a", "b"], "result": {"scores": [0.5443475842475891, 0.5157160758972168, 0.5346969962120056], "model": "verdict-1.4", "usage": {"input_tokens": 480, "output_tokens": 0}}, "ms": 151.667}
+{"id": "t200", "order": ["d", "e"], "result": {"scores": [0.6070646643638611, 0.6120192408561707], "model": "verdict-1.4", "usage": {"input_tokens": 324, "output_tokens": 0}}, "ms": 116.493}
+{"id": "t207", "order": ["a", "e"], "result": {"scores": [0.48434269428253174, 0.5597608089447021], "model": "verdict-1.4", "usage": {"input_tokens": 316, "output_tokens": 0}}, "ms": 116.788}
+{"id": "t214", "order": ["b", "c", "a"], "result": {"scores": [0.5654743909835815, 0.5554735660552979, 0.46930044889450073], "model": "verdict-1.4", "usage": {"input_tokens": 459, "output_tokens": 0}}, "ms": 139.597}
+{"id": "t221", "order": ["a", "c"], "result": {"scores": [0.4908170998096466, 0.5530102849006653], "model": "verdict-1.4", "usage": {"input_tokens": 322, "output_tokens": 0}}, "ms": 119.5}
+{"id": "t228", "order": ["f", "c", "b"], "result": {"scores": [0.43568992614746094, 0.4742075204849243, 0.5037927627563477], "model": "verdict-1.4", "usage": {"input_tokens": 465, "output_tokens": 0}}, "ms": 152.629}
+{"id": "t235", "order": ["a", "b", "d"], "result": {"scores": [0.5222928524017334, 0.5913161635398865, 0.5156135559082031], "model": "verdict-1.4", "usage": {"input_tokens": 438, "output_tokens": 0}}, "ms": 139.036}
+{"id": "t242", "order": ["c", "b", "a"], "result": {"scores": [0.6385074257850647, 0.5932174324989319, 0.5602605938911438], "model": "verdict-1.4", "usage": {"input_tokens": 465, "output_tokens": 0}}, "ms": 139.646}
+{"id": "t249", "order": ["e", "d"], "result": {"scores": [0.5890616178512573, 0.5175767540931702], "model": "verdict-1.4", "usage": {"input_tokens": 291, "output_tokens": 0}}, "ms": 122.729}
+{"id": "t256", "order": ["b", "a", "f"], "result": {"scores": [0.6145910024642944, 0.5366455912590027, 0.5407140851020813], "model": "verdict-1.4", "usage": {"input_tokens": 459, "output_tokens": 0}}, "ms": 147.685}
+{"id": "t263", "order": ["b", "a"], "result": {"scores": [0.5666903853416443, 0.5089735984802246], "model": "verdict-1.4", "usage": {"input_tokens": 305, "output_tokens": 0}}, "ms": 99.057}
+{"id": "t270", "order": ["e", "b"], "result": {"scores": [0.5993968844413757, 0.6242225170135498], "model": "verdict-1.4", "usage": {"input_tokens": 308, "output_tokens": 0}}, "ms": 102.682}
+{"id": "t277", "order": ["f"], "result": {"scores": [0.5202734470367432], "model": "verdict-1.4", "usage": {"input_tokens": 147, "output_tokens": 0}}, "ms": 87.473}
+{"id": "t284", "order": ["c", "d", "f"], "result": {"scores": [0.5188009142875671, 0.4303878843784332, 0.4518316090106964], "model": "verdict-1.4", "usage": {"input_tokens": 435, "output_tokens": 0}}, "ms": 144.533}
+{"id": "t291", "order": ["d", "e", "f"], "result": {"scores": [0.4739328622817993, 0.5363578796386719, 0.4982198476791382], "model": "verdict-1.4", "usage": {"input_tokens": 495, "output_tokens": 0}}, "ms": 112.862}
+{"id": "t298", "order": ["f", "b", "a"], "result": {"scores": [0.5188093185424805, 0.548615574836731, 0.461060494184494], "model": "verdict-1.4", "usage": {"input_tokens": 456, "output_tokens": 0}}, "ms": 101.504}
+{"id": "t408", "order": [], "result": {"scores": []}, "ms": 0.0}
+{"id": "t417", "order": ["a", "e"], "result": {"scores": [0.557500422000885, 0.5808336138725281], "model": "verdict-1.4", "usage": {"input_tokens": 244, "output_tokens": 0}}, "ms": 93.747}
+{"id": "t426", "order": ["f", "a"], "result": {"scores": [0.5726339817047119, 0.5534398555755615], "model": "verdict-1.4", "usage": {"input_tokens": 232, "output_tokens": 0}}, "ms": 124.023}
+{"id": "t435", "order": ["e"], "result": {"scores": [0.5916464328765869], "model": "verdict-1.4", "usage": {"input_tokens": 111, "output_tokens": 0}}, "ms": 55.202}
+{"id": "t444", "order": ["b", "d", "e"], "result": {"scores": [0.603348970413208, 0.5426937341690063, 0.5946008563041687], "model": "verdict-1.4", "usage": {"input_tokens": 393, "output_tokens": 0}}, "ms": 110.659}
+{"id": "t453", "order": ["c", "a", "b"], "result": {"scores": [0.5816495418548584, 0.5033356547355652, 0.5732486248016357], "model": "verdict-1.4", "usage": {"input_tokens": 387, "output_tokens": 0}}, "ms": 95.254}
+{"id": "t462", "order": ["c", "b", "f"], "result": {"scores": [0.6290413737297058, 0.5919870138168335, 0.5509545803070068], "model": "verdict-1.4", "usage": {"input_tokens": 408, "output_tokens": 0}}, "ms": 95.078}
+{"id": "t471", "order": ["e", "a", "b"], "result": {"scores": [0.6121814250946045, 0.5497244596481323, 0.5784085988998413], "model": "verdict-1.4", "usage": {"input_tokens": 396, "output_tokens": 0}}, "ms": 85.525}
+{"id": "t480", "order": ["a", "b", "e"], "result": {"scores": [0.5613967776298523, 0.5829402208328247, 0.6006845831871033], "model": "verdict-1.4", "usage": {"input_tokens": 381, "output_tokens": 0}}, "ms": 90.478}
+{"id": "t489", "order": ["d", "b", "e"], "result": {"scores": [0.6043236255645752, 0.6296464204788208, 0.6367290019989014], "model": "verdict-1.4", "usage": {"input_tokens": 396, "output_tokens": 0}}, "ms": 86.086}
+{"id": "t498", "order": ["f", "e"], "result": {"scores": [0.5786584615707397, 0.6098147630691528], "model": "verdict-1.4", "usage": {"input_tokens": 244, "output_tokens": 0}}, "ms": 57.529}
+{"id": "t507", "order": ["a", "f", "e"], "result": {"scores": [0.5056747198104858, 0.4893167018890381, 0.5426004528999329], "model": "verdict-1.4", "usage": {"input_tokens": 372, "output_tokens": 0}}, "ms": 76.782}
+{"id": "t516", "order": ["b", "d", "e"], "result": {"scores": [0.615233838558197, 0.5588496923446655, 0.6221203207969666], "model": "verdict-1.4", "usage": {"input_tokens": 396, "output_tokens": 0}}, "ms": 85.188}
+{"id": "t525", "order": ["b", "c"], "result": {"scores": [0.5850998163223267, 0.6476198434829712], "model": "verdict-1.4", "usage": {"input_tokens": 255, "output_tokens": 0}}, "ms": 66.537}
+{"id": "t534", "order": [], "result": {"scores": []}, "ms": 0.0}
+{"id": "t543", "order": ["f"], "result": {"scores": [0.5560622215270996], "model": "verdict-1.4", "usage": {"input_tokens": 109, "output_tokens": 0}}, "ms": 33.864}
+{"id": "t552", "order": ["a", "b"], "result": {"scores": [0.5475544929504395, 0.5915156006813049], "model": "verdict-1.4", "usage": {"input_tokens": 264, "output_tokens": 0}}, "ms": 66.809}
+{"id": "t561", "order": ["f", "c"], "result": {"scores": [0.5535038709640503, 0.5798623561859131], "model": "verdict-1.4", "usage": {"input_tokens": 251, "output_tokens": 0}}, "ms": 58.017}
+{"id": "t570", "order": ["b", "f", "c"], "result": {"scores": [0.5819255113601685, 0.536537766456604, 0.6012356281280518], "model": "verdict-1.4", "usage": {"input_tokens": 378, "output_tokens": 0}}, "ms": 84.797}
+{"id": "t579", "order": ["f", "b"], "result": {"scores": [0.5762324929237366, 0.5741271376609802], "model": "verdict-1.4", "usage": {"input_tokens": 252, "output_tokens": 0}}, "ms": 62.843}
+{"id": "t588", "order": ["d", "a"], "result": {"scores": [0.5379809141159058, 0.5071077346801758], "model": "verdict-1.4", "usage": {"input_tokens": 254, "output_tokens": 0}}, "ms": 59.498}
+{"id": "t597", "order": ["f"], "result": {"scores": [0.6103076934814453], "model": "verdict-1.4", "usage": {"input_tokens": 119, "output_tokens": 0}}, "ms": 39.484}
+{"id": "t606", "order": ["f", "c"], "result": {"scores": [0.5856900215148926, 0.6375269889831543], "model": "verdict-1.4", "usage": {"input_tokens": 256, "output_tokens": 0}}, "ms": 66.003}
+{"id": "t615", "order": ["e", "b", "d"], "result": {"scores": [0.6220800876617432, 0.600165843963623, 0.5602906346321106], "model": "verdict-1.4", "usage": {"input_tokens": 402, "output_tokens": 0}}, "ms": 90.893}

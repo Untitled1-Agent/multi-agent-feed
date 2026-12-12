@@ -5,7 +5,9 @@ import re
 import sqlite3
 import time
 from contextlib import contextmanager
+from threading import Lock
 
+from .delivery import Factory, Snapshot
 from .models import AgentProfile, Post, PostType
 from .routers import HeuristicRelevanceScorer, SelfTuningThreshold
 
@@ -14,6 +16,18 @@ PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS metadata (id INTEGER PRIMARY KEY, revision INTEGER);
 INSERT OR IGNORE INTO metadata VALUES (1, 0);
 CREATE TABLE IF NOT EXISTS agents (id TEXT PRIMARY KEY, role TEXT, tags TEXT);
+CREATE TABLE IF NOT EXISTS roster (id INTEGER PRIMARY KEY, revision INTEGER);
+INSERT OR IGNORE INTO roster VALUES (1, 0);
+CREATE TRIGGER IF NOT EXISTS roster_insert AFTER INSERT ON agents BEGIN
+    UPDATE roster SET revision=revision+1;
+END;
+CREATE TRIGGER IF NOT EXISTS roster_update AFTER UPDATE ON agents
+WHEN OLD.role != NEW.role OR OLD.tags != NEW.tags OR OLD.id != NEW.id BEGIN
+    UPDATE roster SET revision=revision+1;
+END;
+CREATE TRIGGER IF NOT EXISTS roster_delete AFTER DELETE ON agents BEGIN
+    UPDATE roster SET revision=revision+1;
+END;
 CREATE TABLE IF NOT EXISTS interests (
     module TEXT, agent TEXT REFERENCES agents, PRIMARY KEY(module, agent)
 );
@@ -132,9 +146,24 @@ def threshold(db, kind):
     return SelfTuningThreshold().threshold_for(size, post_type=kind)
 
 
+def roster_revision(db):
+    return db.execute("SELECT revision FROM roster WHERE id=1").fetchone()[0]
+
+
+def history(db, after=0):
+    return db.execute(
+        """SELECT m.*, p.author parent_author FROM messages m
+           LEFT JOIN messages p ON m.reply_to=p.id WHERE m.id>? ORDER BY m.id DESC LIMIT 200""",
+        (after,),
+    ).fetchall()
+
+
 class Store:
-    def __init__(self, path):
+    def __init__(self, path, *, routing: Factory | None = None):
         self.path = path
+        self._routing = routing
+        self._snapshot = None
+        self._snapshot_lock = Lock()
         with self.session() as db:
             db.executescript(SCHEMA)
 
@@ -152,10 +181,58 @@ class Store:
         finally:
             db.close()
 
+    def _index(self, db):
+        """Cache only committed profiles. Other Store instances invalidate via SQLite."""
+        version = roster_revision(db)
+        with self._snapshot_lock:
+            if self._snapshot is None or self._snapshot.revision != version:
+                agents = (profile(r) for r in db.execute("SELECT * FROM agents ORDER BY id"))
+                self._snapshot = Snapshot.build(version, agents, self._routing)
+            return self._snapshot
+
+    def _catchup(self, recipient):
+        # Build a prospective index before acquiring the writer. It stays private
+        # until the profile commits, including on rollback or registration races.
+        with self.session() as db:
+            if db.execute("SELECT 1 FROM agents WHERE id=?", (recipient.agent_id,)).fetchone():
+                return None, {}
+            rows = history(db)
+            if not rows:
+                return None, {}
+            version = roster_revision(db)
+            agents = [profile(r) for r in db.execute("SELECT * FROM agents")]
+        agents.append(recipient)
+        agents.sort(key=lambda p: p.agent_id)
+        pending = Snapshot.build(version + 1, agents, self._routing)
+        planned = {
+            row["id"]: pending.deliveries(as_post(row), local_only=True).get(recipient.agent_id)
+            for row in rows
+        }
+        return pending, planned
+
+    def _commit_catchup(self, db, agent, pending, planned):
+        version = roster_revision(db)
+        if pending and pending.revision != version:
+            # Registration raced with another change to the roster.
+            pending, planned = None, {}
+        rows = history(db, after=max(planned, default=0))
+        if rows and pending is None:
+            agents = (profile(r) for r in db.execute("SELECT * FROM agents ORDER BY id"))
+            pending = Snapshot.build(version, agents, self._routing)
+        for row in rows:
+            # Include posts committed between planning and this insert.
+            planned[row["id"]] = pending.deliveries(as_post(row), local_only=True).get(agent)
+        for mid in sorted(planned, reverse=True)[:200]:
+            if planned[mid]:
+                db.execute("INSERT INTO deliveries VALUES(?,?,?,?)", (agent, mid, *planned[mid]))
+        return pending
+
     def register(self, id, role="", tags=()):
         agent = identifier(id)
         role = string(role, "Role", 100, optional=True)
         scopes = validate_tags([] if tags == () else tags)
+        recipient = AgentProfile(agent, role, "", set(scopes))
+        pending, planned = self._catchup(recipient) if self._routing else (None, {})
         with self.session(True) as db:
             new = not db.execute("SELECT 1 FROM agents WHERE id=?", (agent,)).fetchone()
             db.execute(
@@ -165,15 +242,15 @@ class Store:
             )
             db.execute("DELETE FROM interests WHERE agent=?", (agent,))
             db.executemany("INSERT INTO interests VALUES(?,?)", [(m, agent) for m in modules(scopes)])
-            if new:
-                recipient = AgentProfile(agent, role, "", set(scopes))
-                rows = db.execute(
-                    """SELECT m.*, p.author parent_author FROM messages m
-                       LEFT JOIN messages p ON m.reply_to=p.id ORDER BY m.id DESC LIMIT 200"""
-                )
-                for row in rows:
+            if new and self._routing:
+                pending = self._commit_catchup(db, agent, pending, planned)
+            elif new:
+                for row in history(db):
                     post = as_post(row)
                     deliver(db, post, recipient, threshold(db, post.post_type))
+        if new and pending:
+            with self._snapshot_lock:
+                self._snapshot = pending
         return {"id": agent, "role": role, "tags": scopes}
 
     def group(self, name, members):
@@ -212,9 +289,10 @@ class Store:
         if reply_to is not None:
             reply_to = number(reply_to, "reply_to")
         mentions = items(MENTION.findall(body), identifier)
-        with self.session(True) as db:
+        fields = (body, type, json.dumps(scopes), reply_to)
+
+        def resolve(db):
             require_agent(db, author)
-            fields = (body, type, json.dumps(scopes), reply_to)
             if key:
                 old = db.execute(
                     "SELECT * FROM messages WHERE author=? AND request_key=?", (author, key)
@@ -222,13 +300,32 @@ class Store:
                 if old:
                     if tuple(old[k] for k in ("body", "type", "tags", "reply_to")) != fields:
                         raise Invalid("Retry key already used for a different message", 409)
-                    return self._published(old)
-            root = parent = None
+                    return old, None, None
             if reply_to:
                 row = db.execute("SELECT root,author FROM messages WHERE id=?", (reply_to,)).fetchone()
                 if not row:
                     raise Invalid("Unknown parent message", 404)
-                root, parent = row
+                return None, row["root"], row["author"]
+            return None, None, None
+
+        routes = None
+        if self._routing:
+            with self.session() as db:
+                previous, _, parent = resolve(db)
+                if previous:
+                    return self._published(previous)
+                index = self._index(db)
+            draft = Post("", author, 0, PostType(type), "", body, set(scopes), set(mentions), parent)
+            routes = index.deliveries(draft)
+
+        # No message ID is visible until the post and all deliveries commit.
+        with self.session(True) as db:
+            previous, root, parent = resolve(db)
+            if previous:
+                return self._published(previous)
+            if self._routing and index.revision != roster_revision(db):
+                # New profiles may change the result. Never do model I/O under this lock.
+                routes = self._index(db).deliveries(draft, local_only=True)
             mid = db.execute(
                 """INSERT INTO messages(author,body,type,tags,reply_to,root,created,request_key)
                    VALUES(?,?,?,?,?,?,?,?)""",
@@ -237,20 +334,27 @@ class Store:
             if not root:
                 db.execute("UPDATE messages SET root=id WHERE id=?", (mid,))
             row = db.execute("SELECT * FROM messages WHERE id=?", (mid,)).fetchone()
-            post = as_post({**row, "parent_author": parent})
-            targets = set(mentions)
-            if parent:
-                targets.add(parent)
-            prefixes = modules(scopes)
-            candidates = db.execute(
-                f"""SELECT * FROM agents WHERE id IN ({placeholders(targets)})
-                    OR id IN (SELECT agent FROM interests WHERE module IN ({placeholders(prefixes)}))""",
-                (*targets, *prefixes),
-            )
-            cutoff = threshold(db, post.post_type)
-            for candidate in candidates:
-                deliver(db, post, profile(candidate), cutoff)
+            if routes is None:
+                self._legacy(db, as_post({**row, "parent_author": parent}))
+            else:
+                db.executemany("INSERT INTO deliveries VALUES(?,?,?,?)",
+                               [(agent, mid, *route) for agent, route in routes.items()])
             return self._published(row)
+
+    @staticmethod
+    def _legacy(db, post):
+        targets = set(post.mentions)
+        if post.reply_to_author:
+            targets.add(post.reply_to_author)
+        prefixes = modules(post.scope_tags)
+        candidates = db.execute(
+            f"""SELECT * FROM agents WHERE id IN ({placeholders(targets)})
+                OR id IN (SELECT agent FROM interests WHERE module IN ({placeholders(prefixes)}))""",
+            (*targets, *prefixes),
+        )
+        cutoff = threshold(db, post.post_type)
+        for candidate in candidates:
+            deliver(db, post, profile(candidate), cutoff)
 
     @staticmethod
     def _published(row):

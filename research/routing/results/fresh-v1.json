@@ -1,0 +1,1973 @@
+{
+  "by_project": {
+    "baseline": {
+      "inn": {
+        "f1": 0.7441860465116279,
+        "fn": 7,
+        "fp": 15,
+        "fpr": 0.14285714285714285,
+        "precision": 0.6808510638297872,
+        "recall": 0.8205128205128205,
+        "sent": 1.9583333333333333,
+        "tn": 90,
+        "tp": 32
+      },
+      "solar": {
+        "f1": 0.6857142857142857,
+        "fn": 7,
+        "fp": 15,
+        "fpr": 0.13274336283185842,
+        "precision": 0.6153846153846154,
+        "recall": 0.7741935483870968,
+        "sent": 1.625,
+        "tn": 98,
+        "tp": 24
+      }
+    },
+    "coverage": {
+      "inn": {
+        "f1": 0.8450704225352113,
+        "fn": 9,
+        "fp": 2,
+        "fpr": 0.01904761904761905,
+        "precision": 0.9375,
+        "recall": 0.7692307692307693,
+        "sent": 1.3333333333333333,
+        "tn": 103,
+        "tp": 30
+      },
+      "solar": {
+        "f1": 0.8421052631578947,
+        "fn": 7,
+        "fp": 2,
+        "fpr": 0.017699115044247787,
+        "precision": 0.9230769230769231,
+        "recall": 0.7741935483870968,
+        "sent": 1.0833333333333333,
+        "tn": 111,
+        "tp": 24
+      }
+    },
+    "hybrid": {
+      "inn": {
+        "f1": 0.8571428571428571,
+        "fn": 9,
+        "fp": 1,
+        "fpr": 0.009523809523809525,
+        "precision": 0.967741935483871,
+        "recall": 0.7692307692307693,
+        "sent": 1.2916666666666667,
+        "tn": 104,
+        "tp": 30
+      },
+      "solar": {
+        "f1": 0.8727272727272727,
+        "fn": 7,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "recall": 0.7741935483870968,
+        "sent": 1.0,
+        "tn": 113,
+        "tp": 24
+      }
+    },
+    "verdict_bounded": {
+      "inn": {
+        "f1": 0.8,
+        "fn": 13,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "sent": 1.0833333333333333,
+        "tn": 105,
+        "tp": 26
+      },
+      "solar": {
+        "f1": 0.8518518518518519,
+        "fn": 8,
+        "fp": 0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "recall": 0.7419354838709677,
+        "sent": 0.9583333333333334,
+        "tn": 113,
+        "tp": 23
+      }
+    }
+  },
+  "gate": {
+    "delivery_budget": true,
+    "direct_and_self": true,
+    "f1_gain": true,
+    "false_pass_budget": true,
+    "recall": false
+  },
+  "hashes": {
+    "coverage-freeze-v1.json": "18f27fb1a80419f226c75c2baf3f660043256b0fa4038444f30691e531498671",
+    "dev-neural-v1.json": "9d7fb0a9ca3c6e2fdd11b735775ecd18019766220e054b49fe04a264411fc6e6",
+    "fresh-projects.json": "21bb3ff371deeba498feb4bb9f249ce90e665103b91ef30aee8c64f52aeec5e5",
+    "fresh-scores-v1.jsonl": "b3f982a183f577f7674892924060ce1d97ca46378ae85fc9ab7fdaa0277d8cff",
+    "fresh.jsonl": "ba692df47f2782b210fe885ceb93056b0e79935d125fc93758bf8e00aac30674",
+    "validation-v1.json": "6d7046b8e05da5c7fcbdb50e6b1a14e0bbeff0ae9612280e8f314e3dfbb380a2"
+  },
+  "metrics": {
+    "baseline": {
+      "f1": 0.717948717948718,
+      "fn": 14,
+      "fp": 30,
+      "fpr": 0.13761467889908258,
+      "precision": 0.6511627906976745,
+      "recall": 0.8,
+      "sent": 1.7916666666666667,
+      "tn": 188,
+      "tp": 56
+    },
+    "coverage": {
+      "f1": 0.84375,
+      "fn": 16,
+      "fp": 4,
+      "fpr": 0.01834862385321101,
+      "precision": 0.9310344827586207,
+      "recall": 0.7714285714285715,
+      "sent": 1.2083333333333333,
+      "tn": 214,
+      "tp": 54
+    },
+    "hybrid": {
+      "f1": 0.864,
+      "fn": 16,
+      "fp": 1,
+      "fpr": 0.0045871559633027525,
+      "precision": 0.9818181818181818,
+      "recall": 0.7714285714285715,
+      "sent": 1.1458333333333333,
+      "tn": 217,
+      "tp": 54
+    },
+    "verdict_bounded": {
+      "f1": 0.8235294117647058,
+      "fn": 21,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.7,
+      "sent": 1.0208333333333333,
+      "tn": 218,
+      "tp": 49
+    }
+  },
+  "trace": [
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['analytics']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['field:mapping', 'panels']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "d": {
+            "reason": "Exact priority · Shared tag analytics · Profile terms shade, seasonal, orientation",
+            "score": 0.99533279,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Exact priority · Shared tag field:mapping, panels · Profile terms panel, thermal, serial",
+            "score": 0.99920419,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag analytics · Profile terms shade, seasonal, orientation",
+            "score": 0.98133115,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag field:mapping, panels · Profile terms panel, thermal, serial",
+            "score": 0.99681678,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "d": 0.7769818505966186,
+          "e": 0.7705951163317108
+        }
+      },
+      "id": "h107"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['housekeeping']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag housekeeping · Profile terms housekeep, room",
+            "score": 0.96963281,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Profile terms supplier, linen, delivery",
+            "score": 0.89948317,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag housekeeping · Profile terms housekeep, room",
+            "score": 0.87853124,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Profile terms supplier, linen, delivery",
+            "score": 0.89948317,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "b": 0.7267683873014068,
+          "e": 1.0
+        }
+      },
+      "id": "h111"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['operations']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Exact priority · Shared tag operations · Profile terms operation, brief",
+            "score": 0.97838149,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag operations · Profile terms operation, brief",
+            "score": 0.91352594,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "b": 0.7595963781172943
+        }
+      },
+      "id": "h115"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['housekeeping', 'rooms:status', 'sync']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag housekeeping, rooms:status · Profile terms status, housekeep, timestamp",
+            "score": 0.99882438,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag housekeeping, rooms:status · Profile terms status, housekeep, timestamp",
+            "score": 0.99529752,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.762557252565155
+        }
+      },
+      "id": "h119"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "coverage": {},
+        "hybrid": {},
+        "verdict_bounded": {}
+      },
+      "id": "h123"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "c": {
+            "reason": "Shared scope tags: ['release']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "c": {
+            "reason": "Exact priority · Shared tag release · Profile terms release, count, activation",
+            "score": 0.99181911,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag release · Profile terms release, count, activation",
+            "score": 0.96727642,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "c": 0.7843026050939179
+        }
+      },
+      "id": "h127"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['energy']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['analytics', 'energy:forecast']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Profile terms update, site, owner",
+            "score": 0.90686675,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Exact priority · Shared tag analytics, energy:forecast · Profile terms forecast, shade, seasonal",
+            "score": 0.99896527,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Profile terms update, site, owner",
+            "score": 0.90686675,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared tag analytics, energy:forecast · Profile terms forecast, shade, seasonal",
+            "score": 0.9958611,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "d": 0.7725462550132751
+        }
+      },
+      "id": "h131"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['ingest']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['billing']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag ingest · Profile terms ingest, import",
+            "score": 0.97839627,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Exact priority · Shared tag billing · Profile terms bill",
+            "score": 0.96599822,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag ingest · Profile terms ingest, import",
+            "score": 0.91358507,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag billing · Profile terms bill",
+            "score": 0.86399288,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.7354579881955718,
+          "c": 0.703494881696167
+        }
+      },
+      "id": "h135"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['pilot', 'suppliers']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['fallback', 'pilot']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Exact priority · Shared tag pilot, suppliers · Profile terms supplier, linen, pilot",
+            "score": 0.98931886,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Exact priority · Shared tag fallback, pilot · Profile terms fallback, pilot, room",
+            "score": 0.98235459,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag pilot, suppliers · Profile terms supplier, linen, pilot",
+            "score": 0.95727543,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag fallback, pilot · Profile terms fallback, pilot, room",
+            "score": 0.92941837,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "b": 0.7818062800348664,
+          "c": 0.7792449518399811
+        }
+      },
+      "id": "h139"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "c": {
+            "reason": "Shared scope tags: ['pilot']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "c": {
+            "reason": "Exact priority · Shared tag pilot · Profile terms pilot",
+            "score": 0.94114427,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "b": 1.0
+        }
+      },
+      "id": "h143"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['energy:output', 'ingest']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['energy']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag energy:output, ingest · Profile terms total, read, output",
+            "score": 0.99939579,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag energy:output, ingest · Profile terms total, read, output",
+            "score": 0.99758315,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.794715761706543
+        }
+      },
+      "id": "h147"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "coverage": {},
+        "hybrid": {},
+        "verdict_bounded": {}
+      },
+      "id": "h151"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['field:mapping', 'imagery']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "e": {
+            "reason": "Exact priority · Shared tag field:mapping, imagery · Profile terms panel, thermal, serial",
+            "score": 0.99920419,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag field:mapping, imagery · Profile terms panel, thermal, serial",
+            "score": 0.99681678,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "e": 0.772853893950119
+        }
+      },
+      "id": "h155"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['operations']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['fallback']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Exact priority · Shared tag operations · Profile terms shift, operation",
+            "score": 0.97838149,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Exact priority · Shared tag fallback · Profile terms fallback, room",
+            "score": 0.97001922,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag operations · Profile terms shift, operation",
+            "score": 0.91352594,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag fallback · Profile terms fallback, room",
+            "score": 0.88007689,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "c": 0.7106076502841187
+        }
+      },
+      "id": "h159"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "d": {
+            "reason": "Shared module rooms · Profile terms time, guest, room",
+            "score": 0.86620889,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "d": {
+            "reason": "Shared module rooms · Profile terms time, guest, room",
+            "score": 0.84971409,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 1.0
+        }
+      },
+      "id": "h163"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "c": {
+            "reason": "Shared scope tags: ['billing']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "c": {
+            "reason": "Exact priority · Shared tag billing · Profile terms bill, export",
+            "score": 0.98458761,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag billing · Profile terms bill, export",
+            "score": 0.93835045,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "c": 0.7577065284057617
+        }
+      },
+      "id": "h167"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['analytics', 'rooms:readiness']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Shared module rooms · Profile terms housekeep, timestamp, sync",
+            "score": 0.98852936,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Exact priority · Shared tag analytics, rooms:readiness · Profile terms readiness, time, analytic",
+            "score": 0.9936177,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared module rooms · Profile terms housekeep, timestamp, sync",
+            "score": 0.98711517,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared tag analytics, rooms:readiness · Profile terms readiness, time, analytic",
+            "score": 0.97447081,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.774274719475708,
+          "d": 0.7677991171200562
+        }
+      },
+      "id": "h171"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared scope tags: ['field']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Exact priority · Shared tag field · Profile terms field",
+            "score": 0.92915969,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "b": 1.0
+        }
+      },
+      "id": "h175"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['rooms:allocation']",
+            "urgent": true
+          },
+          "f": {
+            "reason": "Shared scope tags: ['keys']",
+            "urgent": true
+          }
+        },
+        "coverage": {
+          "e": {
+            "reason": "Exact priority · Shared tag rooms:allocation · Profile terms allocation, stay, door",
+            "score": 0.99862024,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Exact priority · Shared tag keys · Profile terms key, test, move",
+            "score": 0.99722307,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag rooms:allocation · Profile terms allocation, stay, door",
+            "score": 0.99448097,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Shared tag keys · Profile terms key, test, move",
+            "score": 0.98889228,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "e": 0.7799938631528474,
+          "f": 0.7779054457632446
+        }
+      },
+      "id": "h179"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['energy']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['energy:forecast']",
+            "urgent": true
+          }
+        },
+        "coverage": {
+          "d": {
+            "reason": "Exact priority · Shared tag energy:forecast · Profile terms forecast, energy, roof",
+            "score": 0.98969538,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag energy:forecast · Profile terms forecast, energy, roof",
+            "score": 0.95878153,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "d": 0.7883901842123413
+        }
+      },
+      "id": "h183"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['energy']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "a": 1.0
+        }
+      },
+      "id": "h187"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['sync']",
+            "urgent": true
+          }
+        },
+        "coverage": {
+          "f": {
+            "reason": "Exact priority · Shared tag sync · Profile terms sync, form, attachment",
+            "score": 0.99398278,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag sync · Profile terms sync, form, attachment",
+            "score": 0.97593113,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "f": 0.801240037951889
+        }
+      },
+      "id": "h191"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['partners', 'planning']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Exact priority · Shared tag partners, planning · Profile terms service, plann, partner",
+            "score": 0.99068667,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag partners, planning · Profile terms service, plann, partner",
+            "score": 0.9627467,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "b": 0.7527013522144317
+        }
+      },
+      "id": "h195"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "e": {
+            "reason": "Shared scope tags: ['imagery', 'panels']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "e": {
+            "reason": "Exact priority · Shared tag imagery, panels · Profile terms panel, thermal, serial",
+            "score": 0.99974829,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag imagery, panels · Profile terms panel, thermal, serial",
+            "score": 0.99899315,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "e": 0.7763803559562683
+        }
+      },
+      "id": "h199"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['energy:output', 'telemetry']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['energy']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag energy:output, telemetry · Profile terms total, time, telemetry",
+            "score": 0.99939579,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag energy:output, telemetry · Profile terms total, time, telemetry",
+            "score": 0.99758315,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.7950432892295838
+        }
+      },
+      "id": "h203"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['access']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "f": {
+            "reason": "Exact priority · Shared tag access · Profile terms key, access, card",
+            "score": 0.99478683,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag access · Profile terms key, access, card",
+            "score": 0.97914732,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "f": 0.7316577012378311
+        }
+      },
+      "id": "h207"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['analytics', 'rooms:readiness']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Shared module rooms · Profile terms timestamp, checkout, room",
+            "score": 0.85868438,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Exact priority · Shared tag analytics, rooms:readiness · Profile terms readiness, estimate, analytic",
+            "score": 0.9936177,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared module rooms · Profile terms timestamp, checkout, room",
+            "score": 0.84126191,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared tag analytics, rooms:readiness · Profile terms readiness, estimate, analytic",
+            "score": 0.97447081,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "d": 0.7852313597519684
+        }
+      },
+      "id": "h211"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['sync']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag sync · Profile terms sync",
+            "score": 0.95230586,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag sync · Profile terms sync",
+            "score": 0.80922343,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.7045762621572875
+        }
+      },
+      "id": "h215"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['rooms:status', 'sync']",
+            "urgent": true
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag rooms:status, sync · Profile terms status, timestamp, sync",
+            "score": 0.99842868,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag rooms:status, sync · Profile terms status, timestamp, sync",
+            "score": 0.99371472,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.7718278318589783
+        }
+      },
+      "id": "h219"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "c": {
+            "reason": "Shared scope tags: ['backup', 'release']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "c": {
+            "reason": "Exact priority · Shared tag backup, release · Profile terms release, recovery, expansion",
+            "score": 0.99808644,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag backup, release · Profile terms release, recovery, expansion",
+            "score": 0.99234577,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "c": 0.7637870112054443
+        }
+      },
+      "id": "h223"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['telemetry']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag telemetry · Profile terms telemetry, generation",
+            "score": 0.97839627,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag telemetry · Profile terms telemetry, generation",
+            "score": 0.91358507,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.7411745802690124
+        }
+      },
+      "id": "h227"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['rooms:status']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['rooms:readiness']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag rooms:status · Profile terms status, checkout, room",
+            "score": 0.98551663,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Exact priority · Shared tag rooms:readiness · Profile terms readiness, time, room",
+            "score": 0.98627337,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag rooms:status · Profile terms status, checkout, room",
+            "score": 0.94206651,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared tag rooms:readiness · Profile terms readiness, time, room",
+            "score": 0.94509346,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "a": 0.748539964098816,
+          "d": 0.7718975877346802
+        }
+      },
+      "id": "h231"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['families', 'rooms:allocation']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "e": {
+            "reason": "Exact priority · Shared tag families, rooms:allocation · Profile terms family, allocation, door",
+            "score": 0.99896661,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag families, rooms:allocation · Profile terms family, allocation, door",
+            "score": 0.99586646,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "e": 0.7699610205464172
+        }
+      },
+      "id": "h235"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['energy']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "a": 1.0
+        }
+      },
+      "id": "h239"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared scope tags: ['field']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Exact priority · Shared tag field · Profile terms field",
+            "score": 0.92915969,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "b": 1.0
+        }
+      },
+      "id": "h243"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "coverage": {},
+        "hybrid": {},
+        "verdict_bounded": {}
+      },
+      "id": "h247"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "d": {
+            "reason": "Shared scope tags: ['analytics']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "d": {
+            "reason": "Exact priority · Shared tag analytics · Profile terms wait, guest, analytic",
+            "score": 0.98994832,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag analytics · Profile terms wait, guest, analytic",
+            "score": 0.95979327,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "d": 0.734445601884613
+        }
+      },
+      "id": "h251"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['qa', 'sync']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "f": {
+            "reason": "Exact priority · Shared tag qa, sync · Profile terms upload, test, sync",
+            "score": 0.99978217,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag qa, sync · Profile terms upload, test, sync",
+            "score": 0.99912869,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "f": 0.7725883973815155
+        }
+      },
+      "id": "h255"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['qa', 'sync']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "f": {
+            "reason": "Exact priority · Shared tag qa, sync · Profile terms upload, sync, retry",
+            "score": 0.99846325,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag qa, sync · Profile terms upload, sync, retry",
+            "score": 0.99385301,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "f": 0.8167648202484894
+        }
+      },
+      "id": "h259"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "a": 1.0
+        }
+      },
+      "id": "h263"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "coverage": {},
+        "hybrid": {},
+        "verdict_bounded": {}
+      },
+      "id": "h267"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['rooms:readiness']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "d": {
+            "reason": "Exact priority · Shared tag rooms:readiness · Profile terms readiness, time, room",
+            "score": 0.98627337,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag rooms:readiness · Profile terms readiness, time, room",
+            "score": 0.94509346,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "d": 0.740722212749939
+        }
+      },
+      "id": "h271"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['keys', 'qa']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "f": {
+            "reason": "Exact priority · Shared tag keys, qa · Profile terms key, test, qa",
+            "score": 0.99857748,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag keys, qa · Profile terms key, test, qa",
+            "score": 0.9943099,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "f": 0.7659007001888275
+        }
+      },
+      "id": "h275"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "coverage": {},
+        "hybrid": {},
+        "verdict_bounded": {}
+      },
+      "id": "h279"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['sync']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['rooms']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['families', 'rooms:allocation']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "a": {
+            "reason": "Exact priority · Shared tag sync · Profile terms sync, room",
+            "score": 0.95941157,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Exact priority · Shared tag families, rooms:allocation · Profile terms family, allocation, door",
+            "score": 0.99896661,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag sync · Profile terms sync, room",
+            "score": 0.83764628,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag families, rooms:allocation · Profile terms family, allocation, door",
+            "score": 0.99586646,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "e": 0.7829583497814941
+        }
+      },
+      "id": "h283"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "coverage": {},
+        "hybrid": {},
+        "verdict_bounded": {}
+      },
+      "id": "h287"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['field:mapping', 'imagery', 'panels']",
+            "urgent": true
+          },
+          "f": {
+            "reason": "Adjacent module overlap: ['field']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "e": {
+            "reason": "Exact priority · Shared tag field:mapping, imagery · Profile terms panel, thermal, serial",
+            "score": 0.99997516,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag field:mapping, imagery · Profile terms panel, thermal, serial",
+            "score": 0.99990063,
+            "urgent": true
+          }
+        },
+        "verdict_bounded": {
+          "e": 0.7278438165201568
+        }
+      },
+      "id": "h291"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "c": {
+            "reason": "Shared scope tags: ['billing', 'release']",
+            "urgent": false
+          }
+        },
+        "coverage": {
+          "c": {
+            "reason": "Exact priority · Shared tag billing, release · Profile terms bill, release, gate",
+            "score": 0.9968333,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag billing, release · Profile terms bill, release, gate",
+            "score": 0.98733321,
+            "urgent": false
+          }
+        },
+        "verdict_bounded": {
+          "c": 0.7603922047657776
+        }
+      },
+      "id": "h295"
+    }
+  ],
+  "uncertainty": {
+    "paired_f1": [
+      0.06552706552706555,
+      0.18729133599693504
+    ],
+    "table": {
+      "baseline": {
+        "cp": [
+          0.09481223742972356,
+          0.1905906527220771
+        ],
+        "intervals": {
+          "f1": [
+            0.6621621621621622,
+            0.7738095238095238
+          ],
+          "fp": [
+            19,
+            40
+          ],
+          "fpr": [
+            0.08888888888888889,
+            0.18691588785046728
+          ],
+          "precision": [
+            0.5764705882352941,
+            0.7368421052631579
+          ],
+          "recall": [
+            0.72,
+            0.8833333333333333
+          ],
+          "sent": [
+            1.4791666666666667,
+            2.1041666666666665
+          ]
+        },
+        "observed": {
+          "f1": 0.717948717948718,
+          "fn": 14,
+          "fp": 30,
+          "fpr": 0.13761467889908258,
+          "precision": 0.6511627906976745,
+          "recall": 0.8,
+          "sent": 1.7916666666666667,
+          "tn": 188,
+          "tp": 56
+        },
+        "paths": {
+          "direct": {
+            "ci": [
+              0.0,
+              0.016779101523217488
+            ],
+            "fp": 0,
+            "sent": 8
+          },
+          "other": {
+            "ci": [
+              0.09481223742972356,
+              0.1905906527220771
+            ],
+            "fp": 30,
+            "sent": 78
+          }
+        }
+      },
+      "coverage": {
+        "cp": [
+          0.005021452104094326,
+          0.04631086370539661
+        ],
+        "intervals": {
+          "f1": [
+            0.7878787878787878,
+            0.8993288590604027
+          ],
+          "fp": [
+            1,
+            8
+          ],
+          "fpr": [
+            0.004464285714285714,
+            0.03686635944700461
+          ],
+          "precision": [
+            0.8666666666666667,
+            0.9830508474576272
+          ],
+          "recall": [
+            0.6901408450704225,
+            0.8596491228070176
+          ],
+          "sent": [
+            1.0208333333333333,
+            1.3958333333333333
+          ]
+        },
+        "observed": {
+          "f1": 0.84375,
+          "fn": 16,
+          "fp": 4,
+          "fpr": 0.01834862385321101,
+          "precision": 0.9310344827586207,
+          "recall": 0.7714285714285715,
+          "sent": 1.2083333333333333,
+          "tn": 214,
+          "tp": 54
+        },
+        "paths": {
+          "direct": {
+            "ci": [
+              0.0,
+              0.016779101523217488
+            ],
+            "fp": 0,
+            "sent": 8
+          },
+          "other": {
+            "ci": [
+              0.005021452104094326,
+              0.04631086370539661
+            ],
+            "fp": 4,
+            "sent": 50
+          }
+        }
+      },
+      "hybrid": {
+        "cp": [
+          0.00011612999026366921,
+          0.025291614605808643
+        ],
+        "intervals": {
+          "f1": [
+            0.8062015503875969,
+            0.921875
+          ],
+          "fp": [
+            0,
+            3
+          ],
+          "fpr": [
+            0.0,
+            0.014150943396226415
+          ],
+          "precision": [
+            0.9423076923076923,
+            1.0
+          ],
+          "recall": [
+            0.6901408450704225,
+            0.8596491228070176
+          ],
+          "sent": [
+            0.9791666666666666,
+            1.3333333333333333
+          ]
+        },
+        "observed": {
+          "f1": 0.864,
+          "fn": 16,
+          "fp": 1,
+          "fpr": 0.0045871559633027525,
+          "precision": 0.9818181818181818,
+          "recall": 0.7714285714285715,
+          "sent": 1.1458333333333333,
+          "tn": 217,
+          "tp": 54
+        },
+        "paths": {
+          "direct": {
+            "ci": [
+              0.0,
+              0.016779101523217488
+            ],
+            "fp": 0,
+            "sent": 8
+          },
+          "other": {
+            "ci": [
+              0.00011612999026366921,
+              0.025291614605808643
+            ],
+            "fp": 1,
+            "sent": 47
+          }
+        }
+      },
+      "verdict_bounded": {
+        "cp": [
+          0.0,
+          0.016779101523217488
+        ],
+        "intervals": {
+          "f1": [
+            0.7692307692307693,
+            0.8793103448275862
+          ],
+          "fp": [
+            0,
+            0
+          ],
+          "fpr": [
+            0.0,
+            0.0
+          ],
+          "precision": [
+            1.0,
+            1.0
+          ],
+          "recall": [
+            0.625,
+            0.7846153846153846
+          ],
+          "sent": [
+            0.875,
+            1.1666666666666667
+          ]
+        },
+        "observed": {
+          "f1": 0.8235294117647058,
+          "fn": 21,
+          "fp": 0,
+          "fpr": 0.0,
+          "precision": 1.0,
+          "recall": 0.7,
+          "sent": 1.0208333333333333,
+          "tn": 218,
+          "tp": 49
+        },
+        "paths": {
+          "direct": {
+            "ci": [
+              0.0,
+              0.016779101523217488
+            ],
+            "fp": 0,
+            "sent": 8
+          },
+          "other": {
+            "ci": [
+              0.0,
+              0.016779101523217488
+            ],
+            "fp": 0,
+            "sent": 41
+          }
+        }
+      }
+    }
+  }
+}

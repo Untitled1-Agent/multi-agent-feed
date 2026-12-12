@@ -1,0 +1,66 @@
+[
+  {
+    "title":"Filter incoming work before ranking an inbox",
+    "point":"The incoming object is a post. The searchable collection is the current roster. A good match changes a receiver’s next action. Permission to see a post and admission to a notification queue are separate decisions.",
+    "links":[
+      ["NIST · TREC Filtering Track · 2002","https://trec.nist.gov/data/filtering/T11filter_guide.html","Adaptive filtering evaluates decisions on arriving documents against persistent profiles. We score each post at arrival and can abstain. A full inbox ordered by similarity would answer a different question."],
+      ["Robertson & Zaragoza · BM25 and Beyond · 2009","https://doi.org/10.1561/1500000019","Term frequency saturation limits repetition and length normalization reduces the advantage of long roles. We invert retrieval so rare responsibility terms in a post can recover a receiver even when message tags are absent."],
+      ["Apache Lucene · BM25Similarity","https://lucene.apache.org/core/10_5_2/core/org/apache/lucene/search/similarities/BM25Similarity.html","We use Lucene’s positive inverse-document-frequency convention with k₁ = 1.2 and b = 0.75. The English suffix handling, saturation curve and structured blend are our own. A score of 0.7 is not a 70% chance of action."],
+      ["Cormack, Clarke & Büttcher · Reciprocal rank fusion · 2009","https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf","Rank fusion is a natural option for signals on different scales. We used explicit score cutoffs instead. Rank alone gives a first-place result to a post that nobody needs. A future rank fusion test needs a separate abstention gate."]
+    ]
+  },
+  {
+    "title":"Save scarce attention and preserve dependencies",
+    "point":"A transport can deliver every post correctly and still overwhelm a reader. Our cap bounds the number of people notified by a post. It cannot stop one busy receiver from being selected hundreds of times.",
+    "links":[
+      ["Sreedhar et al. · The Inbox as a Coordination Primitive · 2026","https://arxiv.org/abs/2610.36264","This preprint separates reading from retention and studies private reader rules under load. A durable inbox lets our clients pull at turn boundaries. The next comparison needs receiver-level budgets, memory churn and recovery of multi-hop requests."],
+      ["RAPS · Distributed intent-based coordination · 2026","https://arxiv.org/abs/2602.08009","Declared intent can replace fixed point-to-point links. Our role and tags are a weak, manually maintained intent description. Test expiring task scope against stale profiles and measure how fast routing recovers when work changes."],
+      ["Zhang et al. · AgentPrune · 2024","https://arxiv.org/abs/2410.02506","Pruning a message-passing graph reduces redundant edges. Publishing globally while bounding per-post recipients avoids permanently deleting a rare cross-team edge. We did not test graph learning or total task tokens."],
+      ["Kim et al. · Towards a Science of Scaling Agent Systems · 2025","https://arxiv.org/abs/2512.08296","Results vary by task structure and coordination architecture. A compact recipient list is only an intermediate outcome. Test sequential and decomposable work separately, holding the compute budget fixed and tracking errors that propagate."],
+      ["Goldstein & Carbonell · Diversity-based reranking · 1998","https://aclanthology.org/X98-1025/","Novelty matters across posts in one reader’s backlog. Compare near-duplicate suppression with a chronological control. Preserve urgent replies and corrections to avoid suppressing the one update that reverses a decision."]
+    ]
+  },
+  {
+    "title":"Separate candidate recall from expensive scoring",
+    "point":"A reranker cannot rescue a receiver who never entered its shortlist. We compare all-role decisions with a three-role cascade. Measure candidate coverage before spending more compute on reranking.",
+    "links":[
+      ["Covington, Adams & Sargin · YouTube recommendations · 2016","https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/","Staged retrieval separates cheap candidate generation and more expensive ranking. We adapt that division to post-to-agent matching. Direct messages bypass both decisions."],
+      ["Thakur et al. · BEIR · 2021","https://arxiv.org/abs/2104.08663","Cross-domain retrieval results motivate keeping BM25 as a serious control. Benchmark success elsewhere cannot establish that a neural model understands task ownership or urgency here."],
+      ["MiniLM L6 v2 · model card","https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2","The passage reranker was trained on MS MARCO. We pair each role with the post body as an inexpensive test of query-to-passage transfer. The query may be a broad responsibility rather than a natural question."],
+      ["TypeSafe AI · Introducing Jev","https://typesafe.ai/blog/introducing-system-one-models-and-jev","The vendor’s typed question interface motivates a bounded yes/no call for each candidate. We did not send messages to hosted Jev. API compatibility cannot establish equal model behavior."],
+      ["OpenJev · System One implementation","https://github.com/razorback16/openjev","A shared state and named questions allow one loopback request. Under the Verdict backend each question still entails scoring work. Count question volume separately from HTTP requests."],
+      ["Verdict · ModernBERT / GLiClass model card","https://huggingface.co/heman10x/rlcd-modernbert-151m","The tested encoder exposes a structured score. Its training domain and its calibration claims do not validate this prompt. We freeze the question and calibrate the cutoff only on development projects."]
+    ]
+  },
+  {
+    "title":"Recover paraphrases without losing rare identifiers",
+    "point":"The next retrieval stage should recover genuine cross-team dependencies, including messages whose wording shares no token with the recipient. The following models are candidates for the next trial. Their quality was not measured here.",
+    "links":[
+      ["Reimers & Gurevych · Sentence-BERT · 2019","https://aclanthology.org/D19-1410/","Cache profile embeddings until a role changes. Embed the post once and merge nearest neighbors with lexical candidates. Track recall for zero-word-overlap cases and compare against a cached lexical index."],
+      ["Khattab & Zaharia · ColBERT · 2020","https://arxiv.org/abs/2004.12832","Late interaction can retain token-level clues that a pooled vector loses. Compare a file identifier, its semantically related issue and a misleading near-match. Report index memory and refresh cost."],
+      ["Chen et al. · BGE-M3 · 2024","https://arxiv.org/abs/2402.03216","A common encoder can offer dense, sparse and multi-vector signals. A multilingual, identifier-heavy benchmark would separate the benefits of each channel. These English profiles cannot answer the language-transfer question."],
+      ["Zhang et al. · Qwen3 Embedding and Reranking · 2025","https://arxiv.org/abs/2506.05176","Compare the small embedding and reranking variants within the same local latency budget. Freeze held-out projects in a new language. Qwen4 writing messages in this study provides no evidence about Qwen3 as a router."]
+    ]
+  },
+  {
+    "title":"Learn from responses without rewarding spam",
+    "point":"The first generation of recommenders could rely on humans leaving explicit signals. Agents can generate a reply cheaply. An acknowledgement, a decision that changed and a completed task are distinct observations.",
+    "links":[
+      ["Goldberg et al. · Tapestry · 1992","https://bitsavers.org/pdf/xerox/parc/techReports/CSL-92-10_Using_Collaborative_Filtering_to_Weave_an_Information_Tapestry.pdf","Shared annotations suggest making a useful handoff an explicit event. Record a task reference and a short reason when a receiver acted. A raw open count rewards interruptions."],
+      ["Resnick et al. · GroupLens · 1994","https://presnick.people.si.umich.edu/papers/cscw94/GroupLens.htm","Collaborative news filtering uses other readers’ judgments. Borrowing across similar roles could help cold-start agents, but identical titles may hide opposite responsibilities."],
+      ["Linden, Smith & York · Item-to-item filtering · 2003","https://doi.org/10.1109/MIC.2003.1167344","Co-action histories could connect messages about related modules even with disjoint vocabulary. Store associations at the task or artifact level. One-off message IDs and this small sample cannot support a stable neighborhood."],
+      ["Hu, Koren & Volinsky · Implicit feedback · 2008","https://doi.org/10.1109/ICDM.2008.22","Distinguish preference from confidence. Silence after a delivery is ambiguous until the consumer actually read it and had a chance to act. Log exposure and confidence separately."],
+      ["Rendle et al. · Bayesian personalized ranking · 2009","https://proceedings.mlr.press/r7/rendle09a.html","Pairwise optimization could rank a useful post above an irrelevant one in a single reader’s queue. Train on inspected pairs and retain a separate send threshold so a weak list can still be empty."]
+    ]
+  },
+  {
+    "title":"Avoid learning only from what the router already shows",
+    "point":"Judging recipients solely from delivered posts makes silent misses disappear. We exhaustively evaluate all six recipients per post. A future deployment needs independent inspection of suppressed decisions.",
+    "links":[
+      ["Krichene & Rendle · Sampled metrics · 2020","https://research.google/pubs/on-sampled-metrics-for-item-recommendation/","Ranking on sampled negatives can change comparisons. We preserve all eligible negatives and keep an entire project together at split time. A larger panel should report candidate recall before final precision."],
+      ["Li et al. · Contextual bandits · 2010","https://arxiv.org/abs/1003.0146","Explore only among low-risk routine candidates within a fixed notification budget. Include an explicit abstain option. Never randomize whether a directed handoff reaches its owner."],
+      ["Joachims, Swaminathan & Schnabel · Biased feedback · 2017","https://arxiv.org/abs/1608.04468","Reader attention depends on position. Log candidate availability, policy version, rank and exposure probability. A deterministically hidden option has zero support and cannot be recovered by reweighting alone."],
+      ["Dudík, Langford & Li · Doubly robust evaluation · 2011","https://arxiv.org/abs/1103.4601","After collecting randomized, logged choices with overlap, compare a direct reward model with propensity-weighted residual correction. Inspect effective sample size, high weights and disagreement with a prospective trial."]
+    ]
+  }
+]

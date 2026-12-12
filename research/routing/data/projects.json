@@ -1,0 +1,44 @@
+[
+{"project":"harbor","brief":"A port operator is piloting live berth reservations with shipping partners and tablet crews.","split":"dev","agents":{
+"a":{"role":"Own vessel arrival imports, berth allocation conflicts and booking updates","tags":["port:arrivals","port:booking","api"]},
+"b":{"role":"Coordinate terminal teams, pilot scope, partner readiness and delivery dependencies","tags":["partners","pilot","planning"]},
+"c":{"role":"Approve pilot cutover only after rollback rehearsal and production outage checks","tags":["pilot","release:rollback","outage"]},
+"d":{"role":"Explore queue forecasts and ways to reduce time waiting for a berth","tags":["port:queue","analytics"]},
+"e":{"role":"Keep tide windows and draft clearance calculations correct for deep vessels","tags":["port:tide","clearance"]},
+"f":{"role":"Run tablet regression tests on offline check-in, reconnect and duplicate scans","tags":["qa","tablet","sync"]}}},
+{"project":"museum","brief":"Three museums are sharing a multilingual audio tour with loaned tablets and digital exhibits.","split":"dev","agents":{
+"a":{"role":"Maintain audio playback, track downloads and pause or resume behavior","tags":["audio","player:cache","player:controls"]},
+"b":{"role":"Align curators, vendors, exhibit content handoffs and opening schedules across venues","tags":["partners","exhibit","planning"]},
+"c":{"role":"Gate public launch on content rights approval and store review","tags":["release","rights","store"]},
+"d":{"role":"Explore tour recommendations and compare visitor completion patterns","tags":["analytics","tour:recommendations"]},
+"e":{"role":"Audit screen-reader order and right-to-left Arabic labels on exhibit pages","tags":["accessibility","i18n:ar","exhibit"]},
+"f":{"role":"Test borrowed tablet resets, kiosk sessions and cross-visitor data isolation","tags":["qa","tablet","kiosk"]}}},
+{"project":"orchard","brief":"A growers' cooperative is building a fruit packing dashboard with barcode labels and shipment tracking.","split":"dev","agents":{
+"a":{"role":"Own packing line barcode printing, lot identity and carton scans","tags":["packing:labels","packing:lot","barcode"]},
+"b":{"role":"Coordinate orchard onboarding, packing floor training and carrier handoffs","tags":["partners","training","logistics"]},
+"c":{"role":"Sign off deployment only after legacy inventory totals reconcile and backups restore","tags":["release","inventory","backup"]},
+"d":{"role":"Explore harvest yield forecasts and packing waste patterns","tags":["analytics","packing:waste"]},
+"e":{"role":"Calibrate cold room temperature sensors and flag gaps in chilled transport records","tags":["sensors","logistics:cold"]},
+"f":{"role":"Run shipment tracking regression tests for late, duplicate or reordered carrier events","tags":["qa","logistics","events"]}}},
+{"project":"radio","brief":"A regional podcast network is replacing its manual publishing desk with a shared episode pipeline.","split":"validation","agents":{
+"a":{"role":"Build episode ingestion, audio transcoding and RSS enclosure generation","tags":["audio","feed:rss","ingest"]},
+"b":{"role":"Coordinate station migrations, editorial approvals, sponsor commitments and deadlines","tags":["partners","planning","editorial"]},
+"c":{"role":"Gate feed switchover on redirect coverage and tested fallback to old hosting","tags":["feed:redirects","release","rollback"]},
+"d":{"role":"Explore audience drop-off and experiments with episode previews","tags":["analytics","preview"]},
+"e":{"role":"Align transcript timestamps and speaker labels in caption exports","tags":["accessibility","captions","transcript"]},
+"f":{"role":"Run repeatable ad insertion tests across devices and subscription tiers","tags":["qa","ads","subscriptions"]}}},
+{"project":"rail","brief":"A commuter railway is introducing live journey updates and ticket changes in its passenger app.","split":"test","agents":{
+"a":{"role":"Integrate timetable and platform changes into live journey predictions","tags":["rail:timetable","rail:platform","realtime"]},
+"b":{"role":"Coordinate station staff, operator dependencies, communications and rollout milestones","tags":["partners","planning","rollout"]},
+"c":{"role":"Approve rollout after peak load targets and rollback drills pass","tags":["rollout","performance","rollback"]},
+"d":{"role":"Explore commuter alert fatigue and experiments with notification timing","tags":["analytics","alerts"]},
+"e":{"role":"Check wheelchair routes, lift outages and step-free interchange times","tags":["accessibility","rail:interchange"]},
+"f":{"role":"Run regression tests on ticket exchanges, fare differences and refunds","tags":["qa","tickets","payments"]}}},
+{"project":"loom","brief":"A textile marketplace is connecting independent mills with designers ordering fabric samples online.","split":"test","agents":{
+"a":{"role":"Implement sample ordering, stock reservations and checkout cart updates","tags":["orders","stock","checkout"]},
+"b":{"role":"Coordinate mill onboarding, catalogue readiness, fulfilment handoffs and schedules","tags":["partners","planning","catalogue"]},
+"c":{"role":"Hold public launch until settlement totals reconcile and supplier contracts are signed","tags":["release","payments","partners:contracts"]},
+"d":{"role":"Explore visual fabric search and measure designer discovery of new patterns","tags":["analytics","search","catalogue:patterns"]},
+"e":{"role":"Validate dye lot colour calibration and swatch photography under different lighting","tags":["catalogue:colour","photography"]},
+"f":{"role":"Test parcel labels, split deliveries and shipment tracking regressions","tags":["qa","shipping","orders:tracking"]}}}
+]

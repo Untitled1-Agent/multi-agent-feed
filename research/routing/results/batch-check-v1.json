@@ -1,0 +1,25 @@
+{
+  "changed": [],
+  "hashes": {
+    "batch_check.py": "b7404906cc279e2c227c1ec807e2419cbc6eb2e160db26c35f1243475bdf0911",
+    "test-bounded-v1.jsonl": "50319c20911a67ee341a3887eee92ffea4019dd5811c74167d3d8304e9b8fd00",
+    "test-neural-v1.json": "c0edfc66d45dabc0c25c7ddbfaf0c7585094f8e48b1f7ae8e998b94944af79ed",
+    "test-scores-v1.jsonl": "d3e49085467c1f10f508b85bdb73155994b88bfa8148b71ea2821d116bae5f0d"
+  },
+  "max_abs": 7.748603820800781e-07,
+  "mean_abs": 4.993902670370566e-08,
+  "metrics": {
+    "f1": 0.859504132231405,
+    "fn": 11,
+    "fp": 6,
+    "fpr": 0.02666666666666667,
+    "precision": 0.896551724137931,
+    "recall": 0.8253968253968254,
+    "sent": 1.2083333333333333,
+    "tn": 219,
+    "tp": 52
+  },
+  "p50_ms": 97.1555,
+  "questions": 111,
+  "requests": 46
+}

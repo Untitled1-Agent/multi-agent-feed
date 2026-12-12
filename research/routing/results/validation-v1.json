@@ -1,0 +1,1747 @@
+{
+  "choice": "hybrid",
+  "hashes": {
+    "controls-v1.md": "b65e0b3649476fa335c54a29b66b1f55661a4d29e8d50b5329273ad23a88fc59",
+    "dev-v1.json": "fccb8eb47853c006c21efa18b4244cdb592d478b06af2f21ed96f276b7c6f33b",
+    "experiment_v2.py": "2ef97361c11188ac50600a8873c99f089117915b6fd73f767727333828ed839e",
+    "grid-v1.json": "9bb34a373ae401729434b525edfa3704ffde24347aa7c6064d95e453c3fab3f0",
+    "preregistration-v1.md": "e6a5a95687162a54f0636d4fd5318e0a4d782c890732d9f8680105a9e2b7b0e5",
+    "projects.json": "7ebfcec51746845e1d07a03d6959422d43f0b503db7a3163ab1c92350c325b84",
+    "ranking_v1.py": "777602e8e84bf88aae2e400840c4e22449e11364e12d0e44e94978acc9ef1afa",
+    "split-v1.json": "04e9909855220d954b4d7447295a90995b4a1bf82740a68be57ca14a05730e58",
+    "validation.jsonl": "bd3c957aba943ed474d2c5512bee8947f0c7bd045bb988fe0ac70e0b1606e8f0"
+  },
+  "messages": 24,
+  "metrics": {
+    "baseline": {
+      "f1": 0.7692307692307693,
+      "fn": 10,
+      "fp": 5,
+      "fpr": 0.045871559633027525,
+      "precision": 0.8333333333333334,
+      "recall": 0.7142857142857143,
+      "sent": 1.25,
+      "tn": 104,
+      "tp": 25
+    },
+    "bm25": {
+      "f1": 0.78125,
+      "fn": 10,
+      "fp": 4,
+      "fpr": 0.03669724770642202,
+      "precision": 0.8620689655172413,
+      "recall": 0.7142857142857143,
+      "sent": 1.2083333333333333,
+      "tn": 105,
+      "tp": 25
+    },
+    "broadcast": {
+      "f1": 0.39106145251396646,
+      "fn": 0,
+      "fp": 109,
+      "fpr": 1.0,
+      "precision": 0.24305555555555555,
+      "recall": 1.0,
+      "sent": 6.0,
+      "tn": 0,
+      "tp": 35
+    },
+    "exact": {
+      "f1": 0.8064516129032258,
+      "fn": 10,
+      "fp": 2,
+      "fpr": 0.01834862385321101,
+      "precision": 0.9259259259259259,
+      "recall": 0.7142857142857143,
+      "sent": 1.125,
+      "tn": 107,
+      "tp": 25
+    },
+    "hybrid": {
+      "f1": 0.8125,
+      "fn": 9,
+      "fp": 3,
+      "fpr": 0.027522935779816515,
+      "precision": 0.896551724137931,
+      "recall": 0.7428571428571429,
+      "sent": 1.2083333333333333,
+      "tn": 106,
+      "tp": 26
+    },
+    "random": {
+      "f1": 0.3225806451612903,
+      "fn": 25,
+      "fp": 17,
+      "fpr": 0.1559633027522936,
+      "precision": 0.37037037037037035,
+      "recall": 0.2857142857142857,
+      "sent": 1.125,
+      "tn": 92,
+      "tp": 10
+    }
+  },
+  "random": {
+    "f1": [
+      0.3225806451612903,
+      0.22580645161290322,
+      0.22580645161290322
+    ],
+    "mean": 0.25806451612903225,
+    "p10_nearest_rank": 0.22580645161290322,
+    "sd": 0.045619792334615966,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "shortlist": {
+    "bm25": {
+      "cap": 2,
+      "method": "bm25",
+      "threshold": 0.7
+    },
+    "exact": {
+      "cap": 3,
+      "method": "exact",
+      "threshold": 1.0
+    },
+    "hybrid": {
+      "cap": 2,
+      "method": "hybrid",
+      "threshold": 0.8,
+      "weight": 0.6
+    }
+  },
+  "split": "validation",
+  "trace": [
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['planning']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms station, plann",
+            "score": 0.78773261,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag planning",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag planning · Profile terms station, plann",
+            "score": 0.91509304,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v137"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Direct",
+            "urgent": true
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Direct",
+            "urgent": true
+          }
+        }
+      },
+      "id": "v144"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Direct",
+            "urgent": true
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Direct",
+            "urgent": true
+          }
+        }
+      },
+      "id": "v151"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['audio']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['captions']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms audio, ingestion, episode",
+            "score": 0.89814938,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Profile terms transcript, caption, timestamp",
+            "score": 0.99548651,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag audio",
+            "score": 1.0,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag captions",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag audio · Profile terms audio, ingestion, episode",
+            "score": 0.95925975,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag captions · Profile terms transcript, caption, timestamp",
+            "score": 0.9981946,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v158"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['audio', 'ingest']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms audio, ingest, episode",
+            "score": 0.89814938,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag audio, ingest",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag audio, ingest · Profile terms audio, ingest, episode",
+            "score": 0.95925975,
+            "urgent": false
+          }
+        },
+        "random": {
+          "c": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v165"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['feed']",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Shared scope tags: ['partners']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['feed:redirects', 'rollback']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms redirect, rollback, old",
+            "score": 0.98970318,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag partners",
+            "score": 1.0,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag feed:redirects, rollback",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag partners · Profile terms partner",
+            "score": 0.81571006,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag feed:redirects, rollback · Profile terms redirect, rollback, old",
+            "score": 0.99588127,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v172"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "e": {
+            "reason": "Shared scope tags: ['accessibility', 'captions', 'transcript']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "e": {
+            "reason": "Profile terms transcript, caption, timestamp",
+            "score": 0.98990861,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "e": {
+            "reason": "Shared tag accessibility, captions",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag accessibility, captions · Profile terms transcript, caption, timestamp",
+            "score": 0.99596344,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v179"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['audio', 'ingest']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms audio, transcod, ingest",
+            "score": 0.97715579,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag audio, ingest",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag audio, ingest · Profile terms audio, transcod, ingest",
+            "score": 0.99086232,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v186"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['ads', 'qa', 'subscriptions']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms subscription, tier, qa",
+            "score": 0.99757342,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag ads, qa",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag ads, qa · Profile terms subscription, tier, qa",
+            "score": 0.99902937,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v193"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "e": {
+            "reason": "Shared scope tags: ['accessibility', 'captions']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "e": {
+            "reason": "Profile terms transcript, caption, timestamp",
+            "score": 0.99798129,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "e": {
+            "reason": "Shared tag accessibility, captions",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag accessibility, captions · Profile terms transcript, caption, timestamp",
+            "score": 0.99919252,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v200"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['planning']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms plann, partner",
+            "score": 0.78773261,
+            "urgent": true
+          },
+          "c": {
+            "reason": "Profile terms redirect, rollback, fallback",
+            "score": 0.95831246,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag planning",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag planning · Profile terms plann, partner",
+            "score": 0.91509304,
+            "urgent": true
+          },
+          "c": {
+            "reason": "Profile terms redirect, rollback, fallback",
+            "score": 0.95831246,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v207"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['feed']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['feed:redirects', 'release']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms enclosure, feed, episode",
+            "score": 0.82562063,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Profile terms redirect, release, old",
+            "score": 0.97880888,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "c": {
+            "reason": "Shared tag feed:redirects, release",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared module feed · Profile terms enclosure, feed, episode",
+            "score": 0.85700892,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag feed:redirects, release · Profile terms redirect, release, old",
+            "score": 0.99152355,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v214"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['partners']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['release', 'rollback']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms station, partner",
+            "score": 0.78773261,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Profile terms rollback, release, old",
+            "score": 0.94425613,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag partners",
+            "score": 1.0,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag release, rollback",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag partners · Profile terms station, partner",
+            "score": 0.91509304,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag release, rollback · Profile terms rollback, release, old",
+            "score": 0.97770245,
+            "urgent": false
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v408"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['audio']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['captions']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms audio, episode",
+            "score": 0.78494107,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Profile terms caption, export",
+            "score": 0.84979137,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag audio",
+            "score": 1.0,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag captions",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag audio · Profile terms audio, episode",
+            "score": 0.91397643,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag captions · Profile terms caption, export",
+            "score": 0.93991655,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v417"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v426"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v435"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "d": {
+            "reason": "Shared scope tags: ['analytics', 'preview']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "d": {
+            "reason": "Profile terms preview, drop, analytic",
+            "score": 0.96500827,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Profile terms label, export",
+            "score": 0.79995734,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "d": {
+            "reason": "Shared tag analytics, preview",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag analytics, preview · Profile terms preview, drop, analytic",
+            "score": 0.98600331,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v444"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['ingest']",
+            "urgent": false
+          }
+        },
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag ingest",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag ingest · Profile terms ingest",
+            "score": 0.8105624,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v453"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v462"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['editorial']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared scope tags: ['ads']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms editorial, sponsor, approval",
+            "score": 0.92671717,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Profile terms off, episode",
+            "score": 0.75237189,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag editorial",
+            "score": 1.0,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared tag ads",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag editorial · Profile terms editorial, sponsor, approval",
+            "score": 0.97068687,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared tag ads · Profile terms ads",
+            "score": 0.8105624,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v471"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['feed']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['feed:redirects']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms redirect, old, feed",
+            "score": 0.91024569,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "c": {
+            "reason": "Shared tag feed:redirects",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag feed:redirects · Profile terms redirect, old, feed",
+            "score": 0.96409828,
+            "urgent": true
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v480"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "c": {
+            "reason": "Shared scope tags: ['rollback']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms audio, episode",
+            "score": 0.78494107,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Profile terms rollback, old, host",
+            "score": 0.88527771,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "c": {
+            "reason": "Shared tag rollback",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag rollback · Profile terms rollback, old, host",
+            "score": 0.95411108,
+            "urgent": false
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v489"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['planning']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms plann, approval",
+            "score": 0.78773261,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag planning",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag planning · Profile terms plann, approval",
+            "score": 0.91509304,
+            "urgent": true
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v498"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['qa', 'subscriptions']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms subscription, run, qa",
+            "score": 0.96235289,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag qa, subscriptions",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag qa, subscriptions · Profile terms subscription, run, qa",
+            "score": 0.98494116,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "v507"
+    }
+  ]
+}

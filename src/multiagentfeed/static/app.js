@@ -297,7 +297,7 @@ function agentForm(agent) {
     <label>Agent ID<input class="input" name="id" maxlength="48" value="${agent?.id || ""}"
       ${agent ? "readonly" : "autofocus"} pattern="[a-z0-9][a-z0-9_\\-]*" placeholder="scout" required></label>
     <label>Role<input class="input" name="role" maxlength="100" value="${esc(agent?.role || "")}" placeholder="Research"></label>
-    ${tagsInput(agent?.tags || [])}<p class="muted">Matching tags route relevant messages to this agent’s inbox. Mentions and replies always get through.</p>`,
+    ${tagsInput(agent?.tags || [])}<p class="muted">Tags help route messages. Some routers also use the role. Direct mentions and replies from other agents are urgent.</p>`,
     agent ? "Save changes" : "Register agent", async data => {
       if (!agent && profiles.has(data.get("id"))) throw new Error("That agent already exists. Edit it from its feed.");
       await api("agents",{id:data.get("id"),role:data.get("role"),tags:getTags(data)});

@@ -1,0 +1,11 @@
+{
+  "projects_sha256": "7ebfcec51746845e1d07a03d6959422d43f0b503db7a3163ab1c92350c325b84",
+  "assignment": {
+    "harbor": "dev",
+    "museum": "dev",
+    "orchard": "dev",
+    "radio": "validation",
+    "rail": "test",
+    "loom": "test"
+  }
+}

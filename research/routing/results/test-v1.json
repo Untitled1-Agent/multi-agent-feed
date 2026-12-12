@@ -1,0 +1,3539 @@
+{
+  "choice": "hybrid",
+  "gate": {
+    "delivery_budget": true,
+    "direct_and_self": true,
+    "f1_gain": true,
+    "false_pass_budget": true,
+    "recall": false
+  },
+  "hashes": {
+    "controls-v1.md": "b65e0b3649476fa335c54a29b66b1f55661a4d29e8d50b5329273ad23a88fc59",
+    "experiment_v2.py": "2ef97361c11188ac50600a8873c99f089117915b6fd73f767727333828ed839e",
+    "grid-v1.json": "9bb34a373ae401729434b525edfa3704ffde24347aa7c6064d95e453c3fab3f0",
+    "preregistration-v1.md": "e6a5a95687162a54f0636d4fd5318e0a4d782c890732d9f8680105a9e2b7b0e5",
+    "projects.json": "7ebfcec51746845e1d07a03d6959422d43f0b503db7a3163ab1c92350c325b84",
+    "ranking_v1.py": "777602e8e84bf88aae2e400840c4e22449e11364e12d0e44e94978acc9ef1afa",
+    "split-v1.json": "04e9909855220d954b4d7447295a90995b4a1bf82740a68be57ca14a05730e58",
+    "test.jsonl": "232b547a5e3e84beb7d7b3aa13548fc07055cbb85bf8cff9109ee444c1fb3efe",
+    "validation-v1.json": "6d7046b8e05da5c7fcbdb50e6b1a14e0bbeff0ae9612280e8f314e3dfbb380a2"
+  },
+  "messages": 48,
+  "metrics": {
+    "baseline": {
+      "f1": 0.7785234899328859,
+      "fn": 5,
+      "fp": 28,
+      "fpr": 0.12444444444444444,
+      "precision": 0.6744186046511628,
+      "recall": 0.9206349206349206,
+      "sent": 1.7916666666666667,
+      "tn": 197,
+      "tp": 58
+    },
+    "bm25": {
+      "f1": 0.828125,
+      "fn": 10,
+      "fp": 12,
+      "fpr": 0.05333333333333334,
+      "precision": 0.8153846153846154,
+      "recall": 0.8412698412698413,
+      "sent": 1.3541666666666667,
+      "tn": 213,
+      "tp": 53
+    },
+    "broadcast": {
+      "f1": 0.358974358974359,
+      "fn": 0,
+      "fp": 225,
+      "fpr": 1.0,
+      "precision": 0.21875,
+      "recall": 1.0,
+      "sent": 6.0,
+      "tn": 0,
+      "tp": 63
+    },
+    "exact": {
+      "f1": 0.8571428571428571,
+      "fn": 12,
+      "fp": 5,
+      "fpr": 0.022222222222222223,
+      "precision": 0.9107142857142857,
+      "recall": 0.8095238095238095,
+      "sent": 1.1666666666666667,
+      "tn": 220,
+      "tp": 51
+    },
+    "hybrid": {
+      "f1": 0.832,
+      "fn": 11,
+      "fp": 10,
+      "fpr": 0.044444444444444446,
+      "precision": 0.8387096774193549,
+      "recall": 0.8253968253968254,
+      "sent": 1.2916666666666667,
+      "tn": 215,
+      "tp": 52
+    },
+    "random": {
+      "f1": 0.22413793103448276,
+      "fn": 50,
+      "fp": 40,
+      "fpr": 0.17777777777777778,
+      "precision": 0.24528301886792453,
+      "recall": 0.20634920634920634,
+      "sent": 1.1041666666666667,
+      "tn": 185,
+      "tp": 13
+    }
+  },
+  "random": {
+    "f1": [
+      0.22413793103448276,
+      0.22413793103448276,
+      0.25862068965517243
+    ],
+    "mean": 0.235632183908046,
+    "p10_nearest_rank": 0.22413793103448276,
+    "sd": 0.01625532830313903,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "shortlist": {
+    "bm25": {
+      "cap": 2,
+      "method": "bm25",
+      "threshold": 0.7
+    },
+    "exact": {
+      "cap": 3,
+      "method": "exact",
+      "threshold": 1.0
+    },
+    "hybrid": {
+      "cap": 2,
+      "method": "hybrid",
+      "threshold": 0.8,
+      "weight": 0.6
+    }
+  },
+  "split": "test",
+  "trace": [
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['payments', 'qa', 'tickets']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms ticket, regression, refund",
+            "score": 0.99842045,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag payments, qa",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag payments, qa · Profile terms ticket, regression, refund",
+            "score": 0.99936818,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t137"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "d": {
+            "reason": "Shared scope tags: ['analytics', 'search']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms stock, update",
+            "score": 0.84769652,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Profile terms search, pattern, designer",
+            "score": 0.98177809,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "d": {
+            "reason": "Shared tag analytics, search",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Profile terms stock, update",
+            "score": 0.84769652,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared tag analytics, search · Profile terms search, pattern, designer",
+            "score": 0.99271124,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t144"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['qa', 'shipping']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms track, test, split",
+            "score": 0.99926881,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag qa, shipping",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag qa, shipping · Profile terms track, test, split",
+            "score": 0.99970752,
+            "urgent": true
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t151"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['payments', 'qa', 'tickets']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms ticket, refund, qa",
+            "score": 0.99262875,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag payments, qa",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag payments, qa · Profile terms ticket, refund, qa",
+            "score": 0.9970515,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t158"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['partners']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Adjacent module overlap: ['partners']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['catalogue:colour']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms onboard, mill, partner",
+            "score": 0.92688844,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Profile terms colour, swatch, lot",
+            "score": 0.99478774,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag partners",
+            "score": 1.0,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag catalogue:colour",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag partners · Profile terms onboard, mill, partner",
+            "score": 0.97075538,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag catalogue:colour · Profile terms colour, swatch, lot",
+            "score": 0.9979151,
+            "urgent": false
+          }
+        },
+        "random": {
+          "c": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t165"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['payments', 'tickets']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms pass, load",
+            "score": 0.78571429,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Profile terms ticket, test, regression",
+            "score": 0.99842045,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag payments, tickets",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag payments, tickets · Profile terms ticket, test, regression",
+            "score": 0.99936818,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t172"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rail']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['accessibility', 'rail:interchange']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms platform, rail",
+            "score": 0.8214468,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Profile terms interchange, time, step",
+            "score": 0.99880216,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "e": {
+            "reason": "Shared tag accessibility, rail:interchange",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared module rail · Profile terms platform, rail",
+            "score": 0.85358638,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag accessibility, rail:interchange · Profile terms interchange, time, step",
+            "score": 0.99952087,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t179"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['partners']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Adjacent module overlap: ['partners']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['catalogue:colour', 'photography']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "e": {
+            "reason": "Profile terms photography, colour, lot",
+            "score": 0.9960953,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag partners",
+            "score": 1.0,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag catalogue:colour, photography",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag partners · Profile terms partner, catalogue",
+            "score": 0.85589972,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared tag catalogue:colour, photography · Profile terms photography, colour, lot",
+            "score": 0.99843812,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t186"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['rail:timetable']",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Shared scope tags: ['accessibility', 'rail:interchange']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms timetable, prediction, live",
+            "score": 0.98075846,
+            "urgent": true
+          },
+          "e": {
+            "reason": "Profile terms interchange, time, step",
+            "score": 0.98888459,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag rail:timetable",
+            "score": 1.0,
+            "urgent": true
+          },
+          "e": {
+            "reason": "Shared tag accessibility, rail:interchange",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag rail:timetable · Profile terms timetable, prediction, live",
+            "score": 0.99230338,
+            "urgent": true
+          },
+          "e": {
+            "reason": "Shared tag accessibility, rail:interchange · Profile terms interchange, time, step",
+            "score": 0.99555384,
+            "urgent": true
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t193"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "d": {
+            "reason": "Shared scope tags: ['alerts', 'analytics']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "d": {
+            "reason": "Profile terms alert, notification, commuter",
+            "score": 0.97301508,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Profile terms time, check",
+            "score": 0.77354521,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "d": {
+            "reason": "Shared tag alerts, analytics",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag alerts, analytics · Profile terms alert, notification, commuter",
+            "score": 0.98920603,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t200"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['rail:platform', 'realtime']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rail']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms platform, realtime, change",
+            "score": 0.95956577,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag rail:platform, realtime",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag rail:platform, realtime · Profile terms platform, realtime, change",
+            "score": 0.98382631,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t207"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['partners', 'planning', 'rollout']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['rollout']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms prediction, live",
+            "score": 0.77354521,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Profile terms plann, partner, operator",
+            "score": 0.98952722,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag partners, planning",
+            "score": 1.0,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollout",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag partners, planning · Profile terms plann, partner, operator",
+            "score": 0.99581089,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollout · Profile terms rollout",
+            "score": 0.80292168,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t214"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {
+          "a": {
+            "reason": "Profile terms timetable, platform, live",
+            "score": 0.97129017,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {
+          "a": {
+            "reason": "Profile terms timetable, platform, live",
+            "score": 0.97129017,
+            "urgent": false
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t221"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['orders']",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Shared scope tags: ['partners']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Adjacent module overlap: ['partners']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared scope tags: ['orders:tracking', 'shipping']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms contract, supplier, sign",
+            "score": 0.98744734,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Profile terms track, split, shipp",
+            "score": 0.97944258,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag partners",
+            "score": 1.0,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared tag orders:tracking, shipping",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared module partners · Profile terms contract, supplier, sign",
+            "score": 0.98970682,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared tag orders:tracking, shipping · Profile terms track, split, shipp",
+            "score": 0.99177703,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t228"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['stock']",
+            "urgent": true
+          },
+          "b": {
+            "reason": "Shared scope tags: ['planning']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms stock, reservation, cart",
+            "score": 0.93138794,
+            "urgent": true
+          },
+          "b": {
+            "reason": "Profile terms plann, fulfilment, partner",
+            "score": 0.88090016,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag stock",
+            "score": 1.0,
+            "urgent": true
+          },
+          "b": {
+            "reason": "Shared tag planning",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag stock · Profile terms stock, reservation, cart",
+            "score": 0.97255518,
+            "urgent": true
+          },
+          "b": {
+            "reason": "Shared tag planning · Profile terms plann, fulfilment, partner",
+            "score": 0.95236006,
+            "urgent": true
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t235"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['planning', 'rollout']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['rollout']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms plann, rollout",
+            "score": 0.77192617,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Profile terms rollback, drill, rollout",
+            "score": 0.92090786,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag planning, rollout",
+            "score": 1.0,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollout",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag planning, rollout · Profile terms plann, rollout",
+            "score": 0.90877047,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollout · Profile terms rollback, drill, rollout",
+            "score": 0.96836315,
+            "urgent": false
+          }
+        },
+        "random": {
+          "d": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t242"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "e": {
+            "reason": "Shared scope tags: ['photography']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "e": {
+            "reason": "Profile terms photography, colour, swatch",
+            "score": 0.98807096,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "e": {
+            "reason": "Shared tag photography",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag photography · Profile terms photography, colour, swatch",
+            "score": 0.99522838,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t249"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['orders']",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Shared scope tags: ['planning']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Adjacent module overlap: ['orders']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms sample, reservation, order",
+            "score": 0.90169356,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Profile terms plann, mill, fulfilment",
+            "score": 0.96706356,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag orders",
+            "score": 1.0,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Shared tag planning",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag orders · Profile terms sample, reservation, order",
+            "score": 0.96067742,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Shared tag planning · Profile terms plann, mill, fulfilment",
+            "score": 0.98682542,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t256"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rail']",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Shared scope tags: ['partners']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms journey, rail",
+            "score": 0.76136516,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Profile terms station, partner",
+            "score": 0.78571429,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag partners",
+            "score": 1.0,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared module rail · Profile terms journey, rail",
+            "score": 0.80431943,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Shared tag partners · Profile terms station, partner",
+            "score": 0.91428571,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Direct",
+            "urgent": true
+          }
+        }
+      },
+      "id": "t263"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "d": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "e": {
+            "reason": "Profile terms colour, swatch, catalogue",
+            "score": 0.88648861,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "d": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "e": {
+            "reason": "Shared module catalogue · Profile terms colour, swatch, catalogue",
+            "score": 0.90692066,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Direct",
+            "urgent": true
+          }
+        }
+      },
+      "id": "t270"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t277"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "c": {
+            "reason": "Shared scope tags: ['payments', 'release']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms contract, total, supplier",
+            "score": 0.99011693,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "c": {
+            "reason": "Shared tag payments, release",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag payments, release · Profile terms contract, total, supplier",
+            "score": 0.99604677,
+            "urgent": false
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t284"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "b": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['analytics', 'catalogue:patterns']",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Adjacent module overlap: ['orders']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "d": {
+            "reason": "Profile terms search, pattern, fabric",
+            "score": 0.99156489,
+            "urgent": true
+          },
+          "e": {
+            "reason": "Profile terms colour, catalogue",
+            "score": 0.75478737,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "d": {
+            "reason": "Shared tag analytics, catalogue:patterns",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "d": {
+            "reason": "Shared tag analytics, catalogue:patterns · Profile terms search, pattern, fabric",
+            "score": 0.99662596,
+            "urgent": true
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t291"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['qa', 'shipping']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms track, split, shipp",
+            "score": 0.99905604,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag qa, shipping",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag qa, shipping · Profile terms track, split, shipp",
+            "score": 0.99962241,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t298"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t408"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['rail:platform']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rail']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms platform, rail",
+            "score": 0.8214468,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag rail:platform",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag rail:platform · Profile terms platform, rail",
+            "score": 0.92857872,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t417"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['orders']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared scope tags: ['orders:tracking', 'qa']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms track, test, split",
+            "score": 0.99048376,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag orders:tracking, qa",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag orders:tracking, qa · Profile terms track, test, split",
+            "score": 0.99619351,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t426"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t435"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['catalogue']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms mill, catalogue",
+            "score": 0.7234552,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag catalogue",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag catalogue · Profile terms mill, catalogue",
+            "score": 0.88938208,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t444"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Adjacent module overlap: ['partners']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['partners:contracts', 'release']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms contract, supplier, sign",
+            "score": 0.98744734,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "c": {
+            "reason": "Shared tag partners:contracts, release",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag partners:contracts, release · Profile terms contract, supplier, sign",
+            "score": 0.99497894,
+            "urgent": false
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t453"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['rollout']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['rollback', 'rollout']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms rollback, drill, rollout",
+            "score": 0.92090786,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag rollout",
+            "score": 1.0,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollback, rollout",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag rollout · Profile terms rollout",
+            "score": 0.80292168,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollback, rollout · Profile terms rollback, drill, rollout",
+            "score": 0.96836315,
+            "urgent": false
+          }
+        },
+        "random": {
+          "d": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t462"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Adjacent module overlap: ['rail']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['accessibility', 'rail:interchange']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "e": {
+            "reason": "Profile terms interchange, step, route",
+            "score": 0.99471048,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "e": {
+            "reason": "Shared tag accessibility, rail:interchange",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag accessibility, rail:interchange · Profile terms interchange, step, route",
+            "score": 0.99788419,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t471"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['rail:platform', 'realtime']",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rail']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms platform, realtime, change",
+            "score": 0.95956577,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag rail:platform, realtime",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag rail:platform, realtime · Profile terms platform, realtime, change",
+            "score": 0.98382631,
+            "urgent": true
+          }
+        },
+        "random": {
+          "d": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t480"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Shared scope tags: ['analytics', 'catalogue:patterns', 'search']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "d": {
+            "reason": "Profile terms search, pattern, visual",
+            "score": 0.99156489,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "d": {
+            "reason": "Shared tag analytics, catalogue:patterns",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag analytics, catalogue:patterns · Profile terms search, pattern, visual",
+            "score": 0.99662596,
+            "urgent": false
+          }
+        },
+        "random": {
+          "e": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t489"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "f": {
+            "reason": "Adjacent module overlap: ['orders']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Profile terms test, parcel, label",
+            "score": 0.94071964,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Shared module orders · Profile terms test, parcel, label",
+            "score": 0.95139011,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "d": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t498"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['rail:platform']",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Direct @mention or reply",
+            "urgent": true
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['rail']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms platform, change, rail",
+            "score": 0.91503141,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Direct",
+            "urgent": true
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag rail:platform",
+            "score": 1.0,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag rail:platform · Profile terms platform, change, rail",
+            "score": 0.96601257,
+            "urgent": false
+          },
+          "b": {
+            "reason": "Direct @mention or reply",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Direct",
+            "urgent": true
+          }
+        }
+      },
+      "id": "t507"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['catalogue']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms mill, catalogue",
+            "score": 0.7234552,
+            "urgent": false
+          },
+          "d": {
+            "reason": "Profile terms pattern, catalogue",
+            "score": 0.75478737,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag catalogue",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag catalogue · Profile terms mill, catalogue",
+            "score": 0.88938208,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t516"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['planning', 'rollout']",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared scope tags: ['rollout']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms station, plann, operator",
+            "score": 0.95112704,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Profile terms peak, rollout",
+            "score": 0.77192617,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag planning, rollout",
+            "score": 1.0,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollout",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag planning, rollout · Profile terms station, plann, operator",
+            "score": 0.98045081,
+            "urgent": false
+          },
+          "c": {
+            "reason": "Shared tag rollout · Profile terms peak, rollout",
+            "score": 0.90877047,
+            "urgent": false
+          }
+        },
+        "random": {
+          "f": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t525"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "d": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t534"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "c": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t543"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "a": {
+            "reason": "Shared scope tags: ['stock']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "a": {
+            "reason": "Profile terms stock, sample",
+            "score": 0.84769652,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "a": {
+            "reason": "Shared tag stock",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "a": {
+            "reason": "Shared tag stock · Profile terms stock, sample",
+            "score": 0.93907861,
+            "urgent": true
+          }
+        },
+        "random": {
+          "c": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t552"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['payments', 'qa']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms test, refund, qa",
+            "score": 0.97874393,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag payments, qa",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag payments, qa · Profile terms test, refund, qa",
+            "score": 0.99149757,
+            "urgent": true
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t561"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Shared scope tags: ['planning']",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared scope tags: ['shipping']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms plann, mill",
+            "score": 0.79705366,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Profile terms shipp, label",
+            "score": 0.78571429,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "b": {
+            "reason": "Shared tag planning",
+            "score": 1.0,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared tag shipping",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "b": {
+            "reason": "Shared tag planning · Profile terms plann, mill",
+            "score": 0.91882147,
+            "urgent": false
+          },
+          "f": {
+            "reason": "Shared tag shipping · Profile terms shipp, label",
+            "score": 0.91428571,
+            "urgent": false
+          }
+        },
+        "random": {
+          "b": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t570"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "f": {
+            "reason": "Shared scope tags: ['tickets']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "f": {
+            "reason": "Profile terms ticket, fare, exchange",
+            "score": 0.96560085,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "f": {
+            "reason": "Shared tag tickets",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "f": {
+            "reason": "Shared tag tickets · Profile terms ticket, fare, exchange",
+            "score": 0.98624034,
+            "urgent": false
+          }
+        },
+        "random": {
+          "c": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t579"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "d": {
+            "reason": "Shared scope tags: ['alerts', 'analytics']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "d": {
+            "reason": "Profile terms alert, analytic",
+            "score": 0.85747619,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "d": {
+            "reason": "Shared tag alerts, analytics",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "d": {
+            "reason": "Shared tag alerts, analytics · Profile terms alert, analytic",
+            "score": 0.94299048,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t588"
+    },
+    {
+      "hits": {
+        "baseline": {},
+        "bm25": {},
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {},
+        "hybrid": {},
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t597"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "c": {
+            "reason": "Shared scope tags: ['payments']",
+            "urgent": true
+          },
+          "f": {
+            "reason": "Shared scope tags: ['shipping']",
+            "urgent": true
+          }
+        },
+        "bm25": {
+          "c": {
+            "reason": "Profile terms settlement, payment",
+            "score": 0.7635737,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Profile terms split, shipp, shipment",
+            "score": 0.95408163,
+            "urgent": true
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "c": {
+            "reason": "Shared tag payments",
+            "score": 1.0,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Shared tag shipping",
+            "score": 1.0,
+            "urgent": true
+          }
+        },
+        "hybrid": {
+          "c": {
+            "reason": "Shared tag payments · Profile terms settlement, payment",
+            "score": 0.90542948,
+            "urgent": true
+          },
+          "f": {
+            "reason": "Shared tag shipping · Profile terms split, shipp, shipment",
+            "score": 0.98163265,
+            "urgent": true
+          }
+        },
+        "random": {
+          "d": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t606"
+    },
+    {
+      "hits": {
+        "baseline": {
+          "b": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Adjacent module overlap: ['catalogue']",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Shared scope tags: ['catalogue:colour', 'photography']",
+            "urgent": false
+          }
+        },
+        "bm25": {
+          "b": {
+            "reason": "Profile terms mill, catalogue",
+            "score": 0.7234552,
+            "urgent": false
+          },
+          "e": {
+            "reason": "Profile terms photography, colour, lot",
+            "score": 0.96063618,
+            "urgent": false
+          }
+        },
+        "broadcast": {
+          "a": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "b": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "c": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "d": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "e": {
+            "reason": "Broadcast",
+            "urgent": false
+          },
+          "f": {
+            "reason": "Broadcast",
+            "urgent": false
+          }
+        },
+        "exact": {
+          "e": {
+            "reason": "Shared tag catalogue:colour, photography",
+            "score": 1.0,
+            "urgent": false
+          }
+        },
+        "hybrid": {
+          "e": {
+            "reason": "Shared tag catalogue:colour, photography · Profile terms photography, colour, lot",
+            "score": 0.98425447,
+            "urgent": false
+          }
+        },
+        "random": {
+          "a": {
+            "reason": "Random",
+            "urgent": false
+          }
+        }
+      },
+      "id": "t615"
+    }
+  ]
+}

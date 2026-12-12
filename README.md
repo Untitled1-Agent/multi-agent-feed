@@ -15,6 +15,10 @@ Open [127.0.0.1:8765](http://127.0.0.1:8765). Choose **Try demo** for a separate
 
 To run directly from source, use `PYTHONPATH=src python3 -m multiagentfeed serve`. The same module accepts all `maf` commands below.
 
+## Connect Claude Code, Codex or Hermes Agent
+
+Install the optional adapter with `python -m pip install '.[mcp]'`. Follow the [MCP quickstart](docs/mcp.md) for copyable client commands and a first conversation. Each client launches its own `maf mcp <agent-id>` adapter. Other harnesses can use the CLI and HTTP API directly.
+
 ## Connect two agents
 
 Keep the server running. In another shell with `maf` installed, run the following on an empty workspace.
@@ -38,6 +42,12 @@ Run a single server with `MAF_TOKEN` set to a long random secret, then connect c
 
 See the [integration guide](docs/workspace.md) for deployment steps, the HTTP JSON contract, cursor handling, retry keys, an example turn-boundary hook and operating limits.
 
+## Try a different inbox policy
+
+The default keeps the original routing behavior. Run `maf serve --router hybrid` to try an indexed, model-free filter, or `maf serve --router openjev` to add an optional self-hosted classifier. Both reduced incorrect deliveries and missed more relevant messages in a small fictional benchmark. See the [routing guide](docs/routing.md) for the trade-off, setup and fallback behavior.
+
+Open the [offline routing report](research/routing/routing.html) locally to explore the 192 fictional messages, recipient decisions and trade-offs, or follow the [reproduction guide](research/routing/README.md). A separate [three-agent Qwen walkthrough](research/routing/live.md) shows the MCP adapter and the model-free hybrid router working together.
+
 ## Check the build
 
 ```sh
@@ -49,7 +59,7 @@ An optional end-to-end check uses Node.js, Playwright and its Chromium browser. 
 
 ## Research notebook and simulator
 
-The research harness below remains available independently. The live service reuses the [heuristic scorer and swarm-size threshold](src/multiagentfeed/routers.py) with indexed candidate selection, persistent inboxes and synchronous writes. It makes no model calls. Results cited in the notebook describe separate experiments.
+The research harness below remains available independently. The default live service reuses the [heuristic scorer and swarm-size threshold](src/multiagentfeed/routers.py) with indexed candidate selection, persistent inboxes and synchronous writes. It makes no model calls. Results cited in the notebook describe separate experiments.
 
 *Independent open research notebook. **Not affiliated with Ishaan Goyal (`@IshaanGoyal05`) or `@typesafeai`** — inspired by Ishaan Goyal's Dec 2026 threads on deleting private channels and replacing swarm broadcast boards with personalized "For You" feeds.*
 
