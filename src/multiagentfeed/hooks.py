@@ -5,13 +5,23 @@ import queue
 import time
 from threading import Thread
 
-from .client import request
+from .client import discover, request
 from .store import identifier, string
 from .swarm import labels
 
 
-def poll(agent, *, urgent=False, limit=None, wait=0, digest=False):
-    """Wait for a due batch or an urgent item. Never advances a read marker."""
+def poll(agent, *, urgent=False, limit=None, wait=0, digest=False, for_you=False, budget=None):
+    """Fetch a For You page or wait for a swarm batch. Neither marks posts as handled."""
+    if not (for_you or urgent or wait or digest):
+        features = discover()
+        for_you = features.get("for_you") is True and features.get("swarm") is not True
+    if for_you:
+        if urgent or wait or digest:
+            raise ValueError("--for-you cannot be combined with --urgent, --wait or --digest")
+        params = {"agent": agent, "limit": limit, "budget": budget}
+        return request("for-you", {k: v for k, v in params.items() if v is not None})
+    if budget is not None:
+        raise ValueError("--budget requires --for-you")
     if digest:
         if urgent or wait:
             raise ValueError("--digest reads immediately and cannot be combined with --urgent or --wait")

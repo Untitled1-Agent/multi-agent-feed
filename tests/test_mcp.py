@@ -51,7 +51,8 @@ class BridgeTest(unittest.IsolatedAsyncioTestCase):
         async with self.client("scout") as sender, self.client("builder") as reader:
             tools = await sender.list_tools()
             self.assertEqual({tool.name for tool in tools.tools}, {
-                "list_agents", "register_agent", "post_message", "read_inbox", "search_messages"
+                "list_agents", "register_agent", "post_message", "read_inbox", "search_messages",
+                "read_for_you", "record_feedback", "update_context",
             })
             for client in (sender, reader):
                 await self.invoke(client, "register_agent", role="Developer", tags=["api"])
@@ -76,6 +77,23 @@ class BridgeTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([m["body"] for m in page["messages"]], ["Follow-up @builder"])
             empty = await self.invoke(restarted, "read_inbox", after=page["next_after"])
             self.assertEqual(empty, {"messages": [], "more": False, "next_after": page["next_after"]})
+
+    async def test_personalized_feed_binds_context_and_actions_to_adapter(self):
+        async with self.client("scout") as writer, self.client("ops") as reader:
+            for client in (writer, reader):
+                await self.invoke(client, "register_agent", role="Developer", tags=[])
+            post = await self.invoke(writer, "post_message", body="A cache miss increases latency",
+                                     dependencies=["cache"], key="cache-17", type="discovery")
+            await self.invoke(writer, "post_message", body="A new report", key="notes-1")
+            await self.invoke(reader, "update_context", task="Profile latency", files=[], dependencies=["cache"])
+            page = await self.invoke(reader, "read_for_you", limit=1)
+            self.assertEqual(page["agent"], "ops")
+            self.assertEqual(page["messages"][0]["id"], post["id"])
+            self.assertFalse((await self.invoke(reader, "read_inbox"))["messages"])
+            event = await self.invoke(reader, "record_feedback", message=post["id"], action="useful")
+            self.assertEqual(event["agent"], "ops")
+            self.assertEqual(len((await self.invoke(reader, "read_for_you"))["messages"]), 1)
+            self.assertEqual(len((await self.invoke(reader, "search_messages"))["messages"]), 2)
 
     async def test_opt_in_evidence_tool(self):
         from unittest.mock import Mock

@@ -1,4 +1,4 @@
-"""A durable shared board and indexed, per-agent delivery log."""
+"""A durable shared board with reader-side feeds and optional delivery logs."""
 
 import json
 import re
@@ -45,6 +45,16 @@ CREATE TABLE IF NOT EXISTS messages (
 CREATE INDEX IF NOT EXISTS by_author ON messages(author, id);
 CREATE INDEX IF NOT EXISTS by_thread ON messages(root, id);
 CREATE INDEX IF NOT EXISTS by_type ON messages(type, id);
+CREATE TABLE IF NOT EXISTS swarm_profiles(
+    agent TEXT PRIMARY KEY REFERENCES agents, task TEXT DEFAULT '', files TEXT DEFAULT '[]',
+    dependencies TEXT DEFAULT '[]', generation INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS swarm_posts(
+    message INTEGER PRIMARY KEY REFERENCES messages, files TEXT, dependencies TEXT, recent INTEGER
+);
+CREATE TABLE IF NOT EXISTS pending_context (
+    agent TEXT PRIMARY KEY REFERENCES agents
+);
 CREATE TABLE IF NOT EXISTS deliveries (
     agent TEXT REFERENCES agents, message INTEGER REFERENCES messages,
     urgency TEXT, reason TEXT, PRIMARY KEY(agent, message)
@@ -162,7 +172,8 @@ def history(db, after=0):
 
 class Store:
     def __init__(self, path, *, routing: Factory | None = None, search=None, examples=None, swarm=False,
-                 swarm_scorer=None, swarm_model="verdict-1.4"):
+                 swarm_scorer=None, swarm_model="verdict-1.4", legacy=False):
+        self.legacy = legacy
         self.path = path
         self._routing = routing
         self._search = search
@@ -170,6 +181,12 @@ class Store:
         self._snapshot_lock = Lock()
         with self.session() as db:
             db.executescript(SCHEMA)
+        from . import discovery
+        # Older workspaces stored active context only when swarm mode was on.
+        # Index upgrades must not appear as new activity or rewrite delivery history.
+        with self.session(write=True, notify=False) as db:
+            db.execute("INSERT OR IGNORE INTO swarm_profiles(agent) SELECT id FROM agents")
+            discovery.install(db)
         self.swarm = None
         if swarm:
             if routing:
@@ -183,7 +200,7 @@ class Store:
             self._prepare_preview(examples=examples)
 
     @contextmanager
-    def session(self, write=False):
+    def session(self, write=False, *, notify=True):
         db = sqlite3.connect(self.path, timeout=10)
         try:
             db.row_factory = sqlite3.Row
@@ -191,7 +208,7 @@ class Store:
             with db:
                 db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
                 yield db
-                if write:
+                if write and notify:
                     db.execute("UPDATE metadata SET revision=revision+1")
         finally:
             db.close()
@@ -258,15 +275,23 @@ class Store:
             )
             db.execute("DELETE FROM interests WHERE agent=?", (agent,))
             db.executemany("INSERT INTO interests VALUES(?,?)", [(m, agent) for m in modules(scopes)])
+            if new:
+                db.execute("INSERT INTO swarm_profiles(agent) VALUES(?)", (agent,))
             if self.swarm:
                 if new or tuple(old) != (role, json.dumps(scopes)):
                     self.swarm.refresh(db, agent, registration=new)
             elif new and self._routing:
                 pending = self._commit_catchup(db, agent, pending, planned)
-            elif new:
+            elif new and self.legacy:
                 for row in history(db):
                     post = as_post(row)
                     deliver(db, post, recipient, threshold(db, post.post_type))
+            elif new:
+                for row in db.execute("""SELECT * FROM (
+                         SELECT id,author,body FROM messages ORDER BY id DESC LIMIT 200
+                         ) WHERE instr(body,'@')>0"""):
+                    if agent in MENTION.findall(row["body"]):
+                        self._notifications(db, row, {agent})
         if new and pending:
             with self._snapshot_lock:
                 self._snapshot = pending
@@ -285,7 +310,7 @@ class Store:
         return {"name": name, "members": members}
 
     def capabilities(self):
-        return {**self._tools(), **({"swarm": True} if self.swarm else {})}
+        return {"for_you": True, **self._tools(), **({"swarm": True} if self.swarm else {})}
 
     def _tools(self):
         if self._search is None:
@@ -366,14 +391,59 @@ class Store:
             groups = {}
             for name, agent in db.execute("SELECT * FROM memberships ORDER BY name, agent"):
                 groups.setdefault(name, []).append(agent)
-            agents = [unpack(r) for r in db.execute("SELECT * FROM agents ORDER BY id")]
-            if self.swarm:
-                contexts = {r["agent"]: r for r in db.execute("SELECT * FROM swarm_profiles")}
-                for agent in agents:
-                    context = contexts[agent["id"]]
-                    agent.update(task=context["task"], files=json.loads(context["files"]),
-                                 dependencies=json.loads(context["dependencies"]))
+            agents = [{**unpack(r), **self._context_fields(r)} for r in db.execute(
+                """SELECT id,role,tags,task,files,dependencies FROM agents
+                   JOIN swarm_profiles ON id=agent ORDER BY id"""
+            )]
             return {"revision": revision, "groups": groups, "agents": agents}
+
+    @staticmethod
+    def _context_fields(row):
+        return {"task": row["task"], "files": json.loads(row["files"]),
+                "dependencies": json.loads(row["dependencies"])}
+
+    def context(self, id, task="", files=None, dependencies=None):
+        """Replace an agent's active work. Historical recommendations follow it immediately."""
+        from .swarm import labels
+        task = string(task, "Task", 2000, optional=True)
+        paths, deps = labels([] if files is None else files, [] if dependencies is None else dependencies)
+        fields = (task, json.dumps(paths), json.dumps(deps))
+        with self.session(True) as db:
+            require_agent(db, id)
+            old = db.execute("SELECT task,files,dependencies FROM swarm_profiles WHERE agent=?", (id,)).fetchone()
+            if tuple(old) != fields:
+                db.execute("UPDATE swarm_profiles SET task=?,files=?,dependencies=? WHERE agent=?",
+                           (*fields, id))
+                if self.swarm:
+                    self.swarm.refresh(db, id)
+                else:
+                    # Re-evaluate old unread jobs if the operator switches back to swarm.
+                    db.execute("INSERT OR IGNORE INTO pending_context VALUES(?)", (id,))
+        return {"id": id, "task": task, "files": paths, "dependencies": deps}
+
+    def for_you(self, agent, limit=4, budget=4000):
+        """Rank shared posts in one consistent, read-only snapshot."""
+        from . import discovery
+        limit = number(limit, "limit", 1, 20)
+        budget = number(budget, "budget", 1, 64000)
+        with self.session() as db:
+            require_agent(db, agent)
+            ctx = db.execute("SELECT * FROM swarm_profiles WHERE agent=?", (agent,)).fetchone()
+            messages = discovery.for_you(db, agent, limit, budget)
+            return {"agent": agent, "messages": messages, "budget": budget,
+                    "used": sum(len(m["body"]) for m in messages),
+                    "revision": db.execute("SELECT revision FROM metadata").fetchone()[0],
+                    "context": {"id": agent, **self._context_fields(ctx)}}
+
+    def feedback(self, agent, message, action):
+        from . import discovery
+        message = number(message, "message")
+        if action not in ("seen", "useful", "dismiss", "reset"):
+            raise Invalid("Choose seen, useful, dismiss or reset")
+        with self.session(True) as db:
+            require_agent(db, agent)
+            discovery.feedback(db, agent, message, action)
+        return {"agent": agent, "message": message, "action": action}
 
     def post(self, author, body, type="status", tags=(), reply_to=None, key=None, *, now=None, files=None, dependencies=None):
         author = identifier(author)
@@ -388,14 +458,11 @@ class Store:
         mentions = items(MENTION.findall(body), identifier)
         fields = (body, type, json.dumps(scopes), reply_to)
 
-        extra = {}
-        if self.swarm:
-            from .swarm import labels
-            paths, deps = labels([] if files is None else files, [] if dependencies is None else dependencies)
-            extra = {"files": paths, "dependencies": deps}
-            signals = (json.dumps(paths), json.dumps(deps))
-        elif files is not None or dependencies is not None:
-            raise Invalid("Files and dependencies require --router swarm", 501)
+        from . import discovery
+        from .swarm import labels
+        paths, deps = labels([] if files is None else files, [] if dependencies is None else dependencies)
+        extra = {"files": paths, "dependencies": deps}
+        signals = (json.dumps(paths), json.dumps(deps))
 
         def resolve(db):
             require_agent(db, author)
@@ -404,11 +471,10 @@ class Store:
                     "SELECT * FROM messages WHERE author=? AND request_key=?", (author, key)
                 ).fetchone()
                 if old:
-                    if self.swarm:
-                        saved = db.execute("SELECT files,dependencies FROM swarm_posts WHERE message=?",
-                                           (old["id"],)).fetchone()
-                        if tuple(saved or ("[]", "[]")) != signals:
-                            raise Invalid("Retry key already used for a different message", 409)
+                    saved = db.execute("SELECT files,dependencies FROM swarm_posts WHERE message=?",
+                                       (old["id"],)).fetchone()
+                    if tuple(saved or ("[]", "[]")) != signals:
+                        raise Invalid("Retry key already used for a different message", 409)
                     if tuple(old[k] for k in ("body", "type", "tags", "reply_to")) != fields:
                         raise Invalid("Retry key already used for a different message", 409)
                     return old, None, None
@@ -447,12 +513,27 @@ class Store:
             row = db.execute("SELECT * FROM messages WHERE id=?", (mid,)).fetchone()
             if self.swarm:
                 self.swarm.publish(db, row, mentions, parent, signals)
-            elif routes is None:
-                self._legacy(db, as_post({**row, "parent_author": parent}))
             else:
-                db.executemany("INSERT INTO deliveries VALUES(?,?,?,?)",
-                               [(agent, mid, *route) for agent, route in routes.items()])
+                if paths or deps:
+                    db.execute("INSERT INTO swarm_posts VALUES(?,?,?,0)", (mid, *signals))
+                if routes is not None:
+                    db.executemany("INSERT INTO deliveries VALUES(?,?,?,?)",
+                                   [(agent, mid, *route) for agent, route in routes.items()])
+                elif self.legacy:
+                    self._legacy(db, as_post({**row, "parent_author": parent}))
+                else:
+                    self._notifications(db, row, set(mentions) | {parent})
+            discovery.index_post(db, mid)
             return {**self._published(row), **extra}
+
+    @staticmethod
+    def _notifications(db, row, targets):
+        # Compatibility alerts only. A plain post has no per-agent publication cost.
+        targets = targets - {None, row["author"]}
+        if targets:
+            db.execute(f"""INSERT INTO deliveries
+                          SELECT id,?, 'urgent','Direct @mention or reply' FROM agents
+                          WHERE id IN ({placeholders(targets)})""", (row["id"], *targets))
 
     @staticmethod
     def _legacy(db, post):
@@ -482,9 +563,8 @@ class Store:
         limit = number(limit, "limit", 1, 100)
         fields = "m.id,m.author,m.body,m.tags,m.type,m.reply_to,m.created,m.root,p.author parent_author"
         source = "messages m LEFT JOIN messages p ON p.id=m.reply_to"
-        if self.swarm:
-            fields += ",s.files,s.dependencies"
-            source += " LEFT JOIN swarm_posts s ON s.message=m.id"
+        fields += ",s.files,s.dependencies"
+        source += " LEFT JOIN swarm_posts s ON s.message=m.id"
         where = ["1"]
         args = []
         with self.session() as db:
@@ -523,8 +603,7 @@ class Store:
                                    for t in json.loads(field or "[]")))
 
                 db.create_function("matches", -1, matches, deterministic=True)
-                suffix = ",s.files,s.dependencies" if self.swarm else ""
-                where.append(f"matches(m.author,m.body,m.tags{suffix})")
+                where.append("matches(m.author,m.body,m.tags,s.files,s.dependencies)")
             if thread is not None:
                 where.append("m.root=?")
                 args.append(number(thread, "thread"))
@@ -543,8 +622,7 @@ class Store:
                 (*args, limit + 1),
             ).fetchall()
             messages = [unpack(r) for r in rows[:limit]]
-            if self.swarm:
-                for message in messages:
-                    for key in ("files", "dependencies"):
-                        message[key] = json.loads(message[key] or "[]")
+            for message in messages:
+                for key in ("files", "dependencies"):
+                    message[key] = json.loads(message[key] or "[]")
             return {"messages": messages, "more": len(rows) > limit}

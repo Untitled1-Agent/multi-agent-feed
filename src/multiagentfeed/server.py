@@ -26,10 +26,12 @@ READ = {"swarm": (partial(swarm_call, "status"), set()),
         "nudge": (partial(swarm_call, "nudge"), {"agent"}),
         "unread": (partial(swarm_call, "unread"), {"agent", "limit", "urgent"}),
         "capabilities": (Store.capabilities, set()),
+        "for-you": (Store.for_you, {"agent", "limit", "budget"}),
         "state": (Store.state, {"since"}),
         "messages": (Store.feed, {"authors", "group", "q", "type", "inbox", "thread",
                                   "before", "after", "limit", "urgent"})}
-WRITE = {"context": (partial(swarm_call, "context"), {"id", "task", "files", "dependencies"}, {"id"}),
+WRITE = {"feedback": (Store.feedback, {"agent", "message", "action"}, {"agent", "message", "action"}),
+         "context": (Store.context, {"id", "task", "files", "dependencies"}, {"id"}),
          "ack": (partial(swarm_call, "ack"), {"agent", "ids"}, {"agent", "ids"}),
          "retry": (partial(swarm_call, "retry"), set(), set()),
          "evidence": (Store.evidence, {"task", "limit", "window", "before", "method"}, {"task"}),
@@ -88,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
             data = dict(query)
             if len(query) != len(data) or data.keys() - allowed:
                 raise Invalid("Unknown or repeated query parameter")
-            if endpoint in ("nudge", "unread") and "agent" not in data:
+            if endpoint in ("nudge", "unread", "for-you") and "agent" not in data:
                 raise Invalid("Supply agent")
             return self.respond(200, method(store, **data))
         if self.command != "POST" or endpoint not in WRITE:
@@ -121,14 +123,14 @@ class Server(ThreadingHTTPServer):
     request_queue_size = 128
 
     def __init__(self, address, path, token="", *, routing=None, search=None, examples=None, swarm=False,
-                 swarm_scorer=None, swarm_model="verdict-1.4"):
+                 swarm_scorer=None, swarm_model="verdict-1.4", legacy=False):
         if not token and address[0] != "127.0.0.1":
             raise ValueError("Set MAF_TOKEN before exposing the service beyond 127.0.0.1")
         if token and (not token.isascii() or not token.isprintable() or " " in token or len(token) < 24):
             raise ValueError("Use a random MAF_TOKEN of at least 24 printable ASCII characters without spaces")
         self.token = token
         self.store = Store(path, routing=routing, search=search, examples=examples, swarm=swarm,
-                           swarm_scorer=swarm_scorer, swarm_model=swarm_model)
+                           swarm_scorer=swarm_scorer, swarm_model=swarm_model, legacy=legacy)
         self.temp = tempfile.TemporaryDirectory()
         self.demo = Store(Path(self.temp.name) / "demo.db")
         seed(self.demo)

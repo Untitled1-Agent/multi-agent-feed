@@ -15,15 +15,8 @@ from .swarm_rank import SwarmIndex, cutoff
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS swarm_epoch(id INTEGER PRIMARY KEY, version INTEGER);
 INSERT OR IGNORE INTO swarm_epoch VALUES(1,0);
-CREATE TABLE IF NOT EXISTS swarm_profiles(
-    agent TEXT PRIMARY KEY REFERENCES agents, task TEXT DEFAULT '', files TEXT DEFAULT '[]',
-    dependencies TEXT DEFAULT '[]', generation INTEGER DEFAULT 0
-);
 CREATE TABLE IF NOT EXISTS swarm_cutover(
     agent TEXT PRIMARY KEY REFERENCES agents, through INTEGER, role TEXT, tags TEXT
-);
-CREATE TABLE IF NOT EXISTS swarm_posts(
-    message INTEGER PRIMARY KEY REFERENCES messages, files TEXT, dependencies TEXT, recent INTEGER
 );
 CREATE TABLE IF NOT EXISTS swarm_typed(
     message INTEGER PRIMARY KEY REFERENCES messages, outcome TEXT DEFAULT 'pending'
@@ -96,14 +89,16 @@ class Swarm:
         # start at the board tail. Detect profile edits made while swarm was off.
         with store.session(True) as db:
             db.execute("""INSERT OR IGNORE INTO swarm_cutover
-                          SELECT id,0,role,tags FROM agents JOIN swarm_profiles ON id=agent""")
+                          SELECT id,0,role,tags FROM agents JOIN swarm_profiles ON id=agent
+                          WHERE generation>0""")
             db.execute("""INSERT OR IGNORE INTO swarm_cutover
                           SELECT id,(SELECT coalesce(max(id),0) FROM messages),role,tags FROM agents""")
-            db.execute("INSERT OR IGNORE INTO swarm_profiles(agent) SELECT id FROM agents")
             changed = db.execute("""SELECT a.id FROM agents a JOIN swarm_cutover c ON a.id=c.agent
-                                    WHERE a.tags!=c.tags OR a.role!=c.role""").fetchall()
+                                    WHERE a.tags!=c.tags OR a.role!=c.role
+                                       OR a.id IN (SELECT agent FROM pending_context)""").fetchall()
             for row in changed:
                 self.refresh(db, row["id"])
+            db.execute("DELETE FROM pending_context")
         self.worker = Thread(target=self._run, name="swarm-routing", daemon=True)
         self.version = None
         self.index = None
@@ -115,7 +110,6 @@ class Swarm:
             self.worker.join(timeout=12)
 
     def refresh(self, db, agent, *, registration=False):
-        db.execute("INSERT OR IGNORE INTO swarm_profiles(agent) VALUES(?)", (agent,))
         db.execute("UPDATE swarm_profiles SET generation=generation+1 WHERE agent=?", (agent,))
         db.execute("UPDATE swarm_epoch SET version=version+1")
         db.execute("""INSERT OR REPLACE INTO swarm_cutover
@@ -137,17 +131,7 @@ class Swarm:
         self.wake.set()
 
     def context(self, id, task="", files=None, dependencies=None):
-        task = string(task, "Task", 2000, optional=True)
-        paths, deps = labels([] if files is None else files, [] if dependencies is None else dependencies)
-        fields = (task, json.dumps(paths), json.dumps(deps))
-        with self.store.session(True) as db:
-            require_agent(db, id)
-            old = db.execute("SELECT task,files,dependencies FROM swarm_profiles WHERE agent=?", (id,)).fetchone()
-            if tuple(old) != fields:
-                db.execute("UPDATE swarm_profiles SET task=?,files=?,dependencies=? WHERE agent=?",
-                           (*fields, id))
-                self.refresh(db, id)
-        return {"id": id, "task": task, "files": paths, "dependencies": deps}
+        return self.store.context(id, task, files, dependencies)
 
     def publish(self, db, row, mentions, parent, fields):
         mid = row["id"]
