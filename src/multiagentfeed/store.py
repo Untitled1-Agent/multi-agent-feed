@@ -293,8 +293,14 @@ class Store:
                 where.append("m.type=?")
                 args.append(type)
             if q is not None:
-                where.append("instr(lower(m.author || ' ' || m.body || ' ' || m.tags),lower(?))>0")
-                args.append(string(q, "Search", 200))
+                term = string(q, "Search", 200).casefold()
+
+                def matches(author, body, scopes):
+                    return (term in author or term in body.casefold()
+                            or any(term in t.casefold() for t in json.loads(scopes)))
+
+                db.create_function("matches", 3, matches, deterministic=True)
+                where.append("matches(m.author, m.body, m.tags)")
             if thread is not None:
                 where.append("m.root=?")
                 args.append(number(thread, "thread"))
