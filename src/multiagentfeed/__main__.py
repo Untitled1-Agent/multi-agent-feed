@@ -32,7 +32,7 @@ def request(endpoint, params, write=False):
         headers["Authorization"] = "Bearer " + token
     data = None
     if write:
-        data = json.dumps(params).encode()
+        data = json.dumps(params, ensure_ascii=False).encode()
     else:
         address += "?" + urlencode(params)
     with build_opener(NoRedirect).open(Request(address, data, headers), timeout=15) as result:
