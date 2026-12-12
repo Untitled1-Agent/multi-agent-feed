@@ -27,7 +27,7 @@ _POSTS = """SELECT m.id,m.body,m.author,m.type,m.tags,m.reply_to,m.root,m.create
                    parent.author parent_author,s.files,s.dependencies
             FROM messages m LEFT JOIN messages parent ON m.reply_to=parent.id
             LEFT JOIN swarm_posts s ON s.message=m.id"""
-_VALUE = {"contradiction": .12, "blocker": .11, "discovery": .10, "decision": .07, "status": 0.}
+_VALUE = {"contradiction": .09, "blocker": .0825, "discovery": .075, "decision": .0525, "status": 0.}
 
 
 def _post(row):
@@ -109,7 +109,8 @@ def _query(db, agent):
         # Keep history secondary and bound expansion even for very long posts.
         signals = _features(_post(row), row["body"][:800])
         actions.update(sorted(k for k in signals if k.startswith("word:"))[:64])
-    return keys, task, actions, threads, _related(db, agent, useful)
+    role = {"word:" + t for t in _terms(p["role"])}
+    return keys, role, task, actions, threads, _related(db, agent, useful)
 
 
 def _related(db, agent, useful):
@@ -186,7 +187,7 @@ class Candidate:
     direct: bool
 
 
-def _score(post, agent, keys, task, history, threads, counts, latest, support):
+def _score(post, agent, keys, role, task, history, threads, counts, latest, support):
     features = _signals(post)
     matched = keys & features
     why = []
@@ -194,10 +195,14 @@ def _score(post, agent, keys, task, history, threads, counts, latest, support):
     if direct:
         why.append("Public mention or reply")
     topical = 0.
-    for prefix, strength in (("file", .88), ("dependency", .85), ("tag", .55),
-                             ("directory", .24), ("module", .18)):
+    # An exact tag (or path) already counts once. Keep its words only when
+    # independently present in the reader’s task, role or recent work.
+    metadata = set()
+    for prefix, strength in (("file", .88), ("dependency", .85), ("tag", .50),
+                             ("directory", .24), ("module", .12)):
         common = sorted(key for key in matched if key.startswith(prefix + ":"))
         if common and not (prefix == "module" and any(k.startswith("tag:") for k in matched)):
+            metadata.update("word:" + t for key in common for t in _terms(key.partition(":")[2]))
             topical = 1 - (1 - topical) * (1 - strength)
             why.append("Shared " + prefix + " " + common[0].partition(":")[2])
 
@@ -207,7 +212,9 @@ def _score(post, agent, keys, task, history, threads, counts, latest, support):
         topical = max(topical, min(.65, len(words & task) * .17))
     lexical = 0.
     used = set()
-    for label, group, scale in (("Current task", task, 1.35), ("Profile", keys, .9),
+    # When a reader changes tasks, an old role is background context.
+    for label, group, scale in (("Current task", task, 1.35), ("Role", role, .75 if task else 1.05),
+                                ("Profile", keys - metadata, .7),
                                 ("Recent work or useful posts", history, .42)):
         common = sorted((words & group) - used, key=lambda k: (counts[k], k))
         used.update(common)
@@ -217,9 +224,11 @@ def _score(post, agent, keys, task, history, threads, counts, latest, support):
     if threads & features:
         why.append("Thread you joined or marked useful")
         topical = max(topical, .62)
-    relevance = 1 - (1 - topical) * math.exp(-lexical / 6)
+    # Longer posts offer more chances for accidental overlap.
+    scale = 5.5 + .025 * min(80, len(words))
+    relevance = 1 - (1 - topical) * math.exp(-lexical / scale)
     age = latest - post["id"]
-    score = .26 * direct + relevance + .08 / (1 + age / 24) + _VALUE[post["type"]]
+    score = .26 * direct + relevance + .06 / (1 + age / 24) + _VALUE[post["type"]]
     if support:
         why.append("Also marked useful by a reader who shared your picks")
         score += min(.35, .20 + .05 * support)
@@ -240,20 +249,22 @@ def _penalty(candidate, chosen):
 
 
 def for_you(db, agent, limit, budget):
-    keys, task, history, threads, related = _query(db, agent)
+    keys, role, task, history, threads, related = _query(db, agent)
     posts, counts, latest = _pool(db, agent, keys, task, history, threads, related, budget)
-    candidates = [_score(p, agent, keys, task, history, threads, counts, latest, related[p["id"]])
+    candidates = [_score(p, agent, keys, role, task, history, threads, counts, latest, related[p["id"]])
                   for p in posts]
     chosen, results = [], []
     while candidates and len(results) < limit:
-        # A fourth slot may cross topic boundaries. Never displace a direct post
-        # or a strong match purely to fill an exploration quota.
+        # Check strength before the diversity penalty. Keep active work,
+        # corroborated role matches and peer recommendations ahead of novelty.
         scores = {c.post["id"]: c.score * (1 - _penalty(c, chosen)) for c in candidates}
         def priority(c):
             return scores[c.post["id"]], c.post["id"]
 
         best = max(candidates, key=priority)
-        if (len(results) == 3 and not best.direct and priority(best)[0] < .45
+        if (len(results) == 3 and not best.direct and best.score < .45
+                and not (task & best.words or related[best.post["id"]])
+                and len(role & best.words) < 2
                 and all(c.why for c in chosen)):
             novel = [c for c in candidates if not c.why and c.post["type"] != "status"
                      and all(c.post["author"] != other.post["author"] for other in chosen)]
