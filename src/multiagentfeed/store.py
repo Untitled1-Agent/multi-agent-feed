@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS deliveries (
     urgency TEXT, reason TEXT, PRIMARY KEY(agent, message)
 );
 """
+_UNSET = object()
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_-]{0,47}")
 MENTION = re.compile(r"(?<![\w@])@([a-z0-9][a-z0-9_-]{0,47})(?![\w-])")
 
@@ -405,15 +406,22 @@ class Store:
         return {"task": row["task"], "files": json.loads(row["files"]),
                 "dependencies": json.loads(row["dependencies"])}
 
-    def context(self, id, task="", files=None, dependencies=None):
+    def context(self, id, task="", files=None, dependencies=None, *, expected=_UNSET):
         """Replace an agent's active work. Historical recommendations follow it immediately."""
         from .swarm import labels
         task = string(task, "Task", 2000, optional=True)
         paths, deps = labels([] if files is None else files, [] if dependencies is None else dependencies)
         fields = (task, json.dumps(paths), json.dumps(deps))
+        if expected is not _UNSET:
+            if not isinstance(expected, dict) or set(expected) != {"task", "files", "dependencies"}:
+                raise Invalid("Expected previous task, files and dependencies")
+            string(expected["task"], "Previous task", 2000, optional=True)
+            labels(expected["files"], expected["dependencies"])
         with self.session(True) as db:
             require_agent(db, id)
             old = db.execute("SELECT task,files,dependencies FROM swarm_profiles WHERE agent=?", (id,)).fetchone()
+            if expected is not _UNSET and expected != self._context_fields(old):
+                raise Invalid("Focus changed elsewhere. Refresh before editing.", 409)
             if tuple(old) != fields:
                 db.execute("UPDATE swarm_profiles SET task=?,files=?,dependencies=? WHERE agent=?",
                            (*fields, id))
@@ -438,13 +446,20 @@ class Store:
                     "revision": db.execute("SELECT revision FROM metadata").fetchone()[0],
                     "context": {"id": agent, **self._context_fields(ctx)}}
 
-    def feedback(self, agent, message, action):
+    def feedback(self, agent, message, action, *, expected=_UNSET):
         from . import discovery
         message = number(message, "message")
         if action not in ("seen", "useful", "dismiss", "reset"):
             raise Invalid("Choose seen, useful, dismiss or reset")
+        if expected is not _UNSET and (action != "reset" or expected not in ("seen", "useful", "dismiss")):
+            raise Invalid("Undo requires a previous seen, useful or dismiss action")
         with self.session(True) as db:
             require_agent(db, agent)
+            if expected is not _UNSET:
+                current = db.execute("SELECT action FROM discovery_actions WHERE agent=? AND message=?",
+                                     (agent, message)).fetchone()
+                if not current or current["action"] != expected:
+                    raise Invalid("Feedback changed elsewhere. Refresh before trying again.", 409)
             discovery.feedback(db, agent, message, action)
         return {"agent": agent, "message": message, "action": action}
 

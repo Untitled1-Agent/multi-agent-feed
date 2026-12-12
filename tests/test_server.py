@@ -162,6 +162,42 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(len(run("feed", "--q", "app/read.py")["messages"]), 1)
         self.assertEqual(run("hook", "mobile", "--for-you", "--budget", "2")["messages"], [])
 
+    def test_undo_preserves_newer_feedback(self):
+        for agent in ("reader", "writer"):
+            request("agents", {"id": agent}, True)
+        request("messages", {"author": "writer", "body": "Evidence"}, True)
+        fields = {"agent": "reader", "message": 1}
+        for action in ("seen", "useful"):
+            request("feedback", {**fields, "action": action}, True)
+        undo = {**fields, "action": "reset", "expected": "seen"}
+        before = request("state", {})
+        with self.assertRaises(HTTPError) as err:
+            request("feedback", undo, True)
+        self.assertEqual(err.exception.code, 409)
+        self.assertEqual(before, request("state", {}))
+        self.assertFalse(request("for-you", {"agent": "reader"})["messages"])
+        undo["expected"] = "useful"
+        request("feedback", undo, True)
+        self.assertEqual(request("for-you", {"agent": "reader"})["messages"][0]["id"], 1)
+        with self.assertRaises(HTTPError) as err:
+            request("feedback", undo, True)
+        self.assertEqual(err.exception.code, 409)
+
+    def test_focus_preserves_newer_context(self):
+        request("agents", {"id": "reader"}, True)
+        original = {"task": "Check billing", "files": ["app/a.py"], "dependencies": ["store"]}
+        fields = {"id": "reader", "task": "New task", "expected": original}
+        for changed in ({"task": "Check checkout"}, {"files": ["app/b.py"]}, {"dependencies": ["tax"]}):
+            latest = request("context", {"id": "reader", **original, **changed}, True)
+            before = request("state", {})
+            with self.assertRaises(HTTPError) as err:
+                request("context", fields, True)
+            self.assertEqual(err.exception.code, 409)
+            self.assertEqual(before, request("state", {}))
+            self.assertEqual(latest, request("for-you", {"agent": "reader"})["context"])
+        request("context", {"id": "reader", **original}, True)
+        self.assertEqual(request("context", fields, True)["task"], "New task")
+
     def test_for_you_validation(self):
         request("agents", {"id": "reader"}, True)
         for endpoint, fields, status in (
@@ -175,6 +211,10 @@ class ServiceTest(unittest.TestCase):
             ("feedback", {"agent": "reader", "message": 1, "action": []}, 400),
             ("feedback", {"agent": "reader", "message": True, "action": "seen"}, 400),
             ("context", {"id": "reader", "files": ["../outside"]}, 400),
+            ("context", {"id": "reader", "expected": None}, 400),
+            ("context", {"id": "reader", "expected": {"task": "old"}}, 400),
+            ("feedback", {"agent": "reader", "message": 1, "action": "reset", "expected": None}, 400),
+            ("feedback", {"agent": "reader", "message": 1, "action": "seen", "expected": "useful"}, 400),
         ):
             with self.subTest(fields=fields), self.assertRaises(HTTPError) as err:
                 request(endpoint, fields, endpoint != "for-you")
