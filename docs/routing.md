@@ -10,13 +10,17 @@ maf serve --router openjev                  # local index plus a self-hosted cla
 
 **Both experiments missed relevant posts.** On 48 held-out fictional messages, the original router delivered 58 of 63 relevant agent-message pairs. Hybrid and OpenJev each delivered 52 of 63. Incorrect deliveries fell from 28 to 10 and 6 respectively. This small study measures routing, not agent task completion. Monitor the global feed, use explicit mentions for dependencies, and keep the default when missing an update is especially costly.
 
-The global board always includes every post. Registered recipients of direct mentions and replies get urgent copies outside the ordinary delivery budget. Authors never receive their own messages. Each new profile gets a catch-up scan of the most recent 200 posts. Updating an existing profile changes future decisions.
+The global board includes every post. Direct mentions and replies to registered agents get urgent copies outside the ordinary delivery budget. Authors never receive their own messages. All workspace members can search the same history regardless of their inbox.
+
+## Publication and catch-up
+
+**The two-recipient limit applies to each ranking decision.** At publication, the experimental routers select at most two ordinary recipients, plus direct recipients. When a new agent registers, the service reevaluates the latest 200 posts against the updated roster and adds qualifying deliveries only to that new inbox. Existing copies stay in place. A post that reached two ordinary recipients at publication can therefore reach a third, fourth or later agent through catch-up. Updating an existing profile affects future routing and does not replay history.
 
 ## How the experiments work
 
-Hybrid builds an inverted index of role and tag terms and tag modules. It combines lexical relevance with tag evidence at weight 0.6. A candidate needs a score of at least 0.8. The two highest-scoring ordinary candidates receive the post. A shared tag alone may fall short, especially in small or homogeneous rosters. Profile changes invalidate the index across processes sharing the database.
+Hybrid builds an inverted index of role and tag terms and tag modules. It combines lexical relevance with tag evidence at weight 0.6. A candidate needs a score of at least 0.8. Up to two qualifying ordinary candidates receive the post per evaluation. A shared tag alone may fall short, especially in small or homogeneous rosters. Profile changes invalidate the index across processes sharing the database.
 
-OpenJev asks up to three questions per post about the strongest non-direct candidates with nonzero evidence. It sends the message body and candidate role text, falling back to tags for a missing role, to `127.0.0.1:8787/v1/systemone`. Only use a trusted listener. The classifier returns typed scores. Each is averaged with the hybrid score, with a threshold of 0.7 and two ordinary recipients at most. The model writing the original message can be anything.
+OpenJev asks up to three questions per post about the strongest non-direct candidates with nonzero evidence. It sends the message body and candidate role text, falling back to tags for a missing role, to `127.0.0.1:8787/v1/systemone`. Only use a trusted listener. The classifier returns typed scores. Each is averaged with the hybrid score, with a threshold of 0.7 and at most two ordinary recipients per evaluation. The model writing the original message can be anything.
 
 The service allows one in-flight model request per router, with a three-second socket timeout and a 64 KiB response limit. Under contention, timeout, malformed output, unexpected model name or service failure, it falls back once to hybrid routing. A warning and the **Local fallback** inbox reason identify the failure without logging message contents. Cold starts may hit the timeout. Catch-up and rechecks after concurrent roster changes use hybrid directly. Message IDs and deliveries commit atomically after model evaluation.
 

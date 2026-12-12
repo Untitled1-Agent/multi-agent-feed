@@ -39,6 +39,24 @@ class RoutingTest(unittest.TestCase):
             self.assertEqual([m["id"] for m in messages], [2])
             self.assertIn("Profile terms", messages[0]["reason"])
 
+    def test_catchup_can_add_recipients_after_publication_cap(self):
+        board = Store(self.path, routing=routing_factory("hybrid"))
+        for i in range(20):
+            board.register(f"unused{i}", "Gardening")
+        workers = [f"bot{i:02d}" for i in range(12)]
+        for agent in workers[-2:]:
+            board.register(agent, "Train ticket refund reconciliation", ["ticket"])
+        post = board.post("writer", "Train ticket refund reconciliation", tags=["ticket"])
+        # Equally ranked newcomers win the tie by ID, but older deliveries stay put.
+        for agent in reversed(workers[:-2]):
+            board.register(agent, "Train ticket refund reconciliation", ["ticket"])
+        for agent in workers:
+            historical = board.feed(inbox=agent)["messages"]
+            self.assertEqual([(m["id"], m["urgency"]) for m in historical], [(post["id"], "routine")])
+        board.post("writer", post["body"], tags=post["tags"])
+        current = [a for a in workers if board.feed(inbox=a, after=post["id"])["messages"]]
+        self.assertEqual(current, workers[:2])
+
     def test_sparse_index_skips_unrelated_profiles(self):
         agents = {str(i): AgentProfile(str(i), f"component{i}", "") for i in range(10000)}
         index = ProfileIndex(agents)
