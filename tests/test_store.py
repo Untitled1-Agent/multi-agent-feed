@@ -110,6 +110,29 @@ class BoardTest(unittest.TestCase):
         self.assertEqual(conflict.exception.status, 409)
         self.assertEqual(self.store.for_you("b")["messages"][0]["dependencies"], ["lib"])
 
+    def test_legacy_expanded_dependency_can_be_replaced(self):
+        import json
+        raw = "vendor." + "x" * 115 + "straße"
+        self.assertEqual((len(raw), len(raw.casefold())), (128, 129))
+        for swarm in (False, True):
+            with self.subTest(swarm=swarm):
+                board = Store(self.store.path, swarm=swarm)
+                # Reproduce the pre-upgrade snapshot, where only raw length was checked.
+                with board.session(True) as db:
+                    db.execute("UPDATE swarm_profiles SET dependencies=? WHERE agent='a'",
+                               (json.dumps([raw.casefold()]),))
+                old = board.for_you("a")["context"]
+                old.pop("id")
+                saved = board.context("a", task="New focus", dependencies=[raw[1:]], expected=old)
+                self.assertEqual(saved["dependencies"], [raw[1:].casefold()])
+                with self.assertRaises(Invalid) as conflict:
+                    board.context("a", expected=old)
+                self.assertEqual(conflict.exception.status, 409)
+                with self.assertRaises(Invalid) as error:
+                    board.context("a", dependencies=[raw])
+                self.assertEqual(error.exception.status, 400)
+                self.assertEqual(board.for_you("a")["context"], saved)
+
     def test_invalid_queries(self):
         for query in ({"after": 0, "before": 1}, {"limit": -1}, {"limit": 101},
                       {"urgent": "1"}, {"group": "unknown"}, {"before": 2**64}):

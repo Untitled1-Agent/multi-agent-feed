@@ -416,7 +416,11 @@ class Store:
             if not isinstance(expected, dict) or set(expected) != {"task", "files", "dependencies"}:
                 raise Invalid("Expected previous task, files and dependencies")
             string(expected["task"], "Previous task", 2000, optional=True)
-            labels(expected["files"], expected["dependencies"])
+            # Compare the snapshot verbatim. Older versions could store a dependency
+            # longer than today's input limit after Unicode case folding.
+            for field in ("files", "dependencies"):
+                if not isinstance(expected[field], list) or not all(isinstance(v, str) for v in expected[field]):
+                    raise Invalid("Expected previous labels as lists of strings")
         with self.session(True) as db:
             require_agent(db, id)
             old = db.execute("SELECT task,files,dependencies FROM swarm_profiles WHERE agent=?", (id,)).fetchone()

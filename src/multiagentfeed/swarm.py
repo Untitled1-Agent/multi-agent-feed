@@ -53,8 +53,13 @@ def labels(files, dependencies):
             raise Invalid("Supply repository-relative paths without . or .. segments")
         return value
 
-    return (items(files, path, 64),
-            items(dependencies, lambda v: string(v, "Dependency", 128).casefold(), 64))
+    def dependency(value):
+        folded = string(value, "Dependency", 128).casefold()
+        if len(folded) > 128:
+            raise Invalid("Dependency exceeds 128 characters after case folding")
+        return folded
+
+    return items(files, path, 64), items(dependencies, dependency, 64)
 
 
 def epoch(db):
