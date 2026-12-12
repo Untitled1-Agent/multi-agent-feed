@@ -314,7 +314,7 @@ function choose(save=false, name="", ids=selected) {
     <label>Find agents<input type="search" class="input" id="lookup" ${save ? "" : "autofocus"}></label>
     <div id="choices">${agents.map(a => `<label class="choice">
       <input type="checkbox" name="member" value="${a.id}" ${ids.includes(a.id) ? "checked" : ""}>
-      ${avatar(a.id)}<span class="clip">${a.id}</span><span class="muted clip">${esc(a.role)}</span>
+      ${avatar(a.id)}<span class="identity"><span class="agent-id">${a.id}</span><span class="muted">${esc(a.role)}</span></span>
     </label>`).join("")}</div>`,save ? "Save group" : "Apply filters",async data => {
       const members = data.getAll("member");
       if (!save) return filter(members);

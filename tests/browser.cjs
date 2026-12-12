@@ -102,6 +102,22 @@ async function smoke() {
       assert.ok(await page.locator("[data-action=close]").isDisabled());
     } finally {release();}
     await wait("article .body:text-is('First real message')");
+    for (const suffix of ["1","2"]) {
+      const response = await page.request.post(url+"/api/v1/agents",{
+        headers:{Authorization:"Bearer "+token},
+        data:{id:"a".repeat(47)+suffix,role:"An unusually long role description"}
+      });
+      assert.ok(response.ok());
+    }
+    await page.setViewportSize({width:375,height:820});
+    await page.click("#live");
+    await page.locator("#agent-count:text-is('3')").waitFor({state:"attached"});
+    await click("[data-action=choose]");
+    const identities = page.locator(".choice .agent-id");
+    assert.equal(await identities.count(),3);
+    assert.ok(await identities.evaluateAll(nodes => nodes.every(node =>
+      node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight
+    )));
     console.log("Desktop and phone checks passed");
   } finally {
     clearTimeout(timer);

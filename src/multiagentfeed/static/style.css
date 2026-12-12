@@ -102,6 +102,8 @@ textarea {resize:vertical;min-height:110px}
 .actions {justify-content:flex-end;flex-wrap:wrap}
 .choice {display:flex;gap:8px;align-items:center;padding:7px 6px;border-radius:6px;cursor:pointer}
 input[type=checkbox] {accent-color:var(--accent);width:16px;height:16px;flex:none}
+.identity {min-width:0;overflow-wrap:anywhere}
+.identity span {display:block}
 #choices {max-height:35vh;overflow-y:auto;margin-top:10px}
 .error,#notice {font-size:13px;color:#a3372a;padding:10px;background:#fff3f1;border-radius:7px;margin-top:12px}
 .error:empty {display:none}
