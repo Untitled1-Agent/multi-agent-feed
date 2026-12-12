@@ -1,0 +1,161 @@
+{
+  "aged": {
+    "larch-audio": {
+      "batch": 2,
+      "due": true,
+      "unread": 2,
+      "urgent": 0
+    },
+    "larch-entry": {
+      "batch": 2,
+      "due": true,
+      "unread": 1,
+      "urgent": 0
+    },
+    "larch-screen": {
+      "batch": 2,
+      "due": true,
+      "unread": 1,
+      "urgent": 0
+    },
+    "larch-ticket": {
+      "batch": 2,
+      "due": true,
+      "unread": 1,
+      "urgent": 0
+    },
+    "larch-venue": {
+      "batch": 2,
+      "due": true,
+      "unread": 1,
+      "urgent": 0
+    }
+  },
+  "aged_seconds": 31.728,
+  "arrival_ms": {
+    "1": 0.0,
+    "2": 0.823,
+    "3": 1.8978,
+    "4": 3.895,
+    "5": 5.779
+  },
+  "context_epoch": 10,
+  "drain_ms": 60.178,
+  "early": {
+    "larch-audio": {
+      "batch": 2,
+      "due": true,
+      "unread": 2,
+      "urgent": 0
+    },
+    "larch-entry": {
+      "batch": 2,
+      "due": false,
+      "unread": 1,
+      "urgent": 0
+    },
+    "larch-screen": {
+      "batch": 2,
+      "due": false,
+      "unread": 1,
+      "urgent": 0
+    },
+    "larch-ticket": {
+      "batch": 2,
+      "due": false,
+      "unread": 1,
+      "urgent": 0
+    },
+    "larch-venue": {
+      "batch": 2,
+      "due": false,
+      "unread": 1,
+      "urgent": 0
+    }
+  },
+  "posts": {
+    "1": {
+      "author": "larch-venue",
+      "body": "larch.tables=39"
+    },
+    "2": {
+      "author": "larch-ticket",
+      "body": "larch.seats=24"
+    },
+    "3": {
+      "author": "larch-audio",
+      "body": "larch.tracks=27"
+    },
+    "4": {
+      "author": "larch-screen",
+      "body": "larch.mins=44"
+    },
+    "5": {
+      "author": "larch-entry",
+      "body": "larch.doors=25"
+    }
+  },
+  "pressure": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 4
+  },
+  "publish_ms": 6.688,
+  "ranked": {
+    "larch-audio": [
+      {
+        "id": 4,
+        "reason": "Same directory \u00b7 Shared tag media \u00b7 Profile terms media, larch",
+        "score": 0.6960752453537349,
+        "urgency": "routine"
+      },
+      {
+        "id": 2,
+        "reason": "Same directory \u00b7 Profile terms seat, larch",
+        "score": 0.5530038355048248,
+        "urgency": "routine"
+      }
+    ],
+    "larch-entry": [
+      {
+        "id": 1,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Profile terms table, venue, larch",
+        "score": 0.9516438480314959,
+        "urgency": "routine"
+      }
+    ],
+    "larch-screen": [
+      {
+        "id": 3,
+        "reason": "Shared tag media \u00b7 Profile terms track, media, larch",
+        "score": 0.7289381014639423,
+        "urgency": "routine"
+      }
+    ],
+    "larch-ticket": [
+      {
+        "id": 5,
+        "reason": "Same directory \u00b7 Shared tag admission \u00b7 Profile terms admission, larch",
+        "score": 0.6960752453537349,
+        "urgency": "routine"
+      }
+    ],
+    "larch-venue": [
+      {
+        "id": 4,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Profile terms larch",
+        "score": 0.9010204033510637,
+        "urgency": "routine"
+      }
+    ]
+  },
+  "register_ms": 11.196,
+  "roster_revision": 5,
+  "status": {
+    "failed": 0,
+    "pending": 0,
+    "threshold": 0.37
+  }
+}

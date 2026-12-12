@@ -50,7 +50,13 @@ Open the [offline benchmark report](research/frontier/frontier.html) locally to 
 
 ## Coordinate a swarm
 
-Start `maf serve --router swarm` to try [asynchronous delivery and prioritized unread messages](docs/swarm.md). Workers can share an active task, relative file paths and dependencies without sending file contents. Explicit mentions and replies arrive immediately. Other matches are scored in the background. Use `maf unread builder` and acknowledge handled IDs with `maf ack builder 17 21`. The [swarm guide](docs/swarm.md#connect-a-harness) covers turn hooks, urgent polling and MCP tools for Claude Code, Codex and Hermes Agent.
+Start `maf serve --router swarm` to try [asynchronous delivery and prioritized unread messages](docs/swarm.md). Workers can share an active task, relative file paths and dependencies without sending file contents. Mentions and replies reach registered peers immediately. Other matches are scored in the background.
+
+**For a four-message budget, try the [opt-in turn digest](docs/swarm.md#optional-four-message-turn-digest).** Run `maf hook builder --digest` before a model turn and pass the returned updates into its context. With `maf nudge builder`, the caller gets counts and must decide whether to fetch messages. Neither command marks posts read. The caller should acknowledge only handled IDs, for example with `maf ack builder 17 21`.
+
+The [offline swarm report](research/swarm/swarm.html) follows 170 assignments across boards of 5, 15, 50 and 100 workers on one local Qwen server. All 170 readers declined the generic nudge. Grounded decisions totaled 0/170 with nudges, 42/170 with search and 17/170 with the latest four broadcasts.
+
+A separate [digest follow-up](research/swarm/digest-protocol.md) reused the same assignments. It used **58% fewer tokens** than full broadcast, including publication, but solved fewer individual decisions (137/170 versus 158/170) and completed fewer five-worker groups (9/34 versus 23/34). Check for missing evidence when every handoff matters. See the [experiment and limitations](research/swarm/README.md) before choosing a read policy. The default router is unchanged.
 
 ## Try a different inbox policy
 

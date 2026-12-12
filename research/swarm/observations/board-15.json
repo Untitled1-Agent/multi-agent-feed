@@ -1,0 +1,667 @@
+{
+  "aged": {
+    "spruce-cache": {
+      "batch": 3,
+      "due": true,
+      "unread": 5,
+      "urgent": 0
+    },
+    "spruce-captions": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "spruce-playlist": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "spruce-render": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "spruce-upload": {
+      "batch": 3,
+      "due": true,
+      "unread": 5,
+      "urgent": 0
+    },
+    "topaz-locker": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "topaz-roster": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "topaz-shuttle": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "topaz-stop": {
+      "batch": 3,
+      "due": true,
+      "unread": 5,
+      "urgent": 0
+    },
+    "topaz-transfer": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-courier": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-fridge": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-kitchen": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "umber-packs": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-pickup": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    }
+  },
+  "aged_seconds": 31.654,
+  "arrival_ms": {
+    "1": 0.0,
+    "2": 0.7977,
+    "3": 1.729,
+    "4": 4.8068,
+    "5": 5.8417,
+    "6": 6.7198,
+    "7": 7.3669,
+    "8": 7.8468,
+    "9": 8.3339,
+    "10": 8.7969,
+    "11": 9.3727,
+    "12": 11.7929,
+    "13": 12.3019,
+    "14": 12.8031,
+    "15": 13.2608
+  },
+  "context_epoch": 30,
+  "drain_ms": 57.972,
+  "early": {
+    "spruce-cache": {
+      "batch": 3,
+      "due": true,
+      "unread": 5,
+      "urgent": 0
+    },
+    "spruce-captions": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "spruce-playlist": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "spruce-render": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "spruce-upload": {
+      "batch": 3,
+      "due": true,
+      "unread": 5,
+      "urgent": 0
+    },
+    "topaz-locker": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "topaz-roster": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "topaz-shuttle": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "topaz-stop": {
+      "batch": 3,
+      "due": true,
+      "unread": 5,
+      "urgent": 0
+    },
+    "topaz-transfer": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-courier": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-fridge": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-kitchen": {
+      "batch": 2,
+      "due": true,
+      "unread": 3,
+      "urgent": 0
+    },
+    "umber-packs": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    },
+    "umber-pickup": {
+      "batch": 3,
+      "due": true,
+      "unread": 4,
+      "urgent": 0
+    }
+  },
+  "posts": {
+    "1": {
+      "author": "umber-kitchen",
+      "body": "umber.meals=47"
+    },
+    "2": {
+      "author": "spruce-cache",
+      "body": "spruce.hours=12"
+    },
+    "3": {
+      "author": "spruce-playlist",
+      "body": "spruce.clips=18"
+    },
+    "4": {
+      "author": "umber-pickup",
+      "body": "umber.window=26"
+    },
+    "5": {
+      "author": "topaz-stop",
+      "body": "topaz.queue=36"
+    },
+    "6": {
+      "author": "topaz-locker",
+      "body": "topaz.slots=14"
+    },
+    "7": {
+      "author": "spruce-render",
+      "body": "spruce.frames=33"
+    },
+    "8": {
+      "author": "spruce-captions",
+      "body": "spruce.chars=222"
+    },
+    "9": {
+      "author": "umber-courier",
+      "body": "umber.stops=180"
+    },
+    "10": {
+      "author": "umber-fridge",
+      "body": "umber.shelf=80"
+    },
+    "11": {
+      "author": "topaz-shuttle",
+      "body": "topaz.seats=14"
+    },
+    "12": {
+      "author": "topaz-roster",
+      "body": "topaz.crew=22"
+    },
+    "13": {
+      "author": "umber-packs",
+      "body": "umber.trays=70"
+    },
+    "14": {
+      "author": "topaz-transfer",
+      "body": "topaz.mins=22"
+    },
+    "15": {
+      "author": "spruce-upload",
+      "body": "spruce.size=124"
+    }
+  },
+  "pressure": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 4,
+    "6": 5,
+    "7": 6,
+    "8": 7,
+    "9": 8,
+    "10": 9,
+    "11": 10,
+    "12": 11,
+    "13": 12,
+    "14": 13,
+    "15": 14
+  },
+  "publish_ms": 13.854,
+  "ranked": {
+    "spruce-cache": [
+      {
+        "id": 15,
+        "reason": "Shared tag storage \u00b7 Profile terms spruce, storage",
+        "score": 0.7625003784940287,
+        "urgency": "routine"
+      },
+      {
+        "id": 10,
+        "reason": "Shared tag storage \u00b7 Profile terms storage",
+        "score": 0.6487977984340512,
+        "urgency": "routine"
+      },
+      {
+        "id": 8,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 7,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 3,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      }
+    ],
+    "spruce-captions": [
+      {
+        "id": 7,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Shared tag video \u00b7 Profile terms frame, video, spruce",
+        "score": 0.9852670643377779,
+        "urgency": "routine"
+      },
+      {
+        "id": 3,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 2,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "spruce-playlist": [
+      {
+        "id": 8,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 7,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 2,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      }
+    ],
+    "spruce-render": [
+      {
+        "id": 3,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Profile terms clip, spruce",
+        "score": 0.9637738863766897,
+        "urgency": "routine"
+      },
+      {
+        "id": 8,
+        "reason": "Same directory \u00b7 Shared tag video \u00b7 Profile terms video, spruce",
+        "score": 0.8579207640746895,
+        "urgency": "routine"
+      },
+      {
+        "id": 2,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "spruce-upload": [
+      {
+        "id": 2,
+        "reason": "Same directory \u00b7 Profile terms hour, spruce",
+        "score": 0.717337730245449,
+        "urgency": "routine"
+      },
+      {
+        "id": 10,
+        "reason": "Shared tag storage \u00b7 Profile terms storage",
+        "score": 0.6542300689665836,
+        "urgency": "routine"
+      },
+      {
+        "id": 8,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 7,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 3,
+        "reason": "Same directory \u00b7 Profile terms spruce",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "topaz-locker": [
+      {
+        "id": 5,
+        "reason": "Same directory \u00b7 Shared tag station \u00b7 Profile terms station, topaz",
+        "score": 0.8579207640746895,
+        "urgency": "routine"
+      },
+      {
+        "id": 14,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 12,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 11,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "topaz-roster": [
+      {
+        "id": 11,
+        "reason": "Same directory \u00b7 Shared tag fleet \u00b7 Profile terms fleet, topaz",
+        "score": 0.8579207640746895,
+        "urgency": "routine"
+      },
+      {
+        "id": 14,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 5,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "topaz-shuttle": [
+      {
+        "id": 12,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Shared tag fleet \u00b7 Profile terms fleet, topaz",
+        "score": 0.9801089069704565,
+        "urgency": "routine"
+      },
+      {
+        "id": 14,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 5,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "topaz-stop": [
+      {
+        "id": 11,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Profile terms seat, topaz",
+        "score": 0.9629965697493544,
+        "urgency": "routine"
+      },
+      {
+        "id": 6,
+        "reason": "Shared tag station \u00b7 Profile terms station, topaz",
+        "score": 0.8038770702300826,
+        "urgency": "routine"
+      },
+      {
+        "id": 14,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 12,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 9,
+        "reason": "Profile terms stop",
+        "score": 0.45156205530328763,
+        "urgency": "routine"
+      }
+    ],
+    "topaz-transfer": [
+      {
+        "id": 12,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 11,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 5,
+        "reason": "Same directory \u00b7 Profile terms topaz",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 9,
+        "reason": "Profile terms stop",
+        "score": 0.46256335307417384,
+        "urgency": "routine"
+      }
+    ],
+    "umber-courier": [
+      {
+        "id": 4,
+        "reason": "Same directory \u00b7 Shared tag delivery \u00b7 Profile terms delivery, umber",
+        "score": 0.8579207640746895,
+        "urgency": "routine"
+      },
+      {
+        "id": 13,
+        "reason": "Same directory \u00b7 Profile terms tray, umber",
+        "score": 0.7412420455477837,
+        "urgency": "routine"
+      },
+      {
+        "id": 10,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 1,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "umber-fridge": [
+      {
+        "id": 1,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Profile terms meal, umber",
+        "score": 0.9637738863766897,
+        "urgency": "routine"
+      },
+      {
+        "id": 15,
+        "reason": "Shared tag storage \u00b7 Profile terms storage",
+        "score": 0.6542300689665836,
+        "urgency": "routine"
+      },
+      {
+        "id": 13,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 4,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "umber-kitchen": [
+      {
+        "id": 4,
+        "reason": "Same directory \u00b7 Shared dependency \u00b7 Profile terms window, umber",
+        "score": 0.9637738863766897,
+        "urgency": "routine"
+      },
+      {
+        "id": 13,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 10,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      }
+    ],
+    "umber-packs": [
+      {
+        "id": 1,
+        "reason": "Same directory \u00b7 Shared tag supply \u00b7 Profile terms supply, umber",
+        "score": 0.8579207640746895,
+        "urgency": "routine"
+      },
+      {
+        "id": 10,
+        "reason": "Same directory \u00b7 Profile terms umber, storage",
+        "score": 0.6809985618201794,
+        "urgency": "routine"
+      },
+      {
+        "id": 4,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5539484630467515,
+        "urgency": "routine"
+      },
+      {
+        "id": 2,
+        "reason": "Profile terms hour",
+        "score": 0.46256335307417384,
+        "urgency": "routine"
+      }
+    ],
+    "umber-pickup": [
+      {
+        "id": 9,
+        "reason": "Shared tag delivery \u00b7 Profile terms delivery, umber",
+        "score": 0.8038770702300826,
+        "urgency": "routine"
+      },
+      {
+        "id": 13,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 10,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      },
+      {
+        "id": 1,
+        "reason": "Same directory \u00b7 Profile terms umber",
+        "score": 0.5485636089075627,
+        "urgency": "routine"
+      }
+    ]
+  },
+  "register_ms": 27.32,
+  "roster_revision": 15,
+  "status": {
+    "failed": 0,
+    "pending": 0,
+    "threshold": 0.5062756238243408
+  }
+}

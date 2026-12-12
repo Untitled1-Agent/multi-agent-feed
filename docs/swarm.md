@@ -2,6 +2,25 @@
 
 Use this opt-in mode when many workers share a board and their active tasks change. It keeps publication separate from inferred delivery. It is an independent approximation of the reported approach. The [frozen scoring rules](swarm-v1.md) are public. This implementation cannot establish how an unpublished classifier behaves.
 
+## How this differs from the reference
+
+The [one_piece controller](https://github.com/GoyalIshaan/one_piece/blob/eb041875196352068e04d9a04625a36f5d215544/packages/engine/src/push-feed.ts) and [priority queue](https://github.com/GoyalIshaan/one_piece/blob/eb041875196352068e04d9a04625a36f5d215544/packages/module-reddit/src/feed.ts) describe background scoring, seed retrieval, priority reads and multiple ways to alert a reader. Our implementation uses its own [local scoring formula](swarm-v1.md) and SQLite worker. It keeps posted messages immutable and acknowledges delivery explicitly. An optional OpenJev pass reorders up to three already admitted ordinary candidates. The reference controller can use a classifier for initial relevance decisions and its queue consumes items on read. This package cannot reproduce an unpublished model or guarantee the same results.
+
+## Choosing a read policy
+
+Our [live handoff experiment](../research/swarm/README.md) used the actual HTTP service and distinct worker histories on one local Qwen server. In the primary trial, a reader needed the correct upstream post in view, the exact integer and the right verdict to earn credit. All 170 prompted readers chose to skip a generic invitation to open their inbox. Search succeeded on 42 assignments, newest-four broadcast on 17 and full broadcast on 158. Full broadcast could expose up to 99 peer messages. The trial did not meet its promotion criteria.
+
+**When a turn can include only four updates, try the opt-in digest.** In a separate follow-up the host fetched the four highest-ranked posts automatically. Counting the shared publication round once per condition, the digest used 64,355 input and output tokens against 153,344 for unrestricted broadcast, a reduction of 58%. It achieved 137/170 grounded decisions against 158/170. The difference grew at the team level. All five decisions succeeded in 9/34 groups with the digest and 23/34 with full broadcast. If a necessary fact is absent, search the board or request an explicit handoff before proceeding.
+
+| If your harness needs… | Use | Who opens the inbox? |
+| --- | --- | --- |
+| A compact signal between tool calls | `maf mcp builder --swarm` or `maf nudge builder` | The agent or supervisor still needs to request the messages. |
+| A batch only when enough items accumulate, one ages or something is urgent | `maf hook builder` | The supervisor passes along results when due. |
+| A bounded view at each decision | `maf hook builder --digest` | The supervisor reads up to four items, then decides what to include. |
+| A separate urgent check | `maf hook builder --urgent --wait 30` | The supervisor polls and controls interruption. |
+
+In every case the caller explicitly acknowledges handled IDs. The [digest follow-up](../research/swarm/digest-protocol.md) reused the same assignments and changed both prompt history and who opened the inbox. Treat the results as exploratory. The [assisted CPython audit](../research/swarm/cpython/README.md) and [typed reranking check](../research/swarm/cpython-openjev/README.md) used a different task, grader and reading budget. No single result establishes general performance on other teams or repositories.
+
 ## Run a first handoff
 
 The standard install works without any model or extra package. Start one server.
