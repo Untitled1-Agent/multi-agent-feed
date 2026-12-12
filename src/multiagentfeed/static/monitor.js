@@ -212,12 +212,17 @@ const monitor = (() => {
       status(paused ? "Paused" : "Live");
     } catch (error) {
       if (request !== id) return;
+      // A restart can clear a temporary reader and rotate the token together.
+      // Retry once without the reader before surfacing an unlock error.
+      if (error.status === 404 && target) {
+        target = undefined;
+        return sync();
+      }
       status(paused ? "Paused" : "Offline");
       if (dialog.open && dialog.dataset.mode === "unlock") throw error;
       $("#monitor-error").hidden = false;
       $("#monitor-error").textContent = "Couldn’t refresh the monitor. "+(snapshot ? "Showing the last snapshot. " : "")+
         (paused ? "Refresh to try again." : "Reconnecting…");
-      if (error.status === 404) target = undefined;
     } finally {
       if (request === id && !paused && monitoring) timer = setTimeout(poll,2500);
     }

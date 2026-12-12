@@ -10,17 +10,27 @@ const {chromium} = require("playwright");
 
 async function smoke() {
   const temp = mkdtempSync(join(tmpdir(),"maf-monitor-"));
-  const token = "monitor-fixture-".repeat(3);
-  const server = spawn(process.env.PYTHON || "python3", [
-    "-m","multiagentfeed","serve","--db",join(temp,"test.db"),"--port","0"
-  ],{env:{...process.env,MAF_TOKEN:token},stdio:["ignore","pipe","inherit"]});
-  const timer = setTimeout(() => server.kill(),75000);
-  let browser;
-  try {
+  let token = "monitor-fixture-".repeat(3);
+  let browser, server;
+  async function start(port="0") {
+    server = spawn(process.env.PYTHON || "python3", [
+      "-m","multiagentfeed","serve","--db",join(temp,"test.db"),"--port",port
+    ],{env:{...process.env,MAF_TOKEN:token},stdio:["ignore","pipe","inherit"]});
     const startup = await Promise.race([
       once(server.stdout,"data"), once(server,"exit").then(() => {throw Error("Server stopped");})
     ]);
-    const url = startup[0].toString().trim().split(" ").at(-1);
+    return startup[0].toString().trim().split(" ").at(-1);
+  }
+  async function stop() {
+    if (server && server.exitCode === null && server.signalCode === null) {
+      const stopped = once(server,"exit");
+      server.kill();
+      await stopped;
+    }
+  }
+  const timer = setTimeout(() => server?.kill(),75000);
+  try {
+    const url = await start();
     browser = await chromium.launch({executablePath:process.env.MAF_CHROME});
     const page = await browser.newPage({viewport:{width:1280,height:840}});
     page.setDefaultTimeout(7500);
@@ -151,6 +161,35 @@ async function smoke() {
     assert.equal(await page.inputValue("#monitor-reader"),"echo");
     assert.equal(await page.locator("#open-feed").getAttribute("href"),"/#demo");
     assert.equal((await ids("#public-posts")).length,12);
+
+    // A restart removes temporary readers. The first valid unlock must recover
+    // from a 404 for the old reader, even when automatic updates are paused.
+    for (const paused of [false,true]) {
+      if (paused) await click("#pause");
+      const added = await page.request.post(url+"/demo/api/v1/agents",{
+        headers:{Authorization:"Bearer "+token},data:{id:"temporary",role:"Tester"}
+      });
+      assert.ok(added.ok());
+      await click("#poll");
+      await page.selectOption("#monitor-reader","temporary");
+      await wait("#activity:has-text('temporary')");
+      await stop();
+      token += "-rotated";
+      assert.equal(await start(new URL(url).port),url);
+      const statuses = [];
+      const record = res => {
+        if (res.url().includes("/demo/api/v1/monitor?")) statuses.push(res.status());
+      };
+      page.on("response",record);
+      if (paused) await click("#poll");
+      await wait("dialog.unlock");
+      await unlock();
+      await page.locator("dialog.unlock").waitFor({state:"hidden"});
+      page.off("response",record);
+      assert.deepEqual(statuses,[401,404,200]);
+      assert.equal(await page.inputValue("#monitor-reader"),"echo");
+      assert.equal(await page.textContent("#connection"),paused ? "Paused" : "Live");
+    }
     await click("#back-feed");
     await wait("#feed article");
     assert.equal(await page.inputValue("#reader"),"echo");
@@ -159,11 +198,7 @@ async function smoke() {
   } finally {
     clearTimeout(timer);
     await browser?.close();
-    if (server.exitCode === null && server.signalCode === null) {
-      const stopped = once(server,"exit");
-      server.kill();
-      await stopped;
-    }
+    await stop();
     rmSync(temp,{recursive:true});
   }
 }
