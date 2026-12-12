@@ -1,0 +1,16 @@
+{"agent":"elm","arm":"J","cached":1088,"choice":[],"ms":3098.1,"output":2,"packet":0,"prompt":1717,"request":"7437af9967d81a5a4fd813c55d83b3c67e57727743b54de1cc29deef0f4fa5c8","reused":"C","stop":"stop"}
+{"agent":"elm","arm":"J","cached":1088,"choice":null,"ms":3471.2,"output":40,"packet":1,"prompt":1717,"request":"1da31bf46548bffb4261f45791a740f06b809a52f52d3ad4906ab15948a5ad53","reused":"C","stop":"length"}
+{"agent":"ash","arm":"J","cached":0,"choice":[[18,56],[26,58]],"ms":5946.5,"output":12,"packet":0,"prompt":1701,"request":"aa3f50c5e1cfa09eae6817368d7267e4a0e2e0d461662a65cd6b75752f73d44f","stop":"stop"}
+{"agent":"ash","arm":"J","cached":32,"choice":[],"ms":2513.4,"output":2,"packet":1,"prompt":1701,"request":"eff3ec3adb0315b7f5939f3bae0e7c8905ff5756ca81eb97c6c72142d71859a2","stop":"stop"}
+{"agent":"oak","arm":"J","cached":32,"choice":[],"ms":2590.8,"output":2,"packet":0,"prompt":1803,"request":"fc2f92315e59ac90f47f939284529824b517030f5ae2e0aa72a6f7c05c5f855e","stop":"stop"}
+{"agent":"oak","arm":"J","cached":32,"choice":[],"ms":2591.2,"output":2,"packet":1,"prompt":1803,"request":"09a345ca6d783e2039179b6600ccb36c406b24263e6827577e0d12de45ef1670","stop":"stop"}
+{"agent":"fir","arm":"J","cached":32,"choice":[[2,4]],"ms":2680.0,"output":4,"packet":0,"prompt":1817,"request":"0bce91846d193e6c4a355fb3544de2005d60dbefcb0768e101f8733ad7a077d1","stop":"stop"}
+{"agent":"fir","arm":"J","cached":32,"choice":[[20,52],[28,60],[36,59],[42,44]],"ms":2923.0,"output":24,"packet":1,"prompt":1817,"request":"9c8bbabe3f3194a3f54352b9b184e35c1770d8b8965c471fd95fb3d092b35544","stop":"stop"}
+{"agent":"pine","arm":"J","cached":32,"choice":[[13,24],[21,53],[29,50]],"ms":2774.0,"output":18,"packet":0,"prompt":1754,"request":"93dfc0ea4adb307b05b5c2bbfa0641c134449763a133fb3276f627592af932dd","stop":"stop"}
+{"agent":"pine","arm":"J","cached":32,"choice":[[30,37],[45,62],[21,53]],"ms":2828.8,"output":18,"packet":1,"prompt":1754,"request":"afc1b48dca54ec6b17565f5a6a3b17b248553c2fff2df2065af5e1a37423671b","stop":"stop"}
+{"agent":"maple","arm":"J","cached":32,"choice":[[6,51],[14,39],[30,37]],"ms":2588.8,"output":17,"packet":0,"prompt":1752,"request":"abcd27f1e86792a11d5d57286df0a42e3526b580ca1596e4ef26d59cfbea8206","stop":"stop"}
+{"agent":"maple","arm":"J","cached":32,"choice":[[38,48],[46,50],[45,62]],"ms":2765.2,"output":18,"packet":1,"prompt":1752,"request":"d6332ab67f96e0a4a8c347249c6f260ac80280e85dd274042c39225d44f45d6a","stop":"stop"}
+{"agent":"cedar","arm":"J","cached":32,"choice":[],"ms":2564.9,"output":2,"packet":0,"prompt":1653,"request":"6335c72ae566a282d3d048c580b76fb2f1b1cb6e20387d0e843232234910e7d3","stop":"stop"}
+{"agent":"cedar","arm":"J","cached":32,"choice":[],"ms":2478.4,"output":2,"packet":1,"prompt":1653,"request":"17b3847048bc7bb9eaaa42623a50f5bdcf8f7f970174dfacc619bd4d9388c47c","stop":"stop"}
+{"agent":"yew","arm":"J","cached":960,"choice":[],"ms":2141.9,"output":2,"packet":0,"prompt":1568,"request":"8fb849cdfb150c7861f7c45bc23705892da4be77c119af308d6bb30451bc2676","reused":"C","stop":"stop"}
+{"agent":"yew","arm":"J","cached":960,"choice":null,"ms":2209.3,"output":12,"packet":1,"prompt":1568,"request":"4d9a22608492acf419a866903a4d1503bf4e73aa357ed7a3c1bede4dd7f3a6df","reused":"C","stop":"stop"}

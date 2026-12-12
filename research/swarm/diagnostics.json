@@ -1,0 +1,157 @@
+{
+  "5": {
+    "aligned": 2,
+    "live": {
+      "deliveries": 6,
+      "queued": 5,
+      "top4": 5
+    },
+    "no_import": {
+      "deliveries": 5,
+      "queued": 4,
+      "top4": 4
+    },
+    "paired": {
+      "A": {
+        "ci": null,
+        "delta": -0.2
+      },
+      "B4": {
+        "ci": null,
+        "delta": -1.0
+      },
+      "Ball": {
+        "ci": null,
+        "delta": -1.0
+      }
+    },
+    "quiet": {
+      "deliveries": 6,
+      "queued": 5,
+      "top4": 5
+    }
+  },
+  "15": {
+    "aligned": 6,
+    "live": {
+      "deliveries": 57,
+      "queued": 13,
+      "top4": 13
+    },
+    "no_import": {
+      "deliveries": 57,
+      "queued": 13,
+      "top4": 13
+    },
+    "paired": {
+      "A": {
+        "ci": [
+          -0.6,
+          -0.4
+        ],
+        "delta": -0.4666666666666667
+      },
+      "B4": {
+        "ci": [
+          -0.4,
+          -0.2
+        ],
+        "delta": -0.26666666666666666
+      },
+      "Ball": {
+        "ci": [
+          -1.0,
+          -1.0
+        ],
+        "delta": -1.0
+      }
+    },
+    "quiet": {
+      "deliveries": 67,
+      "queued": 15,
+      "top4": 15
+    }
+  },
+  "50": {
+    "aligned": 22,
+    "live": {
+      "deliveries": 270,
+      "queued": 47,
+      "top4": 43
+    },
+    "no_import": {
+      "deliveries": 270,
+      "queued": 47,
+      "top4": 42
+    },
+    "paired": {
+      "A": {
+        "ci": [
+          -0.34,
+          -0.1
+        ],
+        "delta": -0.22
+      },
+      "B4": {
+        "ci": [
+          -0.14,
+          -0.02
+        ],
+        "delta": -0.08
+      },
+      "Ball": {
+        "ci": [
+          -1.0,
+          -0.9
+        ],
+        "delta": -0.96
+      }
+    },
+    "quiet": {
+      "deliveries": 325,
+      "queued": 50,
+      "top4": 43
+    }
+  },
+  "100": {
+    "aligned": 44,
+    "live": {
+      "deliveries": 793,
+      "queued": 96,
+      "top4": 76
+    },
+    "no_import": {
+      "deliveries": 793,
+      "queued": 96,
+      "top4": 66
+    },
+    "paired": {
+      "A": {
+        "ci": [
+          -0.32,
+          -0.14
+        ],
+        "delta": -0.23
+      },
+      "B4": {
+        "ci": [
+          -0.09,
+          0.0
+        ],
+        "delta": -0.04
+      },
+      "Ball": {
+        "ci": [
+          -0.95,
+          -0.85
+        ],
+        "delta": -0.9
+      }
+    },
+    "quiet": {
+      "deliveries": 1041,
+      "queued": 100,
+      "top4": 76
+    }
+  }
+}

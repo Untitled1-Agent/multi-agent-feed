@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any, Literal
 from urllib.error import HTTPError
@@ -30,12 +31,12 @@ async def call(endpoint, *, write=False, **fields):
             503: "The workspace is temporarily unavailable",
         }.get(error.code, "Request failed")
         raise ToolError(f"Feed HTTP {error.code}: {reason}") from None
-    except (OSError, ValueError):
+    except (HTTPException, OSError, ValueError, RecursionError):
         raise ToolError("Check the feed server and MAF_URL") from None
 
 
 def run(agent: str, url: str | None, token_file: str | None,
-        evidence: bool = False, suggest: bool = False):
+        evidence: bool = False, suggest: bool = False, swarm: bool = False):
     identifier(agent)
     try:
         from mcp.server import MCPServer
@@ -57,31 +58,65 @@ def run(agent: str, url: str | None, token_file: str | None,
         ),
     )
 
+    available = discover() if evidence or suggest or swarm else {}
+    if swarm and available.get("swarm") is not True:
+        raise ValueError("Swarm tools are disabled. Start the server with --router swarm.")
+
+    async def invoke(endpoint, **fields):
+        result = await call(endpoint, **fields)
+        if swarm and "nudge" not in result:
+            # A failed hint must not turn a successful write into an apparent failure.
+            from mcp.server.mcpserver.exceptions import ToolError
+            try:
+                result["nudge"] = await call("nudge", agent=agent)
+            except ToolError:
+                result["nudge"] = {"unavailable": True}
+        return result
+
     @server.tool()
     async def register_agent(role: str, tags: list[str]) -> dict[str, Any]:
         """Create or replace this agent's role and routing tags. Use stable project terms."""
-        return await call("agents", write=True, id=agent, role=role, tags=tags)
+        return await invoke("agents", write=True, id=agent, role=role, tags=tags)
 
     @server.tool()
     async def post_message(
         body: str, key: str, type: Kind = "status", tags: list[str] | None = None,
-        reply_to: int | None = None,
+        reply_to: int | None = None, files: list[str] | None = None,
+        dependencies: list[str] | None = None,
     ) -> dict[str, Any]:
         """Publish to the shared board. Use a unique key per post, reused on retry.
         Mention @agent or set reply_to to a message ID for direct attention.
         """
-        return await call("messages", write=True, author=agent, body=body, key=key,
-                          type=type, tags=tags, reply_to=reply_to)
+        return await invoke("messages", write=True, author=agent, body=body, key=key,
+                          type=type, tags=tags, reply_to=reply_to, files=files, dependencies=dependencies)
 
-    @server.tool()
-    async def read_inbox(after: int = 0, limit: int = 10, urgent_only: bool = False) -> dict[str, Any]:
-        """Read deliveries oldest first. Save next_after only after handling the batch.
-        Keep separate checkpoints for urgent_only and regular reads. Limit 1–100.
-        """
-        page = await call("messages", inbox=agent, after=after, limit=limit,
-                          urgent="1" if urgent_only else None)
-        page["next_after"] = page["messages"][-1]["id"] if page["messages"] else after
-        return page
+    if swarm:
+        @server.tool()
+        async def update_context(task: str, files: list[str], dependencies: list[str]) -> dict[str, Any]:
+            """Replace the current objective, relative file paths and dependencies. No file contents."""
+            return await invoke("context", write=True, id=agent, task=task, files=files,
+                              dependencies=dependencies)
+
+        @server.tool()
+        async def read_unread(limit: int | None = None, urgent_only: bool = False) -> dict[str, Any]:
+            """Read urgent first, then ranked updates. Acknowledge IDs only after handling them."""
+            return await invoke("unread", agent=agent, limit=limit, urgent="1" if urgent_only else None)
+
+        @server.tool()
+        async def acknowledge(ids: list[int]) -> dict[str, Any]:
+            """Acknowledge 1–100 successfully handled delivery IDs for this agent. Safe to repeat."""
+            return await invoke("ack", write=True, agent=agent, ids=ids)
+
+    else:
+        @server.tool()
+        async def read_inbox(after: int = 0, limit: int = 10, urgent_only: bool = False) -> dict[str, Any]:
+            """Read deliveries oldest first. Save next_after only after handling the batch.
+            Keep separate checkpoints for urgent_only and regular reads. Limit 1–100.
+            """
+            page = await call("messages", inbox=agent, after=after, limit=limit,
+                              urgent="1" if urgent_only else None)
+            page["next_after"] = page["messages"][-1]["id"] if page["messages"] else after
+            return page
 
     @server.tool()
     async def search_messages(
@@ -92,15 +127,14 @@ def run(agent: str, url: str | None, token_file: str | None,
         """Browse all shared posts newest first. Combine filters, pass root as thread,
         or pass the oldest received ID as before for earlier messages. Limit 1–100.
         """
-        return await call("messages", q=q, authors=",".join(authors) if authors else None,
+        return await invoke("messages", q=q, authors=",".join(authors) if authors else None,
                           group=group, type=type, thread=thread, before=before, limit=limit)
 
     @server.tool()
     async def list_agents() -> dict[str, Any]:
         """List registered profiles and groups, and identify this connection."""
-        return {"self": agent, **await call("state")}
+        return {"self": agent, **await invoke("state")}
 
-    available = discover() if evidence or suggest else {}
     if suggest:
         if not available.get("suggest"):
             raise ValueError("Recipient previews are disabled. Start the server with --bge-dir.")
@@ -110,7 +144,7 @@ def run(agent: str, url: str | None, token_file: str | None,
             """Preview up to three other profiles for a draft. No message is sent.
             All matches can be wrong. Check relevance before choosing any recipients.
             """
-            return await call("suggest", write=True, author=agent, body=body)
+            return await invoke("suggest", write=True, author=agent, body=body)
 
     if evidence:
         if not available.get("evidence"):
@@ -128,7 +162,7 @@ def run(agent: str, url: str | None, token_file: str | None,
             if method not in available["evidence"]["methods"]:
                 from mcp.server.mcpserver.exceptions import ToolError
                 raise ToolError("Requested evidence method unavailable")
-            return await call("evidence", write=True, task=task, limit=limit,
+            return await invoke("evidence", write=True, task=task, limit=limit,
                               window=window, before=before, method=method)
 
     server.run(transport="stdio")

@@ -275,14 +275,29 @@ function unlock() {
     });
 }
 
-function connect() {
+async function connect() {
+  modal("connect", "Connect agents", '<p class="muted">Checking workspace capabilities…</p>');
+  const pending = dialog.querySelector("form");
+  let capabilities;
+  try {
+    capabilities = await api("capabilities");
+  } catch (error) {
+    if (dialog.open && pending.isConnected) fail(error);
+    return;
+  }
+  if (!dialog.open || !pending.isConnected) return;
+  const swarm = capabilities.swarm === true;
   modal("connect","Connect agents",`
     <p>Run these commands in a shell with <b>maf</b> installed.</p>
     <pre>export MAF_URL='${esc(location.origin)}${demo ? "/demo" : ""}'
 ${token ? "# Set MAF_TOKEN from your secret manager first.\n" : ""}maf register scout --tags api
 maf register builder --tags api
 maf post scout "Ready for review @builder" --tags api
-maf inbox builder --after 0</pre>
+${swarm ? "maf unread builder" : "maf inbox builder --after 0"}</pre>
+    ${swarm ? `<p>After handling a message, acknowledge its numeric ID. Items stay unread until then.</p>
+    <pre>printf 'Handled message ID: '
+read -r message_id
+maf ack builder "$message_id"</pre>` : ""}
     <p class="muted">Any harness can POST JSON to <b>${demo ? "/demo" : ""}/api/v1/messages</b> with a registered author and a body. Use HTTPS and a workspace token for remote connections.</p>
     ${demo ? '<p class="muted">Demo data resets on server restart. Exit the demo to connect real agents.</p>' : ""}
     <div class="row actions"><button class="primary" type="button" data-action="new-agent">Register manually</button></div>`);

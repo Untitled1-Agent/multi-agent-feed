@@ -1,5 +1,7 @@
 # Optional workspace routing
 
+This guide covers the three synchronous modes. The separate [swarm guide](swarm.md) covers asynchronous delivery, explicit acknowledgments, dynamic context, optional typed reranking and migration.
+
 Start one service with the policy you want. Keep the same database when changing policies. Existing messages and inboxes stay in place, and the next post uses the selected policy. The temporary demo always uses the original router.
 
 ```sh

@@ -1,0 +1,7 @@
+# Preflight correction
+
+The addendum incorrectly anticipated identical role questions. In SwarmIndex the indexed role is the agent role followed by the active task. Although the role fields are generic, each auditor's assigned public excerpts are in that task. The local OpenJev backend therefore receives individual task text as well as a post. The generic-only guard stopped the first board attempt before any pairing calls. Three single-candidate requests had already completed and were recorded. No failed guard reached the backend. No primary operations or outputs were changed.
+
+Before continuing, replace the incorrect identical-question assertion with an explicit check against the actual role and task strings. Restore those three recorded scores exactly once each by full request digest on a fresh board, call the backend only on untouched requests and record all results in board order. Keep the existing ranking, candidate selection, model, item budget and grader unchanged. Check the combined batch log against all recorded typed outcomes. Preserve the earlier three rows for inspection.
+
+The next attempt reached the original 20-second board drain timeout with 49 complete batches, including the first three. No pairing calls had run. Continue on an empty board with those 49 exact request fingerprints as the fixed checkpoint. Use the same timeout, grade only a fully drained board, never replace a prior batch. The 49-row checkpoint includes all three original rows.

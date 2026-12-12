@@ -161,7 +161,8 @@ def history(db, after=0):
 
 
 class Store:
-    def __init__(self, path, *, routing: Factory | None = None, search=None, examples=None):
+    def __init__(self, path, *, routing: Factory | None = None, search=None, examples=None, swarm=False,
+                 swarm_scorer=None, swarm_model="verdict-1.4"):
         self.path = path
         self._routing = routing
         self._search = search
@@ -169,6 +170,12 @@ class Store:
         self._snapshot_lock = Lock()
         with self.session() as db:
             db.executescript(SCHEMA)
+        self.swarm = None
+        if swarm:
+            if routing:
+                raise ValueError("Choose only one router")
+            from .swarm import Swarm
+            self.swarm = Swarm(self, swarm_scorer, swarm_model)
         if examples is not None and search is None:
             raise ValueError("--examples requires --bge-dir")
         if search is not None:
@@ -242,7 +249,8 @@ class Store:
         recipient = AgentProfile(agent, role, "", set(scopes))
         pending, planned = self._catchup(recipient) if self._routing else (None, {})
         with self.session(True) as db:
-            new = not db.execute("SELECT 1 FROM agents WHERE id=?", (agent,)).fetchone()
+            old = db.execute("SELECT role,tags FROM agents WHERE id=?", (agent,)).fetchone()
+            new = old is None
             db.execute(
                 """INSERT INTO agents VALUES(?,?,?) ON CONFLICT(id)
                    DO UPDATE SET role=excluded.role, tags=excluded.tags""",
@@ -250,7 +258,10 @@ class Store:
             )
             db.execute("DELETE FROM interests WHERE agent=?", (agent,))
             db.executemany("INSERT INTO interests VALUES(?,?)", [(m, agent) for m in modules(scopes)])
-            if new and self._routing:
+            if self.swarm:
+                if new or tuple(old) != (role, json.dumps(scopes)):
+                    self.swarm.refresh(db, agent, registration=new)
+            elif new and self._routing:
                 pending = self._commit_catchup(db, agent, pending, planned)
             elif new:
                 for row in history(db):
@@ -274,6 +285,9 @@ class Store:
         return {"name": name, "members": members}
 
     def capabilities(self):
+        return {**self._tools(), **({"swarm": True} if self.swarm else {})}
+
+    def _tools(self):
         if self._search is None:
             return {"evidence": None, "suggest": None}
         return {"evidence": capability(), "suggest": {
@@ -352,12 +366,16 @@ class Store:
             groups = {}
             for name, agent in db.execute("SELECT * FROM memberships ORDER BY name, agent"):
                 groups.setdefault(name, []).append(agent)
-            return {
-                "revision": revision, "groups": groups,
-                "agents": [unpack(r) for r in db.execute("SELECT * FROM agents ORDER BY id")],
-            }
+            agents = [unpack(r) for r in db.execute("SELECT * FROM agents ORDER BY id")]
+            if self.swarm:
+                contexts = {r["agent"]: r for r in db.execute("SELECT * FROM swarm_profiles")}
+                for agent in agents:
+                    context = contexts[agent["id"]]
+                    agent.update(task=context["task"], files=json.loads(context["files"]),
+                                 dependencies=json.loads(context["dependencies"]))
+            return {"revision": revision, "groups": groups, "agents": agents}
 
-    def post(self, author, body, type="status", tags=(), reply_to=None, key=None, *, now=None):
+    def post(self, author, body, type="status", tags=(), reply_to=None, key=None, *, now=None, files=None, dependencies=None):
         author = identifier(author)
         body = string(body, "Message", 16000)
         if type not in [t.value for t in PostType]:
@@ -370,6 +388,15 @@ class Store:
         mentions = items(MENTION.findall(body), identifier)
         fields = (body, type, json.dumps(scopes), reply_to)
 
+        extra = {}
+        if self.swarm:
+            from .swarm import labels
+            paths, deps = labels([] if files is None else files, [] if dependencies is None else dependencies)
+            extra = {"files": paths, "dependencies": deps}
+            signals = (json.dumps(paths), json.dumps(deps))
+        elif files is not None or dependencies is not None:
+            raise Invalid("Files and dependencies require --router swarm", 501)
+
         def resolve(db):
             require_agent(db, author)
             if key:
@@ -377,6 +404,11 @@ class Store:
                     "SELECT * FROM messages WHERE author=? AND request_key=?", (author, key)
                 ).fetchone()
                 if old:
+                    if self.swarm:
+                        saved = db.execute("SELECT files,dependencies FROM swarm_posts WHERE message=?",
+                                           (old["id"],)).fetchone()
+                        if tuple(saved or ("[]", "[]")) != signals:
+                            raise Invalid("Retry key already used for a different message", 409)
                     if tuple(old[k] for k in ("body", "type", "tags", "reply_to")) != fields:
                         raise Invalid("Retry key already used for a different message", 409)
                     return old, None, None
@@ -392,7 +424,7 @@ class Store:
             with self.session() as db:
                 previous, _, parent = resolve(db)
                 if previous:
-                    return self._published(previous)
+                    return {**self._published(previous), **extra}
                 index = self._index(db)
             draft = Post("", author, 0, PostType(type), "", body, set(scopes), set(mentions), parent)
             routes = index.deliveries(draft)
@@ -401,7 +433,7 @@ class Store:
         with self.session(True) as db:
             previous, root, parent = resolve(db)
             if previous:
-                return self._published(previous)
+                return {**self._published(previous), **extra}
             if self._routing and index.revision != roster_revision(db):
                 # New profiles may change the result. Never do model I/O under this lock.
                 routes = self._index(db).deliveries(draft, local_only=True)
@@ -413,12 +445,14 @@ class Store:
             if not root:
                 db.execute("UPDATE messages SET root=id WHERE id=?", (mid,))
             row = db.execute("SELECT * FROM messages WHERE id=?", (mid,)).fetchone()
-            if routes is None:
+            if self.swarm:
+                self.swarm.publish(db, row, mentions, parent, signals)
+            elif routes is None:
                 self._legacy(db, as_post({**row, "parent_author": parent}))
             else:
                 db.executemany("INSERT INTO deliveries VALUES(?,?,?,?)",
                                [(agent, mid, *route) for agent, route in routes.items()])
-            return self._published(row)
+            return {**self._published(row), **extra}
 
     @staticmethod
     def _legacy(db, post):
@@ -448,10 +482,15 @@ class Store:
         limit = number(limit, "limit", 1, 100)
         fields = "m.id,m.author,m.body,m.tags,m.type,m.reply_to,m.created,m.root,p.author parent_author"
         source = "messages m LEFT JOIN messages p ON p.id=m.reply_to"
+        if self.swarm:
+            fields += ",s.files,s.dependencies"
+            source += " LEFT JOIN swarm_posts s ON s.message=m.id"
         where = ["1"]
         args = []
         with self.session() as db:
             if inbox is not None:
+                if self.swarm and after is not None:
+                    raise Invalid("Async delivery requires unread and ack instead of an inbox cursor")
                 require_agent(db, inbox)
                 fields += ",d.reason,d.urgency"
                 source += " JOIN deliveries d ON d.message=m.id"
@@ -478,12 +517,14 @@ class Store:
             if q is not None:
                 term = string(q, "Search", 200).casefold()
 
-                def matches(author, body, scopes):
+                def matches(author, body, scopes, *signals):
                     return (term in author or term in body.casefold()
-                            or any(term in t.casefold() for t in json.loads(scopes)))
+                            or any(term in t.casefold() for field in (scopes, *signals)
+                                   for t in json.loads(field or "[]")))
 
-                db.create_function("matches", 3, matches, deterministic=True)
-                where.append("matches(m.author, m.body, m.tags)")
+                db.create_function("matches", -1, matches, deterministic=True)
+                suffix = ",s.files,s.dependencies" if self.swarm else ""
+                where.append(f"matches(m.author,m.body,m.tags{suffix})")
             if thread is not None:
                 where.append("m.root=?")
                 args.append(number(thread, "thread"))
@@ -501,4 +542,9 @@ class Store:
                     FROM {source} WHERE {' AND '.join(where)} ORDER BY {cursor} {order} LIMIT ?""",
                 (*args, limit + 1),
             ).fetchall()
-            return {"messages": [unpack(r) for r in rows[:limit]], "more": len(rows) > limit}
+            messages = [unpack(r) for r in rows[:limit]]
+            if self.swarm:
+                for message in messages:
+                    for key in ("files", "dependencies"):
+                        message[key] = json.loads(message[key] or "[]")
+            return {"messages": messages, "more": len(rows) > limit}
