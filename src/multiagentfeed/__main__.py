@@ -25,7 +25,7 @@ def main():
     serve.add_argument("--db", default="feed.sqlite3")
     serve.add_argument("--bge-dir", help="Enable evidence search and recipient previews with verified local files")
     serve.add_argument("--examples", help="Private JSON example bank for recipient previews")
-    serve.add_argument("--router", choices=("legacy","hybrid","openjev"), default="legacy",
+    serve.add_argument("--router", choices=("legacy","hybrid","openjev","swarm"), default="legacy",
                        help="Opt-in hybrid and OpenJev filters may miss relevant messages")
     serve.add_argument("--openjev-port", type=int, default=8787, help="Local System One port")
     serve.add_argument("--openjev-model", default="verdict-1.4", help="Local System One model alias")
@@ -86,13 +86,14 @@ def main():
             from .routing import routing_factory
             from .evidence import EvidenceSearch, load_encoder
             search = EvidenceSearch(load_encoder(args["bge_dir"])) if args["bge_dir"] is not None else None
-            routing = routing_factory(args["router"], args["openjev_port"], args["openjev_model"])
+            swarm = args["router"] == "swarm"
+            routing = None if swarm else routing_factory(args["router"], args["openjev_port"], args["openjev_model"])
             if routing:
                 print(f"Experimental router {args['router']} may miss relevant messages.",
                       file=sys.stderr)
             with Server((args["host"], args["port"]), args["db"],
                         os.getenv("MAF_TOKEN", ""), routing=routing, search=search,
-                        examples=args["examples"]) as server:
+                        examples=args["examples"], swarm=swarm) as server:
                 print(f"Serving on http://{args['host']}:{server.server_port}", flush=True)
                 server.serve_forever()
             return

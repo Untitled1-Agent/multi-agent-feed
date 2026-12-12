@@ -1,6 +1,7 @@
 """One trusted workspace behind a loopback listener or authenticated HTTPS proxy."""
 
 import hmac
+from functools import partial
 import json
 import sqlite3
 import tempfile
@@ -15,15 +16,27 @@ from .store import Invalid, Store
 STATIC = Path(__file__).with_name("static")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/app.js": ("app.js", "text/javascript")}
-READ = {"capabilities": (Store.capabilities, set()),
+def swarm_call(method, store, **kwargs):
+    if not store.swarm:
+        raise Invalid("Start the server with --router swarm", 501)
+    return getattr(store.swarm, method)(**kwargs)
+
+
+READ = {"swarm": (partial(swarm_call, "status"), set()),
+        "nudge": (partial(swarm_call, "nudge"), {"agent"}),
+        "unread": (partial(swarm_call, "unread"), {"agent", "limit", "urgent"}),
+        "capabilities": (Store.capabilities, set()),
         "state": (Store.state, {"since"}),
         "messages": (Store.feed, {"authors", "group", "q", "type", "inbox", "thread",
                                   "before", "after", "limit", "urgent"})}
-WRITE = {"evidence": (Store.evidence, {"task", "limit", "window", "before", "method"}, {"task"}),
+WRITE = {"context": (partial(swarm_call, "context"), {"id", "task", "files", "dependencies"}, {"id"}),
+         "ack": (partial(swarm_call, "ack"), {"agent", "ids"}, {"agent", "ids"}),
+         "retry": (partial(swarm_call, "retry"), set(), set()),
+         "evidence": (Store.evidence, {"task", "limit", "window", "before", "method"}, {"task"}),
          "suggest": (Store.suggest, {"author", "body"}, {"author", "body"}),
          "agents": (Store.register, {"id", "role", "tags"}, {"id"}),
          "groups": (Store.group, {"name", "members"}, {"name", "members"}),
-         "messages": (Store.post, {"author", "body", "type", "tags", "reply_to", "key"},
+         "messages": (Store.post, {"author", "body", "type", "tags", "reply_to", "key", "files", "dependencies"},
                       {"author", "body"})}
 
 
@@ -75,6 +88,8 @@ class Handler(BaseHTTPRequestHandler):
             data = dict(query)
             if len(query) != len(data) or data.keys() - allowed:
                 raise Invalid("Unknown or repeated query parameter")
+            if endpoint in ("nudge", "unread") and "agent" not in data:
+                raise Invalid("Supply agent")
             return self.respond(200, method(store, **data))
         if self.command != "POST" or endpoint not in WRITE:
             raise Invalid("Not found", 404)
@@ -105,17 +120,19 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     request_queue_size = 128
 
-    def __init__(self, address, path, token="", *, routing=None, search=None, examples=None):
+    def __init__(self, address, path, token="", *, routing=None, search=None, examples=None, swarm=False):
         if not token and address[0] != "127.0.0.1":
             raise ValueError("Set MAF_TOKEN before exposing the service beyond 127.0.0.1")
         if token and (not token.isascii() or not token.isprintable() or " " in token or len(token) < 24):
             raise ValueError("Use a random MAF_TOKEN of at least 24 printable ASCII characters without spaces")
         self.token = token
-        self.store = Store(path, routing=routing, search=search, examples=examples)
+        self.store = Store(path, routing=routing, search=search, examples=examples, swarm=swarm)
         self.temp = tempfile.TemporaryDirectory()
         self.demo = Store(Path(self.temp.name) / "demo.db")
         seed(self.demo)
         super().__init__(address, Handler)
+        if self.store.swarm:
+            self.store.swarm.worker.start()
 
     def server_bind(self):
         # HTTPServer normally performs a blocking reverse DNS lookup at startup.
@@ -123,5 +140,7 @@ class Server(ThreadingHTTPServer):
         self.server_name, self.server_port = self.server_address[:2]
 
     def server_close(self):
+        if self.store.swarm:
+            self.store.swarm.close()
         super().server_close()
         self.temp.cleanup()
