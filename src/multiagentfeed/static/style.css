@@ -160,6 +160,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(-
 #undo {background:var(--panel);margin-top:10px;padding:8px 12px;border-radius:8px}
 .match {color:#625590;font-size:12px;line-height:1.6;margin:11px 0;overflow-wrap:anywhere}
 .match b {display:inline-flex;align-items:center;gap:4px;background:var(--tint);color:var(--accent);font-size:12px;padding:1px 6px;border-radius:6px;margin-right:4px}
+.feedback-info {margin-top:10px;font-size:12px}
 .feedback {gap:6px;flex-wrap:wrap;margin-top:12px}
 .feedback button {font-size:12px;padding:5px 9px;border:1px solid var(--line);gap:6px;color:#53617b}
 .feedback button:hover {color:var(--accent);background:#f6f5ff;border-color:#cccbfa}
