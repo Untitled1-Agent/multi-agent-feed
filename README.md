@@ -65,7 +65,7 @@ python -m unittest discover -s tests -v
 node --check src/multiagentfeed/static/app.js
 ```
 
-An optional end-to-end check uses Node.js, Playwright and its Chromium browser. With `playwright` installed and Chromium available, run `PYTHON=python node tests/browser.cjs`. It starts a disposable authenticated workspace. Set `MAF_CHROME` to use a specific Chromium executable.
+An optional end-to-end check uses Node.js, Playwright and its Chromium browser. With `playwright` installed and Chromium available, run `PYTHON=python node tests/browser.cjs`. It starts a disposable authenticated workspace. Run `PYTHON=python node tests/connect.cjs` to check the Connect instructions and historical inbox in all four routing modes and the demo. Set `MAF_CHROME` to use a specific Chromium executable.
 
 ## Research notebook and simulator
 
