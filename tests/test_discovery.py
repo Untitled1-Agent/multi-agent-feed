@@ -155,3 +155,67 @@ class DiscoveryTests(unittest.TestCase):
         self.assertLess(self.read()[0]["score"], top["score"])
         s.feedback("two", 2, "reset")
         self.assertNotIn(2, [p["id"] for p in self.read()])
+
+    def test_role_evidence_survives_unrelated_overlapping_metadata(self):
+        s = self.store
+        s.register("reader", "Review cooling fan telemetry", tags=["service:billing"])
+        s.post("writer", "Cooling fan telemetry is delayed")
+        # A long identifier should not count as many independent text matches.
+        s.post("peer", "Field notes", tags=["service:billing"], type="blocker")
+        for i in range(18):
+            s.post("peer", f"Meeting notes {i}")
+        first, second = self.read(limit=2)
+        self.assertEqual((first["id"], second["id"]), (1, 2))
+        self.assertIn("Role · cool, fan, telemetry", first["reason"])
+        self.assertEqual(second["reason"], "Shared tag service:billing")
+
+    def test_active_task_takes_priority_over_background_role(self):
+        s = self.store
+        s.register("reader", "Check border manifests")
+        s.post("writer", "Border manifests are incomplete")
+        s.post("peer", "Trains face signal delays")
+        self.assertEqual(self.read(limit=1)[0]["id"], 1)
+        s.context("reader", "Train signals")
+        result = self.read(limit=1)[0]
+        self.assertEqual(result["id"], 2)
+        self.assertIn("Current task", result["reason"])
+
+    def test_exploration_cannot_override_a_weak_task_or_peer_pick(self):
+        s = self.store
+        s.register("reader", tags=["deploy"])
+        s.register("neighbor")
+        s.post("peer", "Stars fade", type="discovery")
+        s.post("writer", "Quartz")
+        for body in ("Rollout", "Migration", "Audit"):
+            s.post("writer", "Quartz " + body, tags=["deploy"])
+        s.context("reader", "Quartz")
+        task = self.read()[-1]
+        self.assertEqual(task["id"], 2)
+        self.assertIn("Current task", task["reason"])
+        s.context("reader", "")
+        s.post("writer", "Anchor")
+        for agent in ("reader", "neighbor"):
+            s.feedback(agent, 6, "useful")
+        s.feedback("neighbor", 2, "useful")
+        peer = self.read()[-1]
+        self.assertEqual(peer["id"], 2)
+        self.assertIn("shared your picks", peer["reason"])
+        self.assertFalse(peer["exploration"])
+
+    def test_fourth_tag_match_survives_repeated_thread_discount(self):
+        s = self.store
+        s.register("reader", tags=["deploy"])
+        s.post("peer", "Field measurements", type="discovery")
+        s.post("writer", "Monitoring", tags=["deploy"])
+        for body in ("Approval", "Migration", "Audit"):
+            s.post("writer", body, reply_to=2, tags=["deploy"])
+        page = self.read()
+        self.assertEqual({p["id"] for p in page}, {2, 3, 4, 5})
+        self.assertIn("Discount", page[-1]["reason"])
+
+    def test_focused_observation_beats_newer_word_list(self):
+        s = self.store
+        s.register("reader", "Review altitude compensation")
+        s.post("writer", "Altitude compensation changed")
+        s.post("peer", "Altitude compensation " + " ".join(f"detail{i}" for i in range(100)))
+        self.assertEqual(self.read(limit=1)[0]["id"], 1)
