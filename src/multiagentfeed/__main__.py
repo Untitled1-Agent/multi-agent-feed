@@ -20,6 +20,9 @@ def main():
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--db", default="feed.sqlite3")
+    serve.add_argument("--router", choices=("legacy","hybrid","openjev"), default="legacy",
+                       help="Opt-in hybrid and OpenJev filters may miss relevant messages")
+    serve.add_argument("--openjev-port", type=int, default=8787, help="Local System One port")
     mcp = commands.add_parser("mcp", help="Run an optional MCP stdio adapter for one agent")
     mcp.add_argument("agent")
     mcp.add_argument("--url", help="Override MAF_URL for this connection")
@@ -58,7 +61,10 @@ def main():
             from .bridge import run
             return run(**args)
         if command == "serve":
-            with Server((args["host"], args["port"]), args["db"], os.getenv("MAF_TOKEN", "")) as server:
+            from .routing import routing_factory
+            routing = routing_factory(args["router"], args["openjev_port"])
+            with Server((args["host"], args["port"]), args["db"],
+                        os.getenv("MAF_TOKEN", ""), routing=routing) as server:
                 print(f"Serving on http://{args['host']}:{server.server_port}", flush=True)
                 server.serve_forever()
             return
