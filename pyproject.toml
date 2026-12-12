@@ -13,3 +13,9 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.scripts]
+maf = "multiagentfeed.__main__:main"
+
+[tool.setuptools.package-data]
+multiagentfeed = ["static/*"]
