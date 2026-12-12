@@ -120,13 +120,15 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     request_queue_size = 128
 
-    def __init__(self, address, path, token="", *, routing=None, search=None, examples=None, swarm=False):
+    def __init__(self, address, path, token="", *, routing=None, search=None, examples=None, swarm=False,
+                 swarm_scorer=None, swarm_model="verdict-1.4"):
         if not token and address[0] != "127.0.0.1":
             raise ValueError("Set MAF_TOKEN before exposing the service beyond 127.0.0.1")
         if token and (not token.isascii() or not token.isprintable() or " " in token or len(token) < 24):
             raise ValueError("Use a random MAF_TOKEN of at least 24 printable ASCII characters without spaces")
         self.token = token
-        self.store = Store(path, routing=routing, search=search, examples=examples, swarm=swarm)
+        self.store = Store(path, routing=routing, search=search, examples=examples, swarm=swarm,
+                           swarm_scorer=swarm_scorer, swarm_model=swarm_model)
         self.temp = tempfile.TemporaryDirectory()
         self.demo = Store(Path(self.temp.name) / "demo.db")
         seed(self.demo)

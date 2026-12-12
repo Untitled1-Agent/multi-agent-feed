@@ -161,7 +161,8 @@ def history(db, after=0):
 
 
 class Store:
-    def __init__(self, path, *, routing: Factory | None = None, search=None, examples=None, swarm=False):
+    def __init__(self, path, *, routing: Factory | None = None, search=None, examples=None, swarm=False,
+                 swarm_scorer=None, swarm_model="verdict-1.4"):
         self.path = path
         self._routing = routing
         self._search = search
@@ -174,7 +175,7 @@ class Store:
             if routing:
                 raise ValueError("Choose only one router")
             from .swarm import Swarm
-            self.swarm = Swarm(self)
+            self.swarm = Swarm(self, swarm_scorer, swarm_model)
         if examples is not None and search is None:
             raise ValueError("--examples requires --bge-dir")
         if search is not None:

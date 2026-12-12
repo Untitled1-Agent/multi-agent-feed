@@ -6,6 +6,8 @@ import sqlite3
 import time
 from threading import Event, Thread
 
+from . import typed_v1
+from .delivery import Unavailable
 from .ranking import Hit
 from .store import Invalid, as_post, items, number, placeholders, require_agent, string, unpack
 from .swarm_rank import SwarmIndex, cutoff
@@ -20,6 +22,9 @@ CREATE TABLE IF NOT EXISTS swarm_profiles(
 INSERT OR IGNORE INTO swarm_profiles(agent) SELECT id FROM agents;
 CREATE TABLE IF NOT EXISTS swarm_posts(
     message INTEGER PRIMARY KEY REFERENCES messages, files TEXT, dependencies TEXT, recent INTEGER
+);
+CREATE TABLE IF NOT EXISTS swarm_typed(
+    message INTEGER PRIMARY KEY REFERENCES messages, outcome TEXT DEFAULT 'pending'
 );
 CREATE INDEX IF NOT EXISTS arrival_time ON messages(created);
 CREATE TABLE IF NOT EXISTS swarm_jobs(
@@ -77,8 +82,10 @@ def save(db, mid, hit, generation):
 
 
 class Swarm:
-    def __init__(self, store):
+    def __init__(self, store, scorer=None, model="verdict-1.4"):
         self.store = store
+        self.scorer = scorer
+        self.model = model
         with store.session() as db:
             db.executescript(SCHEMA)
         self.stop = Event()
@@ -122,6 +129,9 @@ class Swarm:
                                WHERE created BETWEEN ? AND ? AND id<? LIMIT 24)""",
                             (row["created"]-60, row["created"], mid)).fetchone()[0]
         db.execute("INSERT INTO swarm_posts VALUES(?,?,?,?)", (mid, *fields, recent))
+        if self.scorer is not None:
+            # Both publication and processing must explicitly allow the local service.
+            db.execute("INSERT INTO swarm_typed(message) VALUES(?)", (mid,))
         targets = set(mentions)
         if parent:
             targets.add(parent)
@@ -155,20 +165,50 @@ class Swarm:
                     plan.append((row["id"], hit, self.index.generations[hit.agent_id]))
         return version, plan
 
+    def _rerank(self, plan):
+        profiles = self.index.lexical.profiles
+        candidates = sorted(
+            (h for _, h, _ in plan if not h.urgent and profiles[h.agent_id].role.strip()),
+            key=lambda h: (-h.score, h.agent_id),
+        )[:3]
+        if not candidates:
+            return plan, "skipped"
+        if self.scorer is None:
+            return plan, "fallback"
+        roles = [profiles[h.agent_id].role.strip() for h in candidates]
+        with self.store.session() as db:
+            body = db.execute("SELECT body FROM messages WHERE id=?", (plan[0][0],)).fetchone()[0]
+        try:
+            result = self.scorer(typed_v1.payload(body, roles, self.model))
+            if not isinstance(result, dict) or result.get("model") != self.model:
+                raise Unavailable("Wrong model")
+            scores = typed_v1.unpack_scores(result, len(candidates))
+        except (Unavailable, ValueError, OSError):
+            return plan, "fallback"
+        adjusted = {h.agent_id: Hit(h.agent_id, (h.score+s)/2, False, "OpenJev · " + h.reason)
+                    for h, s in zip(candidates, scores, strict=True)}
+        return [(mid, adjusted.get(h.agent_id, h), gen) for mid, h, gen in plan], "ranked"
+
     def step(self):
         # No lease to expire. Crashes leave the job in SQLite. Multiple consumers
         # may compute it but only one can remove it and publish the result.
         with self.store.session() as db:
-            job = db.execute("""SELECT * FROM swarm_jobs WHERE attempts<3 AND ready<=?
+            job = db.execute("""SELECT j.*, t.outcome FROM swarm_jobs j
+                                LEFT JOIN swarm_typed t ON t.message=j.message AND j.reader IS NULL
+                                WHERE attempts<3 AND ready<=?
                                 ORDER BY id LIMIT 1""", (time.time(),)).fetchone()
         if not job:
             return False
         try:
             version, plan = self._plan(job)
+            if job["outcome"] == "pending":
+                plan, outcome = self._rerank(plan)
             with self.store.session(True) as db:
                 if epoch(db) != version:
                     return True
                 if db.execute("DELETE FROM swarm_jobs WHERE id=?", (job["id"],)).rowcount:
+                    if job["outcome"] == "pending":
+                        db.execute("UPDATE swarm_typed SET outcome=? WHERE message=?", (outcome, job["message"]))
                     for record in plan:
                         save(db, *record)
         except Exception:
@@ -195,7 +235,9 @@ class Swarm:
             size = db.execute("SELECT count(*) FROM agents").fetchone()[0]
             recent = db.execute("""SELECT count(*) FROM (SELECT id FROM messages
                                   WHERE created>=? LIMIT 24)""", (time.time()-60,)).fetchone()[0]
-        return {"pending": pending, "failed": failed, "threshold": cutoff(size, recent)}
+            typed = dict(db.execute("SELECT outcome,count(*) FROM swarm_typed GROUP BY outcome"))
+        return {"pending": pending, "failed": failed, "threshold": cutoff(size, recent),
+                "openjev": {"enabled": self.scorer is not None, "outcomes": typed}}
 
     def retry(self):
         with self.store.session(True) as db:

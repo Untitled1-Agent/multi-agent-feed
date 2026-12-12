@@ -27,6 +27,8 @@ def main():
     serve.add_argument("--examples", help="Private JSON example bank for recipient previews")
     serve.add_argument("--router", choices=("legacy","hybrid","openjev","swarm"), default="legacy",
                        help="Experimental filters may miss relevant messages")
+    serve.add_argument("--swarm-openjev", action="store_true",
+                       help="Explicitly send selected posts and role/task text to loopback OpenJev for reranking")
     serve.add_argument("--openjev-port", type=int, default=8787, help="Local System One port")
     serve.add_argument("--openjev-model", default="verdict-1.4", help="Local System One model alias")
     mcp = commands.add_parser("mcp", help="Run an optional MCP stdio adapter for one agent")
@@ -112,17 +114,24 @@ def main():
             from .bridge import run
             return run(**args)
         if command == "serve":
-            from .routing import routing_factory
+            from .routing import OpenJev, routing_factory
             from .evidence import EvidenceSearch, load_encoder
             search = EvidenceSearch(load_encoder(args["bge_dir"])) if args["bge_dir"] is not None else None
             swarm = args["router"] == "swarm"
-            routing = None if swarm else routing_factory(args["router"], args["openjev_port"], args["openjev_model"])
+            scorer = None
+            if args["swarm_openjev"]:
+                if not swarm or not args["openjev_model"].strip():
+                    raise ValueError("--swarm-openjev requires --router swarm and a model alias")
+                scorer = OpenJev(args["openjev_port"])
+            routing = None if swarm else routing_factory(
+                args["router"], args["openjev_port"], args["openjev_model"])
             if routing:
                 print(f"Experimental router {args['router']} may miss relevant messages.",
                       file=sys.stderr)
             with Server((args["host"], args["port"]), args["db"],
                         os.getenv("MAF_TOKEN", ""), routing=routing, search=search,
-                        examples=args["examples"], swarm=swarm) as server:
+                        examples=args["examples"], swarm=swarm, swarm_scorer=scorer,
+                        swarm_model=args["openjev_model"]) as server:
                 print(f"Serving on http://{args['host']}:{server.server_port}", flush=True)
                 server.serve_forever()
             return
