@@ -57,6 +57,17 @@ class RoutingTest(unittest.TestCase):
         current = [a for a in workers if board.feed(inbox=a, after=post["id"])["messages"]]
         self.assertEqual(current, workers[:2])
 
+    def test_shared_contradiction_can_miss_hybrid_threshold(self):
+        for name in ("legacy", "hybrid"):
+            board = Store(self.path.with_name(name), routing=routing_factory(name))
+            board.register("writer")
+            board.register("reader", tags=["api"])
+            board.post("writer", "Inconsistent response", type="contradiction", tags=["api"])
+            received = board.feed(inbox="reader")["messages"]
+            self.assertEqual([m["urgency"] for m in received], ["urgent"] if name == "legacy" else [])
+            board.post("writer", "@reader check this", type="contradiction", tags=["api"])
+            self.assertEqual(board.feed(inbox="reader", after=1)["messages"][0]["urgency"], "urgent")
+
     def test_sparse_index_skips_unrelated_profiles(self):
         agents = {str(i): AgentProfile(str(i), f"component{i}", "") for i in range(10000)}
         index = ProfileIndex(agents)
