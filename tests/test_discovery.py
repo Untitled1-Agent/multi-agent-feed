@@ -123,3 +123,35 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(all("Shared tag" in p["reason"] for p in page[:3]))
         self.assertTrue(page[-1]["exploration"])
         self.assertEqual(page[-1]["id"], 1)
+
+    def test_collaborative_retrieval_beyond_history_uses_only_positive_overlap(self):
+        s = self.store
+        s.register("one")
+        s.register("two")
+        s.register("cold")
+        s.post("writer", "Long queues near customs")
+        s.post("peer", "Spare batteries reduce signal loss")
+        for i in range(201):
+            s.post("writer", f"Routine checkpoint {i}")
+        cold = self.read("cold")
+        s.feedback("reader", 1, "useful")
+        for other, action in (("one", "seen"), ("two", "dismiss")):
+            s.feedback(other, 1, action)
+            s.feedback(other, 2, "useful")
+        self.assertNotIn(2, [p["id"] for p in self.read()])
+        for other in ("one", "two"):
+            s.feedback(other, 1, "useful")
+        top = self.read()[0]
+        self.assertEqual(top["id"], 2)
+        self.assertIn("shared your picks", top["reason"])
+        self.assertNotIn("one", top["reason"])
+        self.assertNotIn("two", top["reason"])
+        self.assertEqual(self.read("cold"), cold)
+        self.assertEqual(self.read(budget=5), [])
+        s.feedback("reader", 1, "reset")
+        self.assertNotIn(2, [p["id"] for p in self.read()])
+        s.feedback("reader", 1, "useful")
+        s.feedback("one", 2, "reset")
+        self.assertLess(self.read()[0]["score"], top["score"])
+        s.feedback("two", 2, "reset")
+        self.assertNotIn(2, [p["id"] for p in self.read()])

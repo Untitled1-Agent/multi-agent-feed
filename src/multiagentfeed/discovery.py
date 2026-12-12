@@ -21,6 +21,7 @@ _SCHEMA = (
         UNIQUE(agent,message)
     )""",
     "CREATE INDEX IF NOT EXISTS discovery_history ON discovery_actions(agent,action)",
+    "CREATE INDEX IF NOT EXISTS discovery_neighbors ON discovery_actions(message,action)",
 )
 _POSTS = """SELECT m.id,m.body,m.author,m.type,m.tags,m.reply_to,m.root,m.created,
                    parent.author parent_author,s.files,s.dependencies
@@ -108,7 +109,23 @@ def _query(db, agent):
         # Keep history secondary and bound expansion even for very long posts.
         signals = _features(_post(row), row["body"][:800])
         actions.update(sorted(k for k in signals if k.startswith("word:"))[:64])
-    return keys, task, actions, threads
+    return keys, task, actions, threads, _related(db, agent, useful)
+
+
+def _related(db, agent, useful):
+    """Two-hop positive feedback. Bound both arms even on very popular posts."""
+    peers = set()
+    for post in useful:
+        peers.update(row[0] for row in db.execute(
+            """SELECT agent FROM discovery_actions
+               WHERE message=? AND action='useful' AND agent!=?
+               ORDER BY rowid DESC LIMIT 16""", (post["id"], agent)))
+    votes = Counter()
+    for peer in sorted(peers):
+        votes.update(row[0] for row in db.execute(
+            """SELECT message FROM discovery_actions WHERE agent=? AND action='useful'
+               ORDER BY rowid DESC LIMIT 5""", (peer,)))
+    return votes
 
 
 def _frequencies(db, keys):
@@ -121,7 +138,7 @@ def _frequencies(db, keys):
     return result
 
 
-def _pool(db, agent, keys, task, history, threads, budget):
+def _pool(db, agent, keys, task, history, threads, related, budget):
     direct = {"mention:" + agent, "reply:" + agent}
     counts = _frequencies(db, keys | task | history | threads | direct)
     structured = {k for k in keys if not k.startswith("word:")}
@@ -150,6 +167,11 @@ def _pool(db, agent, keys, task, history, threads, budget):
     ids = set(sorted(votes, key=lambda mid: (-votes[mid], -mid))[:160])
     ids.update(mid for mid, in db.execute(
         f"SELECT m.id FROM messages m WHERE {eligible} ORDER BY m.id DESC LIMIT 60", args))
+    if related:
+        # Apply the same exclusions before capping, especially shared anchors.
+        fresh = db.execute(f"""SELECT m.id FROM messages m
+            WHERE m.id IN ({placeholders(related)}) AND {eligible}""", (*related, *args))
+        ids.update(sorted((row[0] for row in fresh), key=lambda mid: (-related[mid], -mid))[:20])
     posts = [_post(row) for row in db.execute(
         _POSTS + f" WHERE m.id IN ({placeholders(ids)})", tuple(ids))] if ids else []
     return posts, counts, latest
@@ -164,7 +186,7 @@ class Candidate:
     direct: bool
 
 
-def _score(post, agent, keys, task, history, threads, counts, latest):
+def _score(post, agent, keys, task, history, threads, counts, latest, support):
     features = _signals(post)
     matched = keys & features
     why = []
@@ -198,7 +220,10 @@ def _score(post, agent, keys, task, history, threads, counts, latest):
     relevance = 1 - (1 - topical) * math.exp(-lexical / 6)
     age = latest - post["id"]
     score = .26 * direct + relevance + .08 / (1 + age / 24) + _VALUE[post["type"]]
-    return Candidate(post, score, why, words, direct)
+    if support:
+        why.append("Also marked useful by a reader who shared your picks")
+        score += min(.35, .20 + .05 * support)
+    return Candidate(post, min(1.46, score), why, words, direct)
 
 
 def _penalty(candidate, chosen):
@@ -215,9 +240,10 @@ def _penalty(candidate, chosen):
 
 
 def for_you(db, agent, limit, budget):
-    keys, task, history, threads = _query(db, agent)
-    posts, counts, latest = _pool(db, agent, keys, task, history, threads, budget)
-    candidates = [_score(p, agent, keys, task, history, threads, counts, latest) for p in posts]
+    keys, task, history, threads, related = _query(db, agent)
+    posts, counts, latest = _pool(db, agent, keys, task, history, threads, related, budget)
+    candidates = [_score(p, agent, keys, task, history, threads, counts, latest, related[p["id"]])
+                  for p in posts]
     chosen, results = [], []
     while candidates and len(results) < limit:
         # A fourth slot may cross topic boundaries. Never displace a direct post
