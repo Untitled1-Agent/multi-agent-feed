@@ -19,7 +19,9 @@ CREATE TABLE IF NOT EXISTS swarm_profiles(
     agent TEXT PRIMARY KEY REFERENCES agents, task TEXT DEFAULT '', files TEXT DEFAULT '[]',
     dependencies TEXT DEFAULT '[]', generation INTEGER DEFAULT 0
 );
-INSERT OR IGNORE INTO swarm_profiles(agent) SELECT id FROM agents;
+CREATE TABLE IF NOT EXISTS swarm_cutover(
+    agent TEXT PRIMARY KEY REFERENCES agents, through INTEGER, role TEXT, tags TEXT
+);
 CREATE TABLE IF NOT EXISTS swarm_posts(
     message INTEGER PRIMARY KEY REFERENCES messages, files TEXT, dependencies TEXT, recent INTEGER
 );
@@ -90,6 +92,18 @@ class Swarm:
             db.executescript(SCHEMA)
         self.stop = Event()
         self.wake = Event()
+        # On an upgrade, preserve preexisting swarm jobs. Imported legacy profiles
+        # start at the board tail. Detect profile edits made while swarm was off.
+        with store.session(True) as db:
+            db.execute("""INSERT OR IGNORE INTO swarm_cutover
+                          SELECT id,0,role,tags FROM agents JOIN swarm_profiles ON id=agent""")
+            db.execute("""INSERT OR IGNORE INTO swarm_cutover
+                          SELECT id,(SELECT coalesce(max(id),0) FROM messages),role,tags FROM agents""")
+            db.execute("INSERT OR IGNORE INTO swarm_profiles(agent) SELECT id FROM agents")
+            changed = db.execute("""SELECT a.id FROM agents a JOIN swarm_cutover c ON a.id=c.agent
+                                    WHERE a.tags!=c.tags OR a.role!=c.role""").fetchall()
+            for row in changed:
+                self.refresh(db, row["id"])
         self.worker = Thread(target=self._run, name="swarm-routing", daemon=True)
         self.version = None
         self.index = None
@@ -104,6 +118,9 @@ class Swarm:
         db.execute("INSERT OR IGNORE INTO swarm_profiles(agent) VALUES(?)", (agent,))
         db.execute("UPDATE swarm_profiles SET generation=generation+1 WHERE agent=?", (agent,))
         db.execute("UPDATE swarm_epoch SET version=version+1")
+        db.execute("""INSERT OR REPLACE INTO swarm_cutover
+                      SELECT id,(SELECT coalesce(max(id),0) FROM messages),role,tags FROM agents WHERE id=?""",
+                   (agent,))
         # Supersede stale seed jobs, never touch regular publication jobs.
         db.execute("DELETE FROM swarm_jobs WHERE reader=?", (agent,))
         db.execute("""INSERT INTO swarm_jobs(message,reader)
@@ -148,21 +165,26 @@ class Swarm:
         with self.store.session() as db:
             version = epoch(db)
             if self.version != version:
-                profiles = db.execute("""SELECT a.id,a.role,a.tags,c.* FROM agents a
-                                         JOIN swarm_profiles c ON c.agent=a.id""").fetchall()
+                profiles = db.execute("""SELECT a.id,a.role,a.tags,c.*,b.through FROM agents a
+                                         JOIN swarm_profiles c ON c.agent=a.id
+                                         JOIN swarm_cutover b ON b.agent=a.id""").fetchall()
             query = " WHERE m.id<=? ORDER BY m.id DESC LIMIT 64" if reader else " WHERE m.id=?"
             rows = db.execute(POSTS + query, (job["message"],)).fetchall()
         # Tokenization and scoring hold neither a writer lock nor a read snapshot.
         if self.version != version:
             self.index = SwarmIndex(profiles)
+            self.through = {p["id"]: p["through"] for p in profiles}
             self.version = version
         plan = []
         for row in rows:
             post = as_post(row)
             for hit in self.index.rank(post, json.loads(row["files"]), json.loads(row["dependencies"]),
                                        row["recent"], reader):
-                if hit.score != 1 or reader:  # Existing direct addresses already committed.
-                    plan.append((row["id"], hit, self.index.generations[hit.agent_id]))
+                # Seed jobs own the bounded history before each profile cutover.
+                # Live direct addresses were already committed by the publisher.
+                if not reader and (hit.score == 1 or row["id"] <= self.through[hit.agent_id]):
+                    continue
+                plan.append((row["id"], hit, self.index.generations[hit.agent_id]))
         return version, plan
 
     def _rerank(self, plan):
