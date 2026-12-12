@@ -1,0 +1,1836 @@
+[
+  {
+    "project": "orchard",
+    "question": "Which truck can take the north orchard pear crop to market tomorrow?",
+    "roles": [
+      [
+        "Select freight for the northern orchard's pears, loading and refrigerated transport",
+        "fruit logistics"
+      ],
+      [
+        "Book vehicles for southern orchard fruit deliveries",
+        "fruit"
+      ],
+      [
+        "Coordinate pear stall staffing and sales",
+        "market"
+      ],
+      [
+        "Order reusable harvest crates for the north orchard",
+        "stock"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "crate capacity",
+      "loading hour",
+      "cooling unit"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "86"
+      ],
+      [
+        ">=",
+        "8"
+      ],
+      [
+        "!=",
+        "passive"
+      ]
+    ],
+    "options": [
+      [
+        90,
+        11,
+        "powered"
+      ],
+      [
+        80,
+        10,
+        "powered"
+      ],
+      [
+        96,
+        7,
+        "active"
+      ],
+      [
+        110,
+        9,
+        "passive"
+      ]
+    ],
+    "messages": [
+      {
+        "body": "North block has filled 86 pear crates. Everything has to fit on one vehicle for tomorrow's market.",
+        "tags": [
+          "harvest"
+        ]
+      },
+      {
+        "body": "Our picking crew up north won't have the pears ready for collection until 08:00.",
+        "tags": [
+          "logistics"
+        ]
+      },
+      {
+        "body": "For the northern pears the market rejects vans with passive cooling. Any other unit is acceptable.",
+        "tags": []
+      },
+      {
+        "body": "South block needs a van with space for 115 crates before lunch.",
+        "tags": [
+          "fruit"
+        ]
+      },
+      {
+        "body": "The old count of 98 crates for the north pear delivery is obsolete.",
+        "tags": [
+          "fruit"
+        ]
+      },
+      {
+        "body": "Pear sales staff should arrive at 07:00 sharp.",
+        "tags": [
+          "market"
+        ]
+      },
+      {
+        "body": "North orchard wants another 120 empty bins by Friday.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "Tomorrow's north orchard apple run uses passive cooling.",
+        "tags": [
+          "logistics"
+        ]
+      },
+      {
+        "body": "The pear tasting at the market needs six people.",
+        "tags": [
+          "fruit"
+        ]
+      },
+      {
+        "body": "Fresh crate labels have gone to the sorting shed.",
+        "tags": []
+      },
+      {
+        "body": "A late quality check may reduce the number of crates.",
+        "tags": [
+          "fruit"
+        ]
+      },
+      {
+        "body": "The afternoon market is considering a later opening.",
+        "tags": [
+          "market"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "lantern",
+    "question": "Which slot works for tonight's outdoor lantern projection?",
+    "roles": [
+      [
+        "Schedule the evening lantern film screening, projector setup and sound",
+        "cinema events"
+      ],
+      [
+        "Plan daytime screenings in the indoor theater",
+        "cinema"
+      ],
+      [
+        "Run the evening lantern craft workshop",
+        "events"
+      ],
+      [
+        "Supervise lighting equipment rental returns",
+        "rental"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "start hour",
+      "runtime in minutes",
+      "sound system"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "20"
+      ],
+      [
+        "<=",
+        "48"
+      ],
+      [
+        "!=",
+        "wireless"
+      ]
+    ],
+    "options": [
+      [
+        22,
+        46,
+        "wired"
+      ],
+      [
+        19,
+        42,
+        "wired"
+      ],
+      [
+        21,
+        52,
+        "portable"
+      ],
+      [
+        20,
+        39,
+        "wireless"
+      ]
+    ],
+    "messages": [
+      {
+        "body": "The lantern film has to wait for darkness. The earliest we can start outside is 20:00.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "@owner the outdoor crew only have enough battery for a cut lasting at most 48 minutes.",
+        "tags": [
+          "cinema"
+        ]
+      },
+      {
+        "body": "The radio link is down for tonight's open-air projection. Avoid wireless audio.",
+        "tags": [
+          "sound"
+        ]
+      },
+      {
+        "body": "Indoor lantern shorts can run up to an hour.",
+        "tags": [
+          "cinema"
+        ]
+      },
+      {
+        "body": "Lantern making starts at 19:00 inside the tent.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "Wireless microphone returns are due by 20:00 tomorrow.",
+        "tags": [
+          "rental"
+        ]
+      },
+      {
+        "body": "Last week's 45-minute limit for the outdoor film has been withdrawn.",
+        "tags": [
+          "cinema"
+        ]
+      },
+      {
+        "body": "The projection wall has already been painted.",
+        "tags": []
+      },
+      {
+        "body": "The indoor auditorium is using wireless sound this evening.",
+        "tags": [
+          "sound"
+        ]
+      },
+      {
+        "body": "Food vendors must be off site before midnight.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "A new 42-minute cut may be ready tonight.",
+        "tags": [
+          "cinema"
+        ]
+      },
+      {
+        "body": "The projector's spare battery has arrived.",
+        "tags": []
+      }
+    ]
+  },
+  {
+    "project": "atlas",
+    "question": "Which vendor can print the first Spanish city atlas run?",
+    "roles": [
+      [
+        "Procure the Spanish street atlas print run and choose its binding and production schedule",
+        "maps print"
+      ],
+      [
+        "Edit the English city atlas and street index",
+        "maps"
+      ],
+      [
+        "Manage the tourist map leaflet order",
+        "print"
+      ],
+      [
+        "Coordinate city atlas launch events",
+        "events"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "run capacity",
+      "lead time in days",
+      "binding"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "2400"
+      ],
+      [
+        "<=",
+        "8"
+      ],
+      [
+        "!=",
+        "glue"
+      ]
+    ],
+    "options": [
+      [
+        3100,
+        5,
+        "sewn"
+      ],
+      [
+        2300,
+        6,
+        "spiral"
+      ],
+      [
+        3000,
+        10,
+        "sewn"
+      ],
+      [
+        2600,
+        4,
+        "glue"
+      ]
+    ],
+    "messages": [
+      {
+        "body": "Advance orders for the Spanish street book reached 2,400 copies. We need one printer for the lot.",
+        "tags": [
+          "orders"
+        ]
+      },
+      {
+        "body": "Only eight days remain for production of the Spanish city atlas.",
+        "tags": [
+          "planning"
+        ]
+      },
+      {
+        "body": "The Spanish map book keeps coming apart in testing. Any binding except glue is approved.",
+        "tags": []
+      },
+      {
+        "body": "English atlas needs at least 2,900 copies.",
+        "tags": [
+          "maps"
+        ]
+      },
+      {
+        "body": "The folding visitor maps must be ready in five days.",
+        "tags": [
+          "print"
+        ]
+      },
+      {
+        "body": "Launch venue has accepted the Spanish atlas invitation proof.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "The glue-only rule for the Spanish city atlas was rescinded.",
+        "tags": [
+          "print"
+        ]
+      },
+      {
+        "body": "Street names on the English edition have been updated.",
+        "tags": [
+          "maps"
+        ]
+      },
+      {
+        "body": "An extra pallet of map paper is due today.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "Atlas promotion still has 3,000 credits available.",
+        "tags": [
+          "finance"
+        ]
+      },
+      {
+        "body": "The editor is checking a late change to a road name.",
+        "tags": [
+          "maps"
+        ]
+      },
+      {
+        "body": "The bookstore may double its request next month.",
+        "tags": [
+          "orders"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "bay",
+    "question": "Which ferry should take the coastal survey group to East Bay on Tuesday?",
+    "roles": [
+      [
+        "Reserve East Bay field team ferry tickets and arrange survey gear transfers",
+        "travel survey"
+      ],
+      [
+        "Coordinate the West Bay field trip and vessel booking",
+        "survey"
+      ],
+      [
+        "Reserve East Bay hotel rooms for the survey team",
+        "travel"
+      ],
+      [
+        "Schedule shoreline sampling at East Bay",
+        "field"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "available seats",
+      "boarding hour",
+      "equipment allowance in kg"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "18"
+      ],
+      [
+        ">=",
+        "7"
+      ],
+      [
+        ">=",
+        "65"
+      ]
+    ],
+    "options": [
+      [
+        22,
+        8,
+        85
+      ],
+      [
+        16,
+        9,
+        75
+      ],
+      [
+        26,
+        6,
+        80
+      ],
+      [
+        19,
+        11,
+        60
+      ]
+    ],
+    "messages": [
+      {
+        "body": "Tuesday's East Bay manifest now has eighteen people who have to cross together.",
+        "tags": [
+          "survey"
+        ]
+      },
+      {
+        "body": "Our bus reaches the eastern pier at 07:00. We cannot board the survey crossing any earlier.",
+        "tags": [
+          "travel"
+        ]
+      },
+      {
+        "body": "The East Bay team's instruments weigh 65 kg packed. They all need to sail with us.",
+        "tags": [
+          "gear"
+        ]
+      },
+      {
+        "body": "West Bay boat needs 23 seats for Tuesday morning.",
+        "tags": [
+          "travel"
+        ]
+      },
+      {
+        "body": "East Bay sampling starts at noon on Wednesday.",
+        "tags": [
+          "field"
+        ]
+      },
+      {
+        "body": "The East Bay hotel has beds for 20 people.",
+        "tags": [
+          "travel"
+        ]
+      },
+      {
+        "body": "Ignore the old estimate of 70 kg on Tuesday's East Bay gear list.",
+        "tags": [
+          "survey"
+        ]
+      },
+      {
+        "body": "The marine lab expects a parcel on the evening boat.",
+        "tags": []
+      },
+      {
+        "body": "West Bay survey cases weigh 87 kg.",
+        "tags": [
+          "gear"
+        ]
+      },
+      {
+        "body": "East Bay return tickets are booked for 16:00 on Friday.",
+        "tags": [
+          "travel"
+        ]
+      },
+      {
+        "body": "Another scientist is asking to join the crossing.",
+        "tags": [
+          "survey"
+        ]
+      },
+      {
+        "body": "The team bus is running late.",
+        "tags": [
+          "travel"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "caption",
+    "question": "Which studio can deliver the French captions for the documentary premiere?",
+    "roles": [
+      [
+        "Commission French documentary subtitling and settle caption file delivery",
+        "video access"
+      ],
+      [
+        "Buy French dubbing services for the documentary",
+        "video"
+      ],
+      [
+        "Deliver English captions for the premiere",
+        "access"
+      ],
+      [
+        "Plan the film festival's press interviews",
+        "media"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "minutes of footage covered",
+      "turnaround in days",
+      "file format"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "73"
+      ],
+      [
+        "<=",
+        "5"
+      ],
+      [
+        "!=",
+        "TTML"
+      ]
+    ],
+    "options": [
+      [
+        85,
+        2,
+        "VTT"
+      ],
+      [
+        70,
+        2,
+        "SRT"
+      ],
+      [
+        90,
+        6,
+        "SRT"
+      ],
+      [
+        76,
+        3,
+        "TTML"
+      ]
+    ],
+    "messages": [
+      {
+        "body": "Our final documentary cut is 73 minutes. The French subtitles must cover the whole film.",
+        "tags": [
+          "video"
+        ]
+      },
+      {
+        "body": "The festival needs the French caption track in five days at the latest.",
+        "tags": [
+          "planning"
+        ]
+      },
+      {
+        "body": "The premiere player can import any offered French subtitle format except TTML.",
+        "tags": []
+      },
+      {
+        "body": "French voice recording has six days left in the studio.",
+        "tags": [
+          "video"
+        ]
+      },
+      {
+        "body": "English captions will be in TTML.",
+        "tags": [
+          "access"
+        ]
+      },
+      {
+        "body": "Press interviews have a separate 90-minute slot.",
+        "tags": [
+          "media"
+        ]
+      },
+      {
+        "body": "The 80-minute documentary edit is obsolete. Do not use it to quote French captions.",
+        "tags": [
+          "video"
+        ]
+      },
+      {
+        "body": "The press screening begins at 18:00.",
+        "tags": [
+          "planning"
+        ]
+      },
+      {
+        "body": "The captions for the short film are already in VTT.",
+        "tags": [
+          "access"
+        ]
+      },
+      {
+        "body": "A trailer with French text is ready to preview.",
+        "tags": [
+          "media"
+        ]
+      },
+      {
+        "body": "The festival might delay the subtitle handoff by one day.",
+        "tags": [
+          "access"
+        ]
+      },
+      {
+        "body": "An editor is preparing extra end credits.",
+        "tags": [
+          "video"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "canopy",
+    "question": "Which canopy should cover the spring makers' courtyard stall?",
+    "roles": [
+      [
+        "Select outdoor shelter for the spring maker fair, sizing, fabric and hire charges",
+        "fair rental"
+      ],
+      [
+        "Hire stalls for the indoor winter craft market",
+        "fair"
+      ],
+      [
+        "Plan the spring courtyard stage and speaker setup",
+        "events"
+      ],
+      [
+        "Organize the maker fair poster campaign",
+        "print"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "covered area in square metres",
+      "daily rental",
+      "fabric"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "24"
+      ],
+      [
+        "<=",
+        "145"
+      ],
+      [
+        "!=",
+        "mesh"
+      ]
+    ],
+    "options": [
+      [
+        25,
+        145,
+        "canvas"
+      ],
+      [
+        20,
+        110,
+        "vinyl"
+      ],
+      [
+        32,
+        155,
+        "canvas"
+      ],
+      [
+        26,
+        139,
+        "mesh"
+      ]
+    ],
+    "messages": [
+      {
+        "body": "We need rain cover over all 24 square metres of the spring courtyard craft stall.",
+        "tags": [
+          "fair"
+        ]
+      },
+      {
+        "body": "@owner shelter hire for the spring makers is capped at 145 per day.",
+        "tags": [
+          "finance"
+        ]
+      },
+      {
+        "body": "The courtyard stall cannot use mesh covers this spring. All other fabrics passed.",
+        "tags": [
+          "rental"
+        ]
+      },
+      {
+        "body": "The spring courtyard stage needs 30 square metres.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "Winter market booths have a rental limit of 120 per day.",
+        "tags": [
+          "fair"
+        ]
+      },
+      {
+        "body": "Mesh sidewalls are fine on the speaker platform.",
+        "tags": [
+          "rental"
+        ]
+      },
+      {
+        "body": "The proposal to limit maker stall cover to 22 square metres was cancelled.",
+        "tags": [
+          "fair"
+        ]
+      },
+      {
+        "body": "Courtyard posters must be ready by Friday.",
+        "tags": [
+          "print"
+        ]
+      },
+      {
+        "body": "The stall lighting order is on its way.",
+        "tags": []
+      },
+      {
+        "body": "The winter fair rents a vinyl canopy for the entrance.",
+        "tags": [
+          "rental"
+        ]
+      },
+      {
+        "body": "The sponsor is considering a larger daily allowance.",
+        "tags": [
+          "finance"
+        ]
+      },
+      {
+        "body": "A second display table might need to go under the cover.",
+        "tags": [
+          "fair"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "pack",
+    "question": "Which carton can ship the autumn sampler tea set?",
+    "roles": [
+      [
+        "Specify outer packaging for seasonal tea gift assortments and shipment materials",
+        "packaging tea"
+      ],
+      [
+        "Run the monthly loose leaf tea subscription",
+        "tea"
+      ],
+      [
+        "Choose the printed design for autumn sampler gift cards",
+        "print"
+      ],
+      [
+        "Schedule the warehouse's gift wrapping shifts",
+        "stock"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "internal width in cm",
+      "maximum load in grams",
+      "closure"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "26"
+      ],
+      [
+        ">=",
+        "940"
+      ],
+      [
+        "!=",
+        "ribbon"
+      ]
+    ],
+    "options": [
+      [
+        32,
+        1200,
+        "tuck"
+      ],
+      [
+        24,
+        1100,
+        "tuck"
+      ],
+      [
+        30,
+        920,
+        "tape"
+      ],
+      [
+        27,
+        990,
+        "ribbon"
+      ]
+    ],
+    "messages": [
+      {
+        "body": "The autumn sampler's tray measures 26 cm across. It has to fit flat in its shipping box.",
+        "tags": [
+          "tea"
+        ]
+      },
+      {
+        "body": "A complete fall tea assortment weighs 940 grams. The outer carton must support that weight.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "For this autumn gift shipment the sorter refuses ribbon closures. Other kinds are fine.",
+        "tags": [
+          "packaging"
+        ]
+      },
+      {
+        "body": "The subscription boxes weigh just 620 grams.",
+        "tags": [
+          "tea"
+        ]
+      },
+      {
+        "body": "Gift card mockups show a ribbon around the sample tray.",
+        "tags": [
+          "print"
+        ]
+      },
+      {
+        "body": "Warehouse staff will need 30 more rolls of tape.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "The previous 28 cm tray size for the autumn sampler is no longer accurate.",
+        "tags": [
+          "tea"
+        ]
+      },
+      {
+        "body": "The winter tea gift set has a 1,200 gram load.",
+        "tags": [
+          "packaging"
+        ]
+      },
+      {
+        "body": "Artwork for the September box has gone to press.",
+        "tags": [
+          "print"
+        ]
+      },
+      {
+        "body": "Seasonal gift wrapping runs from Friday through Tuesday.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "A late sample has come in with a larger lid.",
+        "tags": [
+          "tea"
+        ]
+      },
+      {
+        "body": "A different sorter may be available next week.",
+        "tags": [
+          "packaging"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "patch",
+    "question": "Which maintenance window works for the catalog search migration on Thursday?",
+    "roles": [
+      [
+        "Choose the Thursday catalog search deployment slot, index rebuild and rollback staffing",
+        "release search"
+      ],
+      [
+        "Schedule the catalog cover image migration",
+        "catalog"
+      ],
+      [
+        "Track search ranking quality after rollout",
+        "search"
+      ],
+      [
+        "Arrange the support team's evening shift",
+        "ops"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "start hour",
+      "duration in minutes",
+      "engineers present"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "18"
+      ],
+      [
+        ">=",
+        "55"
+      ],
+      [
+        ">=",
+        "3"
+      ]
+    ],
+    "options": [
+      [
+        19,
+        95,
+        4
+      ],
+      [
+        17,
+        80,
+        5
+      ],
+      [
+        22,
+        45,
+        4
+      ],
+      [
+        20,
+        90,
+        2
+      ]
+    ],
+    "messages": [
+      {
+        "body": "Thursday's product lookup change has to wait until the sales desk closes at 18:00.",
+        "tags": [
+          "catalog"
+        ]
+      },
+      {
+        "body": "We measured 55 minutes for a complete search index rebuild. Don't book a shorter change window.",
+        "tags": [
+          "ops"
+        ]
+      },
+      {
+        "body": "Three engineers must be on hand throughout the catalog search cutover so we can reverse it.",
+        "tags": [
+          "release"
+        ]
+      },
+      {
+        "body": "Catalog image migration starts at 17:00.",
+        "tags": [
+          "release"
+        ]
+      },
+      {
+        "body": "The old 40-minute estimate for Thursday's search migration has been withdrawn.",
+        "tags": [
+          "search"
+        ]
+      },
+      {
+        "body": "Two agents are enough for the late support desk.",
+        "tags": [
+          "ops"
+        ]
+      },
+      {
+        "body": "The quality report covers the top 20 products.",
+        "tags": [
+          "search"
+        ]
+      },
+      {
+        "body": "Next Monday's test deployment needs five engineers.",
+        "tags": [
+          "release"
+        ]
+      },
+      {
+        "body": "The new filter controls are in the design review queue.",
+        "tags": [
+          "catalog"
+        ]
+      },
+      {
+        "body": "A long support handover has been moved off Thursday.",
+        "tags": [
+          "ops"
+        ]
+      },
+      {
+        "body": "A new rebuild script may take under 50 minutes.",
+        "tags": [
+          "search"
+        ]
+      },
+      {
+        "body": "A backup engineer offered to cover after dinner.",
+        "tags": [
+          "release"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "studio",
+    "question": "Which booth should host the Saturday children's radio play recording?",
+    "roles": [
+      [
+        "Reserve Saturday recording space for the children's audio drama and live cast",
+        "audio rooms"
+      ],
+      [
+        "Book the radio news interview studio on Saturday",
+        "audio"
+      ],
+      [
+        "Arrange refreshments for the children's theater cast",
+        "events"
+      ],
+      [
+        "Edit the Sunday podcast feed",
+        "media"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "microphones",
+      "booking length in minutes",
+      "hourly fee"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "7"
+      ],
+      [
+        ">=",
+        "95"
+      ],
+      [
+        "<=",
+        "66"
+      ]
+    ],
+    "options": [
+      [
+        12,
+        120,
+        62
+      ],
+      [
+        6,
+        130,
+        60
+      ],
+      [
+        10,
+        85,
+        65
+      ],
+      [
+        9,
+        110,
+        72
+      ]
+    ],
+    "messages": [
+      {
+        "body": "Saturday's radio play has seven children speaking together. Each needs a separate mic.",
+        "tags": [
+          "audio"
+        ]
+      },
+      {
+        "body": "The kids' drama rehearsal and take require at least 95 minutes in the booth this Saturday.",
+        "tags": [
+          "planning"
+        ]
+      },
+      {
+        "body": "@owner our radio play recording budget allows no more than 66 per hour for the room.",
+        "tags": [
+          "finance"
+        ]
+      },
+      {
+        "body": "The Saturday interview only needs two microphones.",
+        "tags": [
+          "audio"
+        ]
+      },
+      {
+        "body": "Sunday podcast recording will take two hours.",
+        "tags": [
+          "rooms"
+        ]
+      },
+      {
+        "body": "The drama cast has ordered nine sandwiches.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "The original 100-minute minimum for the children's recording was superseded.",
+        "tags": [
+          "audio"
+        ]
+      },
+      {
+        "body": "News interviews have an hourly budget of 55.",
+        "tags": [
+          "finance"
+        ]
+      },
+      {
+        "body": "The producer released a trailer for the radio play.",
+        "tags": [
+          "media"
+        ]
+      },
+      {
+        "body": "Next weekend's auditions need a room with ten microphones.",
+        "tags": [
+          "rooms"
+        ]
+      },
+      {
+        "body": "One cast member might be late.",
+        "tags": [
+          "audio"
+        ]
+      },
+      {
+        "body": "An extra contribution toward the room bill has been offered.",
+        "tags": [
+          "finance"
+        ]
+      }
+    ]
+  },
+  {
+    "project": "train",
+    "question": "Which train can take the regional choir to the Sunday matinee?",
+    "roles": [
+      [
+        "Choose outbound rail travel for the choir, including departure, arrival and instrument space",
+        "travel music"
+      ],
+      [
+        "Return choir members home after the matinee",
+        "travel"
+      ],
+      [
+        "Schedule afternoon choir warmups and stage access",
+        "music"
+      ],
+      [
+        "Manage regional concert ticket sales",
+        "events"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "departure hour",
+      "arrival hour",
+      "large luggage slots"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "8"
+      ],
+      [
+        "<=",
+        "13"
+      ],
+      [
+        ">=",
+        "6"
+      ]
+    ],
+    "options": [
+      [
+        10,
+        12,
+        9
+      ],
+      [
+        7,
+        11,
+        8
+      ],
+      [
+        11,
+        14,
+        7
+      ],
+      [
+        9,
+        10,
+        5
+      ]
+    ],
+    "messages": [
+      {
+        "body": "For Sunday's outward trip the last singers get to the station at 08:00. They all travel together.",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "body": "The matinee conductor wants the choir's train to reach town no later than 13:00.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "Our six big instrument cases each need their own oversize space on the train to the concert.",
+        "tags": [
+          "gear"
+        ]
+      },
+      {
+        "body": "The homebound train is booked for 18:00.",
+        "tags": [
+          "travel"
+        ]
+      },
+      {
+        "body": "Choir warmups now start in the smaller rehearsal room.",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "body": "Nine extra audience places went up for sale.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "Disregard the old 12:00 arrival limit on the Sunday matinee rail trip.",
+        "tags": [
+          "travel"
+        ]
+      },
+      {
+        "body": "The brass quartet can leave at 07:00.",
+        "tags": [
+          "music"
+        ]
+      },
+      {
+        "body": "We need seven lockers at the concert hall.",
+        "tags": [
+          "gear"
+        ]
+      },
+      {
+        "body": "The matinee audience shuttle has five bicycle racks.",
+        "tags": [
+          "travel"
+        ]
+      },
+      {
+        "body": "The matinee might be delayed.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "A singer is now offering to take two cases by car.",
+        "tags": [
+          "music"
+        ]
+      }
+    ]
+  }
+]

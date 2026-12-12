@@ -31,3 +31,7 @@ results/*.parquet
 *.sqlite3*
 *.db
 *.db-*
+
+# Optional local model files
+.maf-model/
+*.onnx

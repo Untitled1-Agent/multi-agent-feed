@@ -1,0 +1,5279 @@
+{
+  "records": [
+    {
+      "baseline": [
+        "a",
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "d172",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d193",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "f"
+      ],
+      "id": "d200",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "f"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "f"
+      ],
+      "id": "d249",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "b",
+        "d"
+      ],
+      "id": "d270",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "b",
+        "d"
+      ],
+      "semantic": [
+        "a",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "d277",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "d298",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "d305",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "d326",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "d340",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [],
+      "id": "d361",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [],
+      "semantic": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "d368",
+      "model": "Qwen4",
+      "project": "harbor",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "d"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "d462",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "d498",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [],
+      "id": "d525",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "d570",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "d579",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [],
+      "id": "d588",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [],
+      "id": "d606",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "c",
+        "e"
+      ],
+      "hybrid": [],
+      "id": "d615",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "d633",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "d687",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "d696",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "f"
+      ],
+      "id": "d705",
+      "model": "GPT-6.2 Sol",
+      "project": "harbor",
+      "relevant": [
+        "a",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "d151",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "c",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "d158",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "f"
+      ],
+      "dense2": [
+        "d",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "f"
+      ],
+      "id": "d179",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "a",
+        "b",
+        "f"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d186",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b"
+      ],
+      "dense2": [
+        "a",
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "b"
+      ],
+      "id": "d214",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "d221",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d263",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "c",
+        "e"
+      ],
+      "hybrid": [
+        "b",
+        "e"
+      ],
+      "id": "d284",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "b",
+        "c",
+        "e"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "d319",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "d333",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "b",
+        "e"
+      ],
+      "id": "d354",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d382",
+      "model": "Qwen4",
+      "project": "museum",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "d408",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "d"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "d417",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "d426",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "a"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "e"
+      ],
+      "dense2": [
+        "c",
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "e",
+        "f"
+      ],
+      "id": "d435",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "f"
+      ],
+      "id": "d444",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "a"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d516",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "d543",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "e"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "d561",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "a",
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "d597",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "d660",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "d669",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "e"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "e"
+      ],
+      "id": "d723",
+      "model": "GPT-6.2 Sol",
+      "project": "museum",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "c",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "d137",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "e",
+        "f"
+      ],
+      "id": "d144",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "d165",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "d207",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "c",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "d228",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "f"
+      ],
+      "id": "d235",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "d242",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d256",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "d291",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "f"
+      ],
+      "id": "d312",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "c",
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "f"
+      ],
+      "id": "d347",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b",
+        "e"
+      ],
+      "id": "d375",
+      "model": "Qwen4",
+      "project": "orchard",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "d453",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "c",
+        "e"
+      ],
+      "hybrid": [],
+      "id": "d471",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "d480",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "d489",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "d"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d507",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "d534",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "e"
+      ],
+      "id": "d552",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "d624",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "f"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "d",
+        "f"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "d642",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "d651",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "d678",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b",
+        "d"
+      ],
+      "id": "d714",
+      "model": "GPT-6.2 Sol",
+      "project": "orchard",
+      "relevant": [
+        "b",
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "v137",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "v144",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "v151",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "a",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "v158",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "a",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "v165",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "v172",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "v179",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "v186",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "v193",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "v200",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "v207",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "v214",
+      "model": "Qwen4",
+      "project": "radio",
+      "relevant": [
+        "c"
+      ],
+      "semantic": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "v408",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "v417",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "a",
+        "e"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [],
+      "id": "v426",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "a",
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "v435",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "v444",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "b"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "v453",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "a"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "e"
+      ],
+      "hybrid": [],
+      "id": "v462",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b",
+        "f"
+      ],
+      "id": "v471",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "v480",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "v489",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "v498",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "v507",
+      "model": "GPT-6.2 Sol",
+      "project": "radio",
+      "relevant": [
+        "f"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t137",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t158",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "c",
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t172",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "c",
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "t179",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "t193",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "a",
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "t200",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "t207",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "b"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "t214",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "t221",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "t242",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "b",
+        "e"
+      ],
+      "id": "t263",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "t277",
+      "model": "Qwen4",
+      "project": "rail",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "t417",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "e"
+      ],
+      "hybrid": [],
+      "id": "t435",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "t462",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "t471",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "a",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "t480",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "b"
+      ],
+      "id": "t507",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "b"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "t525",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "t543",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t561",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t579",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "a",
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "t588",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "c",
+        "d"
+      ],
+      "hybrid": [],
+      "id": "t597",
+      "model": "GPT-6.2 Sol",
+      "project": "rail",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "t144",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t151",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "b",
+        "e"
+      ],
+      "id": "t165",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "b",
+        "e"
+      ],
+      "id": "t186",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "c",
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "c",
+        "f"
+      ],
+      "id": "t228",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "c",
+        "f"
+      ],
+      "semantic": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b"
+      ],
+      "dense2": [
+        "a",
+        "b"
+      ],
+      "hybrid": [
+        "a",
+        "b"
+      ],
+      "id": "t235",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "e"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "t249",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "b"
+      ],
+      "hybrid": [
+        "a",
+        "b"
+      ],
+      "id": "t256",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "d",
+        "e"
+      ],
+      "id": "t270",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "t284",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "b",
+        "d",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "t291",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t298",
+      "model": "Qwen4",
+      "project": "loom",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [],
+      "id": "t408",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "t426",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "t444",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "t453",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "t489",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "f"
+      ],
+      "dense2": [
+        "a",
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "f"
+      ],
+      "id": "t498",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a",
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "t516",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "e"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "t534",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "b"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "t552",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "a"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "f"
+      ],
+      "id": "t570",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "b",
+        "f"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "c",
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "c",
+        "f"
+      ],
+      "id": "t606",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "c"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "t615",
+      "model": "GPT-6.2 Sol",
+      "project": "loom",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "b",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "b",
+        "e"
+      ],
+      "id": "h111",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "b",
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "h115",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h119",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "h127",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "h139",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "a",
+        "b",
+        "c"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "h143",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "b",
+        "c"
+      ],
+      "id": "h159",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "b",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "h163",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "a",
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "h171",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "e",
+        "f"
+      ],
+      "id": "h179",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "e",
+        "f"
+      ],
+      "semantic": [
+        "e",
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "h207",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "f"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "h211",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h215",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h219",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a",
+        "d"
+      ],
+      "id": "h231",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "h235",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [],
+      "id": "h247",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "d"
+      ],
+      "dense2": [
+        "c",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "h251",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "c",
+        "e"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h263",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "h271",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "h275",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [],
+      "id": "h279",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d",
+        "e"
+      ],
+      "dense2": [
+        "a",
+        "e"
+      ],
+      "hybrid": [
+        "a",
+        "e"
+      ],
+      "id": "h283",
+      "model": "Qwen4",
+      "project": "inn",
+      "relevant": [
+        "c",
+        "e"
+      ],
+      "semantic": [
+        "a",
+        "e"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "h287",
+      "model": "GPT-6.2 Sol",
+      "project": "inn",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "d",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "d",
+        "e"
+      ],
+      "id": "h107",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "d",
+        "e"
+      ],
+      "semantic": [
+        "d",
+        "e"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "d",
+        "f"
+      ],
+      "hybrid": [],
+      "id": "h123",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "b",
+        "d"
+      ],
+      "id": "h131",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "b",
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "a",
+        "c"
+      ],
+      "id": "h135",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "a",
+        "c"
+      ],
+      "semantic": [
+        "c"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h147",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "b"
+      ],
+      "hybrid": [],
+      "id": "h151",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "h155",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "h167",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "c"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "h175",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "d"
+      ],
+      "id": "h183",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": [
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "c",
+        "d"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h187",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "e",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "h191",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "f"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b"
+      ],
+      "dense2": [
+        "b",
+        "d"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "h195",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "b"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "e"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "h199",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h203",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "a",
+        "b"
+      ],
+      "semantic": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "h223",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a"
+      ],
+      "dense2": [
+        "a",
+        "f"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h227",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [
+        "a",
+        "d"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "a",
+        "d"
+      ],
+      "dense2": [
+        "a",
+        "d",
+        "f"
+      ],
+      "hybrid": [
+        "a"
+      ],
+      "id": "h239",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "a"
+      ],
+      "semantic": [
+        "a"
+      ]
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "b",
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "b"
+      ],
+      "id": "h243",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "b"
+      ],
+      "semantic": [
+        "b"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "h255",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "f"
+      ],
+      "semantic": [
+        "f"
+      ]
+    },
+    {
+      "baseline": [
+        "f"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "f"
+      ],
+      "id": "h259",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "f"
+      ],
+      "semantic": []
+    },
+    {
+      "baseline": [],
+      "dense2": [
+        "a",
+        "c"
+      ],
+      "hybrid": [],
+      "id": "h267",
+      "model": "GPT-6.2 Sol",
+      "project": "solar",
+      "relevant": [],
+      "semantic": []
+    },
+    {
+      "baseline": [
+        "b",
+        "e",
+        "f"
+      ],
+      "dense2": [
+        "d",
+        "e"
+      ],
+      "hybrid": [
+        "e"
+      ],
+      "id": "h291",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "e"
+      ],
+      "semantic": [
+        "d",
+        "e"
+      ]
+    },
+    {
+      "baseline": [
+        "c"
+      ],
+      "dense2": [
+        "c",
+        "f"
+      ],
+      "hybrid": [
+        "c"
+      ],
+      "id": "h295",
+      "model": "Qwen4",
+      "project": "solar",
+      "relevant": [
+        "b",
+        "c"
+      ],
+      "semantic": []
+    }
+  ],
+  "results": {
+    "baseline": {
+      "needed": 268,
+      "right": 220,
+      "sends": 326
+    },
+    "dense2": {
+      "needed": 268,
+      "right": 219,
+      "sends": 413
+    },
+    "hybrid": {
+      "needed": 268,
+      "right": 220,
+      "sends": 244
+    },
+    "semantic": {
+      "needed": 268,
+      "right": 149,
+      "sends": 176
+    }
+  },
+  "viewers": {
+    "harbor": {
+      "a": {
+        "baseline": {
+          "needed": 12,
+          "right": 11,
+          "sends": 13
+        },
+        "dense2": {
+          "needed": 12,
+          "right": 10,
+          "sends": 14
+        },
+        "hybrid": {
+          "needed": 12,
+          "right": 11,
+          "sends": 12
+        },
+        "semantic": {
+          "needed": 12,
+          "right": 7,
+          "sends": 8
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 6,
+          "right": 2,
+          "sends": 3
+        },
+        "dense2": {
+          "needed": 6,
+          "right": 3,
+          "sends": 4
+        },
+        "hybrid": {
+          "needed": 6,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 6,
+          "right": 2,
+          "sends": 3
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 3,
+          "sends": 8
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 3,
+          "sends": 4
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 3,
+          "right": 3,
+          "sends": 11
+        },
+        "dense2": {
+          "needed": 3,
+          "right": 3,
+          "sends": 15
+        },
+        "hybrid": {
+          "needed": 3,
+          "right": 3,
+          "sends": 3
+        },
+        "semantic": {
+          "needed": 3,
+          "right": 3,
+          "sends": 8
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 11
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 6
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 3,
+          "sends": 4
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 3,
+          "sends": 3
+        }
+      }
+    },
+    "inn": {
+      "a": {
+        "baseline": {
+          "needed": 14,
+          "right": 11,
+          "sends": 13
+        },
+        "dense2": {
+          "needed": 14,
+          "right": 11,
+          "sends": 17
+        },
+        "hybrid": {
+          "needed": 14,
+          "right": 9,
+          "sends": 10
+        },
+        "semantic": {
+          "needed": 14,
+          "right": 9,
+          "sends": 11
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 6,
+          "right": 4,
+          "sends": 4
+        },
+        "dense2": {
+          "needed": 6,
+          "right": 4,
+          "sends": 4
+        },
+        "hybrid": {
+          "needed": 6,
+          "right": 5,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 6,
+          "right": 1,
+          "sends": 1
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 5,
+          "right": 3,
+          "sends": 4
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 3,
+          "sends": 6
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 3,
+          "sends": 3
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 1,
+          "sends": 1
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 7,
+          "right": 7,
+          "sends": 12
+        },
+        "dense2": {
+          "needed": 7,
+          "right": 7,
+          "sends": 11
+        },
+        "hybrid": {
+          "needed": 7,
+          "right": 6,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 7,
+          "right": 4,
+          "sends": 4
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 11
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 7
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 3,
+          "right": 3,
+          "sends": 3
+        },
+        "dense2": {
+          "needed": 3,
+          "right": 3,
+          "sends": 7
+        },
+        "hybrid": {
+          "needed": 3,
+          "right": 3,
+          "sends": 3
+        },
+        "semantic": {
+          "needed": 3,
+          "right": 2,
+          "sends": 3
+        }
+      }
+    },
+    "loom": {
+      "a": {
+        "baseline": {
+          "needed": 5,
+          "right": 5,
+          "sends": 7
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 5,
+          "sends": 6
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 5,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 4,
+          "sends": 4
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 12,
+          "right": 11,
+          "sends": 13
+        },
+        "dense2": {
+          "needed": 12,
+          "right": 9,
+          "sends": 16
+        },
+        "hybrid": {
+          "needed": 12,
+          "right": 7,
+          "sends": 7
+        },
+        "semantic": {
+          "needed": 12,
+          "right": 3,
+          "sends": 4
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 3,
+          "sends": 3
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 9
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 8
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 6,
+          "right": 6,
+          "sends": 9
+        },
+        "dense2": {
+          "needed": 6,
+          "right": 6,
+          "sends": 9
+        },
+        "hybrid": {
+          "needed": 6,
+          "right": 4,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 6,
+          "right": 5,
+          "sends": 5
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 5,
+          "right": 5,
+          "sends": 9
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 4,
+          "sends": 7
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 5,
+          "sends": 7
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 3,
+          "sends": 4
+        }
+      }
+    },
+    "museum": {
+      "a": {
+        "baseline": {
+          "needed": 7,
+          "right": 3,
+          "sends": 3
+        },
+        "dense2": {
+          "needed": 7,
+          "right": 4,
+          "sends": 4
+        },
+        "hybrid": {
+          "needed": 7,
+          "right": 4,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 7,
+          "right": 0,
+          "sends": 0
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 12,
+          "right": 7,
+          "sends": 8
+        },
+        "dense2": {
+          "needed": 12,
+          "right": 6,
+          "sends": 10
+        },
+        "hybrid": {
+          "needed": 12,
+          "right": 8,
+          "sends": 9
+        },
+        "semantic": {
+          "needed": 12,
+          "right": 2,
+          "sends": 2
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 2,
+          "right": 2,
+          "sends": 2
+        },
+        "dense2": {
+          "needed": 2,
+          "right": 2,
+          "sends": 9
+        },
+        "hybrid": {
+          "needed": 2,
+          "right": 2,
+          "sends": 2
+        },
+        "semantic": {
+          "needed": 2,
+          "right": 2,
+          "sends": 2
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 7
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 3,
+          "sends": 3
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 5,
+          "right": 5,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 5,
+          "sends": 11
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 5,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 5,
+          "sends": 5
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 5,
+          "right": 5,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 5,
+          "sends": 12
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 5,
+          "sends": 7
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 4,
+          "sends": 4
+        }
+      }
+    },
+    "orchard": {
+      "a": {
+        "baseline": {
+          "needed": 6,
+          "right": 4,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 6,
+          "right": 5,
+          "sends": 8
+        },
+        "hybrid": {
+          "needed": 6,
+          "right": 6,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 6,
+          "right": 4,
+          "sends": 4
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 7,
+          "right": 4,
+          "sends": 10
+        },
+        "dense2": {
+          "needed": 7,
+          "right": 4,
+          "sends": 4
+        },
+        "hybrid": {
+          "needed": 7,
+          "right": 5,
+          "sends": 7
+        },
+        "semantic": {
+          "needed": 7,
+          "right": 1,
+          "sends": 1
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 5,
+          "right": 5,
+          "sends": 5
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 5,
+          "sends": 12
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 5,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 3,
+          "sends": 4
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 3,
+          "right": 3,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 3,
+          "right": 3,
+          "sends": 5
+        },
+        "hybrid": {
+          "needed": 3,
+          "right": 3,
+          "sends": 3
+        },
+        "semantic": {
+          "needed": 3,
+          "right": 2,
+          "sends": 2
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 6,
+          "right": 6,
+          "sends": 9
+        },
+        "dense2": {
+          "needed": 6,
+          "right": 5,
+          "sends": 7
+        },
+        "hybrid": {
+          "needed": 6,
+          "right": 6,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 6,
+          "right": 4,
+          "sends": 4
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 5,
+          "right": 5,
+          "sends": 12
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 5,
+          "sends": 17
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 5,
+          "sends": 7
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 4,
+          "sends": 5
+        }
+      }
+    },
+    "radio": {
+      "a": {
+        "baseline": {
+          "needed": 7,
+          "right": 5,
+          "sends": 8
+        },
+        "dense2": {
+          "needed": 7,
+          "right": 6,
+          "sends": 13
+        },
+        "hybrid": {
+          "needed": 7,
+          "right": 5,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 7,
+          "right": 1,
+          "sends": 2
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 13,
+          "right": 6,
+          "sends": 7
+        },
+        "dense2": {
+          "needed": 13,
+          "right": 9,
+          "sends": 12
+        },
+        "hybrid": {
+          "needed": 13,
+          "right": 6,
+          "sends": 7
+        },
+        "semantic": {
+          "needed": 13,
+          "right": 2,
+          "sends": 2
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 6,
+          "right": 5,
+          "sends": 5
+        },
+        "dense2": {
+          "needed": 6,
+          "right": 5,
+          "sends": 10
+        },
+        "hybrid": {
+          "needed": 6,
+          "right": 6,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 6,
+          "right": 4,
+          "sends": 5
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 1,
+          "right": 1,
+          "sends": 1
+        },
+        "dense2": {
+          "needed": 1,
+          "right": 1,
+          "sends": 7
+        },
+        "hybrid": {
+          "needed": 1,
+          "right": 1,
+          "sends": 1
+        },
+        "semantic": {
+          "needed": 1,
+          "right": 1,
+          "sends": 1
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 6
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 3,
+          "sends": 3
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 3,
+          "sends": 3
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 3,
+          "sends": 3
+        }
+      }
+    },
+    "rail": {
+      "a": {
+        "baseline": {
+          "needed": 7,
+          "right": 5,
+          "sends": 8
+        },
+        "dense2": {
+          "needed": 7,
+          "right": 7,
+          "sends": 16
+        },
+        "hybrid": {
+          "needed": 7,
+          "right": 5,
+          "sends": 8
+        },
+        "semantic": {
+          "needed": 7,
+          "right": 5,
+          "sends": 9
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 6,
+          "right": 5,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 6,
+          "right": 5,
+          "sends": 6
+        },
+        "hybrid": {
+          "needed": 6,
+          "right": 5,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 6,
+          "right": 3,
+          "sends": 3
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 3,
+          "right": 2,
+          "sends": 4
+        },
+        "dense2": {
+          "needed": 3,
+          "right": 2,
+          "sends": 10
+        },
+        "hybrid": {
+          "needed": 3,
+          "right": 2,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 3,
+          "right": 2,
+          "sends": 3
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 2,
+          "right": 2,
+          "sends": 2
+        },
+        "dense2": {
+          "needed": 2,
+          "right": 2,
+          "sends": 3
+        },
+        "hybrid": {
+          "needed": 2,
+          "right": 2,
+          "sends": 2
+        },
+        "semantic": {
+          "needed": 2,
+          "right": 2,
+          "sends": 2
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 8
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 8
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 4,
+          "sends": 5
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 5,
+          "right": 5,
+          "sends": 5
+        },
+        "dense2": {
+          "needed": 5,
+          "right": 5,
+          "sends": 7
+        },
+        "hybrid": {
+          "needed": 5,
+          "right": 5,
+          "sends": 5
+        },
+        "semantic": {
+          "needed": 5,
+          "right": 5,
+          "sends": 5
+        }
+      }
+    },
+    "solar": {
+      "a": {
+        "baseline": {
+          "needed": 7,
+          "right": 7,
+          "sends": 8
+        },
+        "dense2": {
+          "needed": 7,
+          "right": 6,
+          "sends": 8
+        },
+        "hybrid": {
+          "needed": 7,
+          "right": 6,
+          "sends": 6
+        },
+        "semantic": {
+          "needed": 7,
+          "right": 4,
+          "sends": 4
+        }
+      },
+      "b": {
+        "baseline": {
+          "needed": 9,
+          "right": 3,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 9,
+          "right": 3,
+          "sends": 4
+        },
+        "hybrid": {
+          "needed": 9,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 9,
+          "right": 2,
+          "sends": 2
+        }
+      },
+      "c": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 8
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 1,
+          "sends": 1
+        }
+      },
+      "d": {
+        "baseline": {
+          "needed": 4,
+          "right": 3,
+          "sends": 7
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 3,
+          "sends": 13
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 3,
+          "sends": 3
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 3,
+          "sends": 5
+        }
+      },
+      "e": {
+        "baseline": {
+          "needed": 4,
+          "right": 4,
+          "sends": 6
+        },
+        "dense2": {
+          "needed": 4,
+          "right": 4,
+          "sends": 8
+        },
+        "hybrid": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        },
+        "semantic": {
+          "needed": 4,
+          "right": 4,
+          "sends": 4
+        }
+      },
+      "f": {
+        "baseline": {
+          "needed": 3,
+          "right": 3,
+          "sends": 8
+        },
+        "dense2": {
+          "needed": 3,
+          "right": 3,
+          "sends": 11
+        },
+        "hybrid": {
+          "needed": 3,
+          "right": 3,
+          "sends": 3
+        },
+        "semantic": {
+          "needed": 3,
+          "right": 1,
+          "sends": 1
+        }
+      }
+    }
+  }
+}

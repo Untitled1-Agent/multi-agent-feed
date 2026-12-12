@@ -1,0 +1,15 @@
+{
+  "method": "rrf",
+  "scheduled": 10,
+  "enough": 5,
+  "grounded": 4,
+  "lucky": 1,
+  "wrong_with_evidence": 1,
+  "wrong_without_evidence": 4,
+  "abstain_with_evidence": 0,
+  "abstain_without_evidence": 0,
+  "technical": 0,
+  "prompt_tokens": 2366,
+  "output_tokens": 20,
+  "caveats": "Post hoc, selected after observing promising deterministic C results. Same ten questions. Excluded from the 60 primary outcomes."
+}

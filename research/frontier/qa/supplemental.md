@@ -1,0 +1,3 @@
+# C · Exploratory reader follow-up
+
+Recorded after the 60 preregistered responses and deterministic C results, before this additional reader run. Fused search supplied all three facts in 15 of 30 schedules. Its observed performance motivated a follow-up, so it cannot serve as an independent comparison. No tuning. Freeze the same ten seed-73 projects, same Qwen settings, prompts, validation and scoring, one fused-search view each, ten sequential calls, no replacement. Abort on a connection failure, three consecutive protocol failures, or 220 s elapsed. Treat missing cases as failures. Keep all ten outcomes separate from the primary study and do not recompute the primary gate.

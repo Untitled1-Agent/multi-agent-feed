@@ -1,0 +1,364 @@
+[
+  {
+    "project": "kiln",
+    "question": "Which room can host the Friday morning pottery class?",
+    "roles": [
+      [
+        "Book rooms for pottery lessons, including glazing spaces and work benches",
+        "craft events"
+      ],
+      [
+        "Arrange seating for the Friday evening talk on ceramics",
+        "events"
+      ],
+      [
+        "Approve studio equipment and repair requests",
+        "studio"
+      ],
+      [
+        "Manage the sculpture display for craft week",
+        "craft"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "workbenches",
+      "room free from (hour)",
+      "floor finish"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "12"
+      ],
+      [
+        "<=",
+        "9"
+      ],
+      [
+        "!=",
+        "carpet"
+      ]
+    ],
+    "options": [
+      [
+        17,
+        7,
+        "tile"
+      ],
+      [
+        10,
+        8,
+        "vinyl"
+      ],
+      [
+        18,
+        10,
+        "tile"
+      ],
+      [
+        12,
+        9,
+        "carpet"
+      ]
+    ],
+    "messages": [
+      {
+        "body": "Friday's pottery list now has twelve makers. Each needs a bench of their own.",
+        "tags": [
+          "craft"
+        ]
+      },
+      {
+        "body": "The clay workshop must get into its room by 09:00 for setup.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "For Friday morning ceramics, the landlord won't allow us to work on carpet.",
+        "tags": []
+      },
+      {
+        "body": "Friday evening's ceramics audience needs room for at least 22 stools.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "The kiln repair team can enter at 11:00.",
+        "tags": [
+          "studio"
+        ]
+      },
+      {
+        "body": "Withdraw yesterday's estimate of fifteen benches for the Friday pottery class.",
+        "tags": [
+          "craft"
+        ]
+      },
+      {
+        "body": "The craft talk is moving to a space with a carpet to dampen echoes.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "Saturday clay classes start at 10:00.",
+        "tags": []
+      },
+      {
+        "body": "Three toolboxes have reached the workshop.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "Sculpture setup will use tile protectors in the foyer.",
+        "tags": [
+          "craft"
+        ]
+      },
+      {
+        "body": "Two more students want places on the morning class.",
+        "tags": [
+          "events"
+        ]
+      },
+      {
+        "body": "The new bench cart will be here tomorrow.",
+        "tags": []
+      }
+    ]
+  },
+  {
+    "project": "mail",
+    "question": "Which courier should collect the annual report envelopes on Monday?",
+    "roles": [
+      [
+        "Choose the Monday annual report mailing service and handoff slot",
+        "mail delivery"
+      ],
+      [
+        "Dispatch this month's corporate stationery order",
+        "mail"
+      ],
+      [
+        "Print and bind the annual report booklets",
+        "print"
+      ],
+      [
+        "Schedule express deliveries of shareholder invitations",
+        "delivery"
+      ],
+      [
+        "Manage event venue contracts, room bookings and visitor access",
+        "events"
+      ],
+      [
+        "Monitor fulfillment schedules, handling and delivery capacity",
+        "logistics"
+      ],
+      [
+        "Review editorial standards, languages, audio and image licensing",
+        "content"
+      ],
+      [
+        "Coordinate technology service rollouts and maintenance windows",
+        "operations"
+      ],
+      [
+        "Reserve training rooms and manage facilitator attendance",
+        "training"
+      ],
+      [
+        "Arrange passenger transfers and accessible transport",
+        "travel"
+      ],
+      [
+        "Track purchase approvals, prices and supply agreements",
+        "finance"
+      ],
+      [
+        "Operate packaging lines and manage warehouse inventory",
+        "stock"
+      ],
+      [
+        "Forecast audience demand and produce marketing campaigns",
+        "outreach"
+      ],
+      [
+        "Resolve client support tickets and service exceptions",
+        "support"
+      ],
+      [
+        "Schedule staff rotas, breaks and shift cover",
+        "staff"
+      ],
+      [
+        "Own exhibition installation and public program calendars",
+        "planning"
+      ]
+    ],
+    "columns": [
+      "envelope limit",
+      "pickup hour",
+      "price in credits"
+    ],
+    "constraints": [
+      [
+        ">=",
+        "430"
+      ],
+      [
+        ">=",
+        "14"
+      ],
+      [
+        "<=",
+        "90"
+      ]
+    ],
+    "options": [
+      [
+        600,
+        17,
+        89
+      ],
+      [
+        410,
+        16,
+        79
+      ],
+      [
+        580,
+        12,
+        86
+      ],
+      [
+        450,
+        15,
+        96
+      ]
+    ],
+    "messages": [
+      {
+        "body": "The final report recipient file has 430 addresses, one envelope each. They must go as a single lot.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "@owner our binder cannot release Monday's annual reports until 14:00.",
+        "tags": [
+          "print"
+        ]
+      },
+      {
+        "body": "For this year's report mailing, ninety credits is the absolute ceiling.",
+        "tags": [
+          "finance"
+        ]
+      },
+      {
+        "body": "Shareholder invites need pickup at 13:00.",
+        "tags": [
+          "mail"
+        ]
+      },
+      {
+        "body": "Disregard the old 80-credit cap on annual report delivery.",
+        "tags": [
+          "mail"
+        ]
+      },
+      {
+        "body": "Ink for the report cover arrives on Tuesday.",
+        "tags": [
+          "print"
+        ]
+      },
+      {
+        "body": "Stationery order is down to 300 envelopes.",
+        "tags": [
+          "stock"
+        ]
+      },
+      {
+        "body": "Tuesday's express run now costs 94 credits.",
+        "tags": [
+          "delivery"
+        ]
+      },
+      {
+        "body": "The April shareholder list has been archived.",
+        "tags": []
+      },
+      {
+        "body": "Binding the annual report costs 120 credits.",
+        "tags": [
+          "finance"
+        ]
+      },
+      {
+        "body": "The final mail count may change after the meeting.",
+        "tags": [
+          "mail"
+        ]
+      },
+      {
+        "body": "Extra report copies have been requested for the board.",
+        "tags": [
+          "print"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,387 @@
+{
+  "overview": "Three writers each supplied one decisive fact. A single decision owner among 16 readers had to choose one of four options. Ten timely messages included seven distractions. The owner could read four before the deadline. Counts show when an ideal reader had all necessary evidence across 10 held-out projects, each with three shuffled schedules.",
+  "methods": [
+    {
+      "name": "Legacy",
+      "code": "legacy",
+      "description": "Original selective delivery by tags and urgency.",
+      "total": 30,
+      "completed": 0,
+      "misses": 30,
+      "reads": 4,
+      "notifications": 1.49,
+      "extra_writers": 0,
+      "sufficient_before": 3,
+      "missing_facts": 45,
+      "displaced_facts": 11,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Hybrid",
+      "code": "hybrid",
+      "description": "Role and tag scores with the shipped 0.8 cutoff.",
+      "total": 30,
+      "completed": 1,
+      "misses": 29,
+      "reads": 4,
+      "notifications": 1.63,
+      "extra_writers": 0,
+      "sufficient_before": 15,
+      "missing_facts": 15,
+      "displaced_facts": 24,
+      "ci": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "name": "BGE selective",
+      "code": "semantic",
+      "description": "Frozen role similarity at 0.685, up to two ordinary inboxes.",
+      "total": 30,
+      "completed": 3,
+      "misses": 27,
+      "reads": 3.4,
+      "notifications": 1.04,
+      "extra_writers": 0,
+      "sufficient_before": 6,
+      "missing_facts": 33,
+      "displaced_facts": 8,
+      "ci": [
+        0.0,
+        0.3
+      ]
+    },
+    {
+      "name": "Lexical top two",
+      "code": "lex2",
+      "description": "Two highest lexical profile scores, including zero-score ties.",
+      "total": 30,
+      "completed": 1,
+      "misses": 29,
+      "reads": 4,
+      "notifications": 2.03,
+      "extra_writers": 0,
+      "sufficient_before": 18,
+      "missing_facts": 12,
+      "displaced_facts": 27,
+      "ci": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "name": "Dense top two",
+      "code": "dense2",
+      "description": "Two highest role similarities, no threshold.",
+      "total": 30,
+      "completed": 1,
+      "misses": 29,
+      "reads": 4,
+      "notifications": 2.03,
+      "extra_writers": 0,
+      "sufficient_before": 24,
+      "missing_facts": 6,
+      "displaced_facts": 39,
+      "ci": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "name": "Random two",
+      "code": "random",
+      "description": "Two ordinary recipients sampled with a fixed seed.",
+      "total": 30,
+      "completed": 0,
+      "misses": 30,
+      "reads": 1.333,
+      "notifications": 2.03,
+      "extra_writers": 0,
+      "sufficient_before": 0,
+      "missing_facts": 72,
+      "displaced_facts": 0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Latest four",
+      "code": "latest",
+      "description": "Read the four newest board messages.",
+      "total": 30,
+      "completed": 0,
+      "misses": 30,
+      "reads": 4,
+      "notifications": 0.0,
+      "extra_writers": 0,
+      "sufficient_before": 30,
+      "missing_facts": 0,
+      "displaced_facts": 53,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Lexical search",
+      "code": "pull_lex",
+      "description": "Rank ten bodies against the task, role and column headings.",
+      "total": 30,
+      "completed": 9,
+      "misses": 21,
+      "reads": 4,
+      "notifications": 0.0,
+      "extra_writers": 0,
+      "sufficient_before": 30,
+      "missing_facts": 0,
+      "displaced_facts": 27,
+      "ci": [
+        0.0,
+        0.6
+      ]
+    },
+    {
+      "name": "Dense search",
+      "code": "pull_dense",
+      "description": "Rank the same ten bodies by BGE similarity to the same query.",
+      "total": 30,
+      "completed": 9,
+      "misses": 21,
+      "reads": 4,
+      "notifications": 0.0,
+      "extra_writers": 0,
+      "sufficient_before": 30,
+      "missing_facts": 0,
+      "displaced_facts": 33,
+      "ci": [
+        0.0,
+        0.6
+      ]
+    },
+    {
+      "name": "Fused search",
+      "code": "rrf",
+      "description": "Sum the two reciprocal ranks with a fixed offset of ten.",
+      "total": 30,
+      "completed": 15,
+      "misses": 15,
+      "reads": 4,
+      "notifications": 0.0,
+      "extra_writers": 0,
+      "sufficient_before": 30,
+      "missing_facts": 0,
+      "displaced_facts": 24,
+      "ci": [
+        0.2,
+        0.8
+      ]
+    },
+    {
+      "name": "Full board",
+      "code": "full",
+      "description": "Read all ten timely posts, exceeding the four-read budget.",
+      "total": 30,
+      "completed": 30,
+      "misses": 0,
+      "reads": 10,
+      "notifications": 0.0,
+      "extra_writers": 0,
+      "sufficient_before": 30,
+      "missing_facts": 0,
+      "displaced_facts": 0,
+      "ci": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Evidence oracle",
+      "code": "oracle",
+      "description": "Read the three authoritative posts selected with access to the answer key.",
+      "total": 30,
+      "completed": 30,
+      "misses": 0,
+      "reads": 3,
+      "notifications": 0.0,
+      "extra_writers": 0,
+      "sufficient_before": 30,
+      "missing_facts": 0,
+      "displaced_facts": 0,
+      "ci": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "paired": {
+    "semantic-legacy": {
+      "delta": 0.1,
+      "ci": [
+        0.0,
+        0.3
+      ]
+    },
+    "semantic-hybrid": {
+      "delta": 0.066667,
+      "ci": [
+        0.0,
+        0.2
+      ]
+    },
+    "rrf-pull_dense": {
+      "delta": 0.2,
+      "ci": [
+        0.0,
+        0.5
+      ]
+    },
+    "rrf-pull_lex": {
+      "delta": 0.2,
+      "ci": [
+        0.0,
+        0.5
+      ]
+    }
+  },
+  "examples": [
+    {
+      "project": "orchard",
+      "scenario": "Which truck can take the north orchard pear crop to market tomorrow?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 2/3, Dense search 2/3, Fused search 2/3."
+    },
+    {
+      "project": "lantern",
+      "scenario": "Which slot works for tonight's outdoor lantern projection?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 2/3, Dense search 2/3, Fused search 1/3."
+    },
+    {
+      "project": "atlas",
+      "scenario": "Which vendor can print the first Spanish city atlas run?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 2/3, Dense search 3/3, Fused search 3/3."
+    },
+    {
+      "project": "bay",
+      "scenario": "Which ferry should take the coastal survey group to East Bay on Tuesday?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 1/3, Dense search 0/3, Fused search 1/3."
+    },
+    {
+      "project": "caption",
+      "scenario": "Which studio can deliver the French captions for the documentary premiere?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 1/3, Dense search 1/3, Fused search 2/3."
+    },
+    {
+      "project": "canopy",
+      "scenario": "Which canopy should cover the spring makers' courtyard stall?",
+      "outcome": "Required facts visible at seed 73. Hybrid 1/3, BGE selective 2/3, Dense search 3/3, Fused search 3/3."
+    },
+    {
+      "project": "pack",
+      "scenario": "Which carton can ship the autumn sampler tea set?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 2/3, Dense search 3/3, Fused search 3/3."
+    },
+    {
+      "project": "patch",
+      "scenario": "Which maintenance window works for the catalog search migration on Thursday?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 1/3, Dense search 1/3, Fused search 1/3."
+    },
+    {
+      "project": "studio",
+      "scenario": "Which booth should host the Saturday children's radio play recording?",
+      "outcome": "Required facts visible at seed 73. Hybrid 2/3, BGE selective 3/3, Dense search 2/3, Fused search 3/3."
+    },
+    {
+      "project": "train",
+      "scenario": "Which train can take the regional choir to the Sunday matinee?",
+      "outcome": "Required facts visible at seed 73. Hybrid 1/3, BGE selective 1/3, Dense search 2/3, Fused search 3/3."
+    }
+  ],
+  "live": "Qwen4 had enough evidence and answered correctly on 0/10 (Legacy), 0/10 (Hybrid), 0/10 (BGE selective), 0/10 (Latest four), 5/10 (Full board), 3/10 (Dense search). Across all 60 calls, 22 further answers matched the key without enough evidence. Those count as unsupported guesses.",
+  "live_counts": {
+    "legacy": {
+      "scheduled": 10,
+      "enough": 0,
+      "grounded": 0,
+      "lucky": 3,
+      "wrong_with_evidence": 0,
+      "wrong_without_evidence": 6,
+      "abstain_with_evidence": 0,
+      "abstain_without_evidence": 1,
+      "technical": 0,
+      "prompt_tokens": 2269,
+      "output_tokens": 20
+    },
+    "hybrid": {
+      "scheduled": 10,
+      "enough": 0,
+      "grounded": 0,
+      "lucky": 6,
+      "wrong_with_evidence": 0,
+      "wrong_without_evidence": 4,
+      "abstain_with_evidence": 0,
+      "abstain_without_evidence": 0,
+      "technical": 0,
+      "prompt_tokens": 2327,
+      "output_tokens": 20
+    },
+    "semantic": {
+      "scheduled": 10,
+      "enough": 1,
+      "grounded": 0,
+      "lucky": 3,
+      "wrong_with_evidence": 1,
+      "wrong_without_evidence": 5,
+      "abstain_with_evidence": 0,
+      "abstain_without_evidence": 1,
+      "technical": 0,
+      "prompt_tokens": 2230,
+      "output_tokens": 20
+    },
+    "latest": {
+      "scheduled": 10,
+      "enough": 0,
+      "grounded": 0,
+      "lucky": 6,
+      "wrong_with_evidence": 0,
+      "wrong_without_evidence": 4,
+      "abstain_with_evidence": 0,
+      "abstain_without_evidence": 0,
+      "technical": 0,
+      "prompt_tokens": 2268,
+      "output_tokens": 20
+    },
+    "full": {
+      "scheduled": 10,
+      "enough": 10,
+      "grounded": 5,
+      "lucky": 0,
+      "wrong_with_evidence": 5,
+      "wrong_without_evidence": 0,
+      "abstain_with_evidence": 0,
+      "abstain_without_evidence": 0,
+      "technical": 0,
+      "prompt_tokens": 3300,
+      "output_tokens": 20
+    },
+    "pull_dense": {
+      "scheduled": 10,
+      "enough": 3,
+      "grounded": 3,
+      "lucky": 4,
+      "wrong_with_evidence": 0,
+      "wrong_without_evidence": 2,
+      "abstain_with_evidence": 0,
+      "abstain_without_evidence": 1,
+      "technical": 0,
+      "prompt_tokens": 2338,
+      "output_tokens": 20
+    }
+  },
+  "gate": "Failed. Selective BGE did not meet the minimum gain over hybrid or tie lexical search.",
+  "caveats": "Authored scenarios, ten project clusters. Three schedules reuse each project. Intervals resample projects. Search saw all ten timely posts and a known task query. The oracle had the answer key. Full board exceeds the read limit. Only six policies received the separate live reader check, with one schedule per project. Fused search was not one of those six.",
+  "links": []
+}
