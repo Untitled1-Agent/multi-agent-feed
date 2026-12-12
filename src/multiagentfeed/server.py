@@ -15,7 +15,11 @@ from .store import Invalid, Store
 
 STATIC = Path(__file__).with_name("static")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
-          "/app.js": ("app.js", "text/javascript")}
+          "/app.js": ("app.js", "text/javascript"),
+          "/monitor.js": ("monitor.js", "text/javascript"),
+          "/monitor.css": ("monitor.css", "text/css")}
+
+
 def swarm_call(method, store, **kwargs):
     if not store.swarm:
         raise Invalid("Start the server with --router swarm", 501)
@@ -27,6 +31,7 @@ READ = {"swarm": (partial(swarm_call, "status"), set()),
         "unread": (partial(swarm_call, "unread"), {"agent", "limit", "urgent"}),
         "capabilities": (Store.capabilities, set()),
         "for-you": (Store.for_you, {"agent", "limit", "budget"}),
+        "monitor": (Store.monitor, {"agent", "limit", "budget", "since"}),
         "state": (Store.state, {"since"}),
         "messages": (Store.feed, {"authors", "group", "q", "type", "inbox", "thread",
                                   "before", "after", "limit", "urgent"})}
@@ -92,6 +97,10 @@ class Handler(BaseHTTPRequestHandler):
                 raise Invalid("Unknown or repeated query parameter")
             if endpoint in ("nudge", "unread", "for-you") and "agent" not in data:
                 raise Invalid("Supply agent")
+            if endpoint == "for-you":
+                data["observe"] = self.headers.get("X-MAF-Preview") != "1"
+            if demo and endpoint == "monitor":
+                data.setdefault("agent", "echo")
             return self.respond(200, method(store, **data))
         if self.command != "POST" or endpoint not in WRITE:
             raise Invalid("Not found", 404)
