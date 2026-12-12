@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local config
+.env
+.env.*
+*.key
+
+# Experiment outputs & large traces
+runs/
+results/*.jsonl
+results/*.parquet
+*.log
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
