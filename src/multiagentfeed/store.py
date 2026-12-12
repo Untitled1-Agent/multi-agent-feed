@@ -1,10 +1,14 @@
 """A durable shared board with reader-side feeds and optional delivery logs."""
 
+import hashlib
 import json
 import re
+import secrets
 import sqlite3
 import time
+from collections import OrderedDict
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from threading import Lock
 from typing import Literal
 
@@ -61,6 +65,10 @@ CREATE TABLE IF NOT EXISTS deliveries (
     urgency TEXT, reason TEXT, PRIMARY KEY(agent, message)
 );
 """
+_PUBLIC_FIELDS = ("m.id,m.author,m.body,m.tags,m.type,m.reply_to,m.created,m.root,"
+                  "p.author parent_author,s.files,s.dependencies")
+_PUBLIC_SOURCE = "messages m LEFT JOIN messages p ON p.id=m.reply_to LEFT JOIN swarm_posts s ON s.message=m.id"
+_FETCH_CAPACITY = 512
 _UNSET = object()
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_-]{0,47}")
 MENTION = re.compile(r"(?<![\w@])@([a-z0-9][a-z0-9_-]{0,47})(?![\w-])")
@@ -183,6 +191,9 @@ class Store:
         self._search = search
         self._snapshot = None
         self._snapshot_lock = Lock()
+        self._monitor_id = secrets.token_hex(16)
+        self._fetch_lock = Lock()
+        self._fetches = OrderedDict()
         with self.session() as db:
             db.executescript(SCHEMA)
         from . import discovery
@@ -395,11 +406,13 @@ class Store:
             groups = {}
             for name, agent in db.execute("SELECT * FROM memberships ORDER BY name, agent"):
                 groups.setdefault(name, []).append(agent)
-            agents = [{**unpack(r), **self._context_fields(r)} for r in db.execute(
-                """SELECT id,role,tags,task,files,dependencies FROM agents
-                   JOIN swarm_profiles ON id=agent ORDER BY id"""
-            )]
-            return {"revision": revision, "groups": groups, "agents": agents}
+            return {"revision": revision, "groups": groups, "agents": self._agents(db)}
+
+    def _agents(self, db):
+        return [{**unpack(r), **self._context_fields(r)} for r in db.execute(
+            """SELECT id,role,tags,task,files,dependencies FROM agents
+               JOIN swarm_profiles ON id=agent ORDER BY id"""
+        )]
 
     @staticmethod
     def _context_fields(row):
@@ -436,19 +449,74 @@ class Store:
                     db.execute("INSERT OR IGNORE INTO pending_context VALUES(?)", (id,))
         return {"id": id, "task": task, "files": paths, "dependencies": deps}
 
-    def for_you(self, agent, limit=4, budget=4000):
-        """Rank shared posts in one consistent, read-only snapshot."""
+    def _for_you(self, db, agent, limit, budget, revision):
         from . import discovery
+        require_agent(db, agent)
+        ctx = db.execute("SELECT * FROM swarm_profiles WHERE agent=?", (agent,)).fetchone()
+        messages = discovery.for_you(db, agent, limit, budget)
+        return {"agent": agent, "messages": messages, "budget": budget,
+                "used": sum(len(m["body"]) for m in messages), "revision": revision,
+                "context": {"id": agent, **self._context_fields(ctx)}}
+
+    def for_you(self, agent, limit=4, budget=4000, *, observe=False):
+        """Rank shared posts in one consistent, read-only snapshot."""
         limit = number(limit, "limit", 1, 20)
         budget = number(budget, "budget", 1, 64000)
         with self.session() as db:
-            require_agent(db, agent)
-            ctx = db.execute("SELECT * FROM swarm_profiles WHERE agent=?", (agent,)).fetchone()
-            messages = discovery.for_you(db, agent, limit, budget)
-            return {"agent": agent, "messages": messages, "budget": budget,
-                    "used": sum(len(m["body"]) for m in messages),
-                    "revision": db.execute("SELECT revision FROM metadata").fetchone()[0],
-                    "context": {"id": agent, **self._context_fields(ctx)}}
+            revision = db.execute("SELECT revision FROM metadata").fetchone()[0]
+            page = self._for_you(db, agent, limit, budget, revision)
+        if observe:
+            # Successful API computation only. Keep neither context nor post content.
+            with self._fetch_lock:
+                self._fetches[agent] = (secrets.token_hex(16), {
+                    "agent": agent, "at": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+                    "limit": limit, "budget": budget, "used": page["used"], "revision": revision,
+                    "ids": tuple(m["id"] for m in page["messages"]),
+                })
+                self._fetches.move_to_end(agent)
+                if len(self._fetches) > _FETCH_CAPACITY:
+                    self._fetches.popitem(last=False)
+        return page
+
+    @staticmethod
+    def _last_fetch(db, fetch):
+        if fetch is None:
+            return None
+        # Public posts are immutable. Rehydrate only the fields needed for display,
+        # preserving the original page order even after feedback or task changes.
+        ids = fetch["ids"]
+        if not ids:
+            return {**fetch, "ids": [], "messages": []}
+        rows = db.execute(f"""SELECT id,author,type,body,created,root,tags FROM messages
+                              WHERE id IN ({placeholders(ids)})""", ids)
+        posts = {row["id"]: unpack(row) for row in rows}
+        return {**fetch, "ids": list(ids), "messages": [posts[mid] for mid in ids]}
+
+    def monitor(self, agent=None, limit=4, budget=4000, since=None):
+        """Preview both feeds together without registering a client fetch."""
+        limit = number(limit, "limit", 1, 20)
+        budget = number(budget, "budget", 1, 64000)
+        if agent is not None:
+            identifier(agent)
+        with self.session() as db:
+            # Synchronize only the start of the SQLite snapshot with the observation.
+            # Ranking, rendering and network I/O never hold the fetch lock.
+            with self._fetch_lock:
+                revision = db.execute("SELECT revision FROM metadata").fetchone()[0]
+                if agent is None:
+                    first = db.execute("SELECT id FROM agents ORDER BY rowid LIMIT 1").fetchone()
+                    agent = first[0] if first else None
+                event, fetch = self._fetches.get(agent, (None, None))
+            scope = (self._monitor_id, revision, agent, limit, budget, event)
+            cursor = hashlib.sha256(json.dumps(scope).encode()).hexdigest()
+            result = {"cursor": cursor, "revision": revision}
+            if since == cursor:
+                return result
+            page = self._for_you(db, agent, limit, budget, revision) if agent else None
+            return {**result, "agents": self._agents(db), "for_you": page,
+                    "total": db.execute("SELECT count(*) FROM messages").fetchone()[0],
+                    "global": self._messages(db, 30)["messages"],
+                    "last_fetch": self._last_fetch(db, fetch)}
 
     def feedback(self, agent, message, action, *, expected=_UNSET):
         from . import discovery
@@ -583,10 +651,7 @@ class Store:
         if after is not None and before is not None:
             raise Invalid("Use either after or before")
         limit = number(limit, "limit", 1, 100)
-        fields = "m.id,m.author,m.body,m.tags,m.type,m.reply_to,m.created,m.root,p.author parent_author"
-        source = "messages m LEFT JOIN messages p ON p.id=m.reply_to"
-        fields += ",s.files,s.dependencies"
-        source += " LEFT JOIN swarm_posts s ON s.message=m.id"
+        fields, source = _PUBLIC_FIELDS, _PUBLIC_SOURCE
         where = ["1"]
         args = []
         with self.session() as db:
@@ -637,14 +702,19 @@ class Store:
                 where.append(cursor + "<?")
                 args.append(number(before, "before"))
             order = "ASC" if after is not None else "DESC"
-            rows = db.execute(
-                f"""SELECT {fields},
-                    (SELECT count(*)-1 FROM messages t WHERE t.root=m.root) replies
-                    FROM {source} WHERE {' AND '.join(where)} ORDER BY {cursor} {order} LIMIT ?""",
-                (*args, limit + 1),
-            ).fetchall()
-            messages = [unpack(r) for r in rows[:limit]]
-            for message in messages:
-                for key in ("files", "dependencies"):
-                    message[key] = json.loads(message[key] or "[]")
-            return {"messages": messages, "more": len(rows) > limit}
+            return self._messages(db, limit, fields, source, " AND ".join(where), args, cursor, order)
+
+    @staticmethod
+    def _messages(db, limit, fields=_PUBLIC_FIELDS, source=_PUBLIC_SOURCE, where="1",
+                  args=(), cursor="m.id", order="DESC"):
+        rows = db.execute(
+            f"""SELECT {fields},
+                (SELECT count(*)-1 FROM messages t WHERE t.root=m.root) replies
+                FROM {source} WHERE {where} ORDER BY {cursor} {order} LIMIT ?""",
+            (*args, limit + 1),
+        ).fetchall()
+        messages = [unpack(r) for r in rows[:limit]]
+        for message in messages:
+            for key in ("files", "dependencies"):
+                message[key] = json.loads(message[key] or "[]")
+        return {"messages": messages, "more": len(rows) > limit}
