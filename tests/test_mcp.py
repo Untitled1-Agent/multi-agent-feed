@@ -25,13 +25,16 @@ class BridgeTest(unittest.IsolatedAsyncioTestCase):
         thread.start()
         self.addCleanup(thread.join)
         self.addCleanup(server.shutdown)
+        self.server = server
         self.url = f"http://127.0.0.1:{server.server_port}"
 
-    def client(self, agent, token_file=True):
+    def client(self, agent, token_file=True, evidence=False):
         from mcp import Client
         from mcp.client.stdio import StdioServerParameters
 
         args = ["-m", "multiagentfeed", "mcp", agent, "--url", self.url]
+        if evidence:
+            args.append("--evidence")
         if token_file:
             args += ["--token-file", str(self.token_file)]
         params = StdioServerParameters(
@@ -73,6 +76,22 @@ class BridgeTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([m["body"] for m in page["messages"]], ["Follow-up @builder"])
             empty = await self.invoke(restarted, "read_inbox", after=page["next_after"])
             self.assertEqual(empty, {"messages": [], "more": False, "next_after": page["next_after"]})
+
+    async def test_opt_in_evidence_tool(self):
+        from unittest.mock import Mock
+        from multiagentfeed.store import Store
+
+        search = Mock()
+        search.rank.side_effect = lambda task, rows, limit, method: rows[:limit]
+        self.server.store = Store(self.server.store.path, search=search)
+        async with self.client("reader", evidence=True) as client:
+            tools = await client.list_tools()
+            self.assertIn("find_evidence", {t.name for t in tools.tools})
+            await self.invoke(client, "register_agent", role="Reader", tags=[])
+            await self.invoke(client, "post_message", body="First fact", key="one")
+            result = await self.invoke(client, "find_evidence", task="Resolve this", limit=1)
+            self.assertEqual(result["messages"][0]["body"], "First fact")
+            self.assertEqual(search.rank.call_args.args[0], "Resolve this")
 
     async def test_token_required(self):
         async with self.client("other", token_file=False) as client:

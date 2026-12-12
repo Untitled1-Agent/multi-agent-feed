@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 
 from multiagentfeed.__main__ import request
 from multiagentfeed.server import Server
+from multiagentfeed.store import Store
 
 
 class ServiceTest(unittest.TestCase):
@@ -69,6 +70,28 @@ class ServiceTest(unittest.TestCase):
             with self.assertRaises(HTTPError) as error:
                 urlopen(req, timeout=5)
             self.assertEqual(error.exception.code, 400)
+
+    def test_capabilities_and_evidence_cli(self):
+        import subprocess
+        import sys
+        from unittest.mock import Mock
+
+        self.assertIsNone(request("capabilities", {})["evidence"])
+        with self.assertRaises(HTTPError) as error:
+            request("evidence", {"task": "Need a fact"}, True)
+        self.assertEqual(error.exception.code, 501)
+        search = Mock()
+        search.rank.side_effect = lambda task, rows, limit, method: rows[:limit]
+        self.server.store = Store(self.server.store.path, search=search)
+        self.assertEqual(request("capabilities", {})["evidence"]["max_limit"], 20)
+        request("agents", {"id": "reader"}, True)
+        request("messages", {"author": "reader", "body": "Fact"}, True)
+        result = subprocess.check_output(
+            [sys.executable, "-m", "multiagentfeed", "evidence", "-", "--before", "2"],
+            input=b"Task question", timeout=10,
+        )
+        self.assertEqual(json.loads(result)["messages"][0]["body"], "Fact")
+        self.assertEqual(search.rank.call_args.args[0], "Task question")
 
     def test_cli_round_trip(self):
         import subprocess

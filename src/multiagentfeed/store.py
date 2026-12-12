@@ -7,7 +7,8 @@ import time
 from contextlib import contextmanager
 from threading import Lock
 
-from .delivery import Factory, Snapshot
+from .delivery import Factory, Snapshot, Unavailable
+from .evidence import METHODS, capability
 from .models import AgentProfile, Post, PostType
 from .routers import HeuristicRelevanceScorer, SelfTuningThreshold
 
@@ -159,9 +160,10 @@ def history(db, after=0):
 
 
 class Store:
-    def __init__(self, path, *, routing: Factory | None = None):
+    def __init__(self, path, *, routing: Factory | None = None, search=None):
         self.path = path
         self._routing = routing
+        self._search = search
         self._snapshot = None
         self._snapshot_lock = Lock()
         with self.session() as db:
@@ -264,6 +266,35 @@ class Store:
             db.execute("DELETE FROM memberships WHERE name=?", (name,))
             db.executemany("INSERT INTO memberships VALUES(?,?)", [(name, a) for a in members])
         return {"name": name, "members": members}
+
+    def capabilities(self):
+        return {"evidence": capability() if self._search is not None else None}
+
+    def evidence(self, task, limit=4, window=200, before=None, method="cosine"):
+        if self._search is None:
+            raise Invalid("Evidence search is disabled. Start the server with --bge-dir.", 501)
+        if method not in METHODS:
+            raise Invalid("Unsupported evidence method")
+        task = string(task, "Task", 2000)
+        limit = number(limit, "limit", 1, 20)
+        window = number(window, "window", 1, 200)
+        bound = 2**63 - 1 if before is None else number(before, "before") - 1
+        with self.session() as db:
+            rows = db.execute(
+                "SELECT * FROM messages WHERE id<=? ORDER BY id DESC LIMIT ?", (bound, window + 1)
+            ).fetchall()
+        # Scoring sees a fixed snapshot and holds no database transaction.
+        messages = [self._published(row) for row in rows[:window]]
+        try:
+            ranked = self._search.rank(task, messages, limit, method)
+        except Unavailable as error:
+            raise Invalid(str(error), 503) from None
+        return {
+            "messages": ranked, "mode": method, "model": capability()["model"],
+            "examined": len(messages), "more_history": len(rows) > window,
+            "oldest": messages[-1]["id"] if messages else None,
+            "newest": messages[0]["id"] if messages else None,
+        }
 
     def state(self, since=None):
         with self.session() as db:

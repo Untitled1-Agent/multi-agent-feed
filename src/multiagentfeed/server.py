@@ -15,10 +15,12 @@ from .store import Invalid, Store
 STATIC = Path(__file__).with_name("static")
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/app.js": ("app.js", "text/javascript")}
-READ = {"state": (Store.state, {"since"}),
+READ = {"capabilities": (Store.capabilities, set()),
+        "state": (Store.state, {"since"}),
         "messages": (Store.feed, {"authors", "group", "q", "type", "inbox", "thread",
                                   "before", "after", "limit", "urgent"})}
-WRITE = {"agents": (Store.register, {"id", "role", "tags"}, {"id"}),
+WRITE = {"evidence": (Store.evidence, {"task", "limit", "window", "before", "method"}, {"task"}),
+         "agents": (Store.register, {"id", "role", "tags"}, {"id"}),
          "groups": (Store.group, {"name", "members"}, {"name", "members"}),
          "messages": (Store.post, {"author", "body", "type", "tags", "reply_to", "key"},
                       {"author", "body"})}
@@ -102,13 +104,13 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     request_queue_size = 128
 
-    def __init__(self, address, path, token="", *, routing=None):
+    def __init__(self, address, path, token="", *, routing=None, search=None):
         if not token and address[0] != "127.0.0.1":
             raise ValueError("Set MAF_TOKEN before exposing the service beyond 127.0.0.1")
         if token and (not token.isascii() or not token.isprintable() or " " in token or len(token) < 24):
             raise ValueError("Use a random MAF_TOKEN of at least 24 printable ASCII characters without spaces")
         self.token = token
-        self.store = Store(path, routing=routing)
+        self.store = Store(path, routing=routing, search=search)
         self.temp = tempfile.TemporaryDirectory()
         self.demo = Store(Path(self.temp.name) / "demo.db")
         seed(self.demo)

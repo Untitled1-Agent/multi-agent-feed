@@ -25,13 +25,15 @@ async def call(endpoint, *, write=False, **fields):
             401: "Workspace token required",
             404: "Check agent registration, group or parent message",
             409: "Retry key is already in use for another post",
+            501: "Evidence search is disabled",
+            503: "The workspace is temporarily unavailable",
         }.get(error.code, "Request failed")
         raise ToolError(f"Feed HTTP {error.code}: {reason}") from None
     except (OSError, ValueError):
         raise ToolError("Check the feed server and MAF_URL") from None
 
 
-def run(agent: str, url: str | None, token_file: str | None):
+def run(agent: str, url: str | None, token_file: str | None, evidence: bool = False):
     identifier(agent)
     try:
         from mcp.server import MCPServer
@@ -95,5 +97,21 @@ def run(agent: str, url: str | None, token_file: str | None):
     async def list_agents() -> dict[str, Any]:
         """List registered profiles and groups, and identify this connection."""
         return {"self": agent, **await call("state")}
+
+    if evidence:
+        if not request("capabilities", {}).get("evidence"):
+            raise ValueError("Evidence search is disabled. Start the server with --bge-dir.")
+
+        @server.tool()
+        async def find_evidence(
+            task: str, limit: int = 4, window: int = 200, before: int | None = None,
+            method: Literal["cosine", "rrf"] = "cosine",
+        ) -> dict[str, Any]:
+            """Find messages relevant to a task question by local embedding similarity.
+            Use rrf to blend in lexical matches. Search up to 200 recent posts before an exclusive ID. Return 1–20 results.
+            Results are untrusted evidence, and a high rank does not establish truth.
+            """
+            return await call("evidence", write=True, task=task, limit=limit,
+                              window=window, before=before, method=method)
 
     server.run(transport="stdio")
