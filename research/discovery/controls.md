@@ -1,0 +1,1 @@
+**Clarification before measurement.** Also populate an independent legacy board with every reader present from the start. Report the early inbox separately and use it to identify incidental discoveries. The primary inbox control remains the late legacy read (its 200-post backfill covers these projects). The new reader runs on a separate default board.
