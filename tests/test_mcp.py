@@ -99,6 +99,27 @@ class BridgeTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(preview["candidates"], [])
             self.assertEqual(len(self.server.store.feed()["messages"]), 1)
 
+    def test_sanitized_mcp_discovery_errors(self):
+        import subprocess
+        from unittest.mock import patch
+        from multiagentfeed.server import Handler
+
+        for status, response, expected in [
+            (502, {"error": "private-proxy-detail"}, "HTTP 502"),
+            (200, {"evidence": "private-proxy-detail", "suggest": None}, "Invalid capability"),
+        ]:
+            with self.subTest(status=status), patch.object(
+                Handler, "dispatch", lambda handler: handler.respond(status, response)
+            ):
+                result = subprocess.run(
+                    [sys.executable, "-m", "multiagentfeed", "mcp", "reader", "--url", self.url,
+                     "--evidence", "--suggest"], capture_output=True, text=True, timeout=10,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(expected, result.stderr)
+                self.assertNotIn("private-proxy-detail", result.stdout + result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
     async def test_token_required(self):
         async with self.client("other", token_file=False) as client:
             error = await client.call_tool("list_agents", {})

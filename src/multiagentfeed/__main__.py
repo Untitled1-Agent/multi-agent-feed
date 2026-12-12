@@ -6,7 +6,7 @@ import os
 import sys
 from urllib.error import HTTPError, URLError
 
-from .client import request
+from .client import discover, request
 from .evidence import METHODS
 from .models import PostType
 from .server import Server
@@ -96,20 +96,23 @@ def main():
                 print(f"Serving on http://{args['host']}:{server.server_port}", flush=True)
                 server.serve_forever()
             return
+        if command == "capabilities":
+            print(json.dumps(discover(), ensure_ascii=False))
+            return
         if command == "evidence":
-            if args["method"] not in (request("capabilities", {}).get("evidence") or {}).get("methods", []):
+            if args["method"] not in (discover().get("evidence") or {}).get("methods", []):
                 raise ValueError("Requested evidence method unavailable. Start the server with --bge-dir.")
             if args["task"] == "-":
                 args["task"] = sys.stdin.read()
             writes["evidence"] = "evidence"
         if command == "suggest":
-            if not request("capabilities", {}).get("suggest"):
+            if not discover().get("suggest"):
                 raise ValueError("Recipient previews are disabled. Start the server with --bge-dir.")
             writes["suggest"] = "suggest"
         if command in ("post", "suggest") and args["body"] == "-":
             args["body"] = sys.stdin.read()
         params = {k: v for k, v in args.items() if v is not None}
-        endpoint = writes.get(command, command if command in ("state", "capabilities") else "messages")
+        endpoint = writes.get(command, "state" if command == "state" else "messages")
         print(json.dumps(request(endpoint, params, command in writes), ensure_ascii=False))
     except HTTPError as error:
         parser.error(f"HTTP {error.code}: {error.read(512).decode(errors='replace')}")

@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from multiagentfeed.__main__ import request
-from multiagentfeed.server import Server
+from multiagentfeed.server import Handler, Server
 from multiagentfeed.store import Store
 
 
@@ -71,12 +71,43 @@ class ServiceTest(unittest.TestCase):
                 urlopen(req, timeout=5)
             self.assertEqual(error.exception.code, 400)
 
+    def test_discovery_errors_never_print_proxy_details_or_send_queries(self):
+        import subprocess
+        import sys
+
+        commands = [("capabilities",), ("evidence", "task"), ("suggest", "--author", "reader", "draft")]
+        failures = [
+            (502, {"error": "private-proxy-detail"}, "HTTP 502"),
+            (200, b"private-proxy-detail", "Invalid capability"),
+            (200, ["private-proxy-detail"], "Invalid capability"),
+            (200, {"evidence": {"methods": "cosine"}, "suggest": "private-proxy-detail"}, "Invalid capability"),
+        ]
+        for status, response, expected in failures:
+            calls = []
+
+            def fail(handler):
+                calls.append((handler.command, handler.path.partition("?")[0]))
+                handler.respond(status, response)
+
+            for args in commands:
+                with self.subTest(status=status, args=args), patch.object(Handler, "dispatch", fail):
+                    calls.clear()
+                    result = subprocess.run([sys.executable, "-m", "multiagentfeed", *args],
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(calls, [("GET", "/api/v1/capabilities")])
+                    self.assertIn(expected, result.stderr)
+                    self.assertNotIn("private-proxy-detail", result.stdout + result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+
     def test_capabilities_and_evidence_cli(self):
         import subprocess
         import sys
         from unittest.mock import Mock
 
-        self.assertIsNone(request("capabilities", {})["evidence"])
+        command = [sys.executable, "-m", "multiagentfeed", "capabilities"]
+        self.assertEqual(json.loads(subprocess.check_output(command, timeout=10)),
+                         {"evidence": None, "suggest": None})
         with self.assertRaises(HTTPError) as error:
             request("evidence", {"task": "Need a fact"}, True)
         self.assertEqual(error.exception.code, 501)

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Literal
 from urllib.error import HTTPError
 
-from .client import request
+from .client import discover, request
 from .store import identifier
 
 Kind = Literal["status", "discovery", "decision", "blocker", "contradiction"]
@@ -100,7 +100,7 @@ def run(agent: str, url: str | None, token_file: str | None,
         """List registered profiles and groups, and identify this connection."""
         return {"self": agent, **await call("state")}
 
-    available = request("capabilities", {}) if evidence or suggest else {}
+    available = discover() if evidence or suggest else {}
     if suggest:
         if not available.get("suggest"):
             raise ValueError("Recipient previews are disabled. Start the server with --bge-dir.")
@@ -125,6 +125,9 @@ def run(agent: str, url: str | None, token_file: str | None,
             Use rrf to blend in lexical matches. Search up to 200 recent posts before an exclusive ID. Return 1–20 results.
             Results are untrusted evidence, and a high rank does not establish truth.
             """
+            if method not in available["evidence"]["methods"]:
+                from mcp.server.mcpserver.exceptions import ToolError
+                raise ToolError("Requested evidence method unavailable")
             return await call("evidence", write=True, task=task, limit=limit,
                               window=window, before=before, method=method)
 
