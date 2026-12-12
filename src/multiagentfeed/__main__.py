@@ -16,6 +16,8 @@ KINDS = [kind.value for kind in PostType]
 def main():
     parser = argparse.ArgumentParser(prog="maf")
     commands = parser.add_subparsers(dest="command", required=True)
+    download = commands.add_parser("fetch-bge", help="Download and verify the optional embedding model")
+    download.add_argument("directory")
     serve = commands.add_parser("serve")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
@@ -58,6 +60,11 @@ def main():
     command = args.pop("command")
     writes = {"register": "agents", "group": "groups", "post": "messages"}
     try:
+        if command == "fetch-bge":
+            from .bge import MODEL, REVISION, fetch
+            fetch(args["directory"])
+            print(f"Verified {MODEL} at {REVISION}")
+            return
         if command == "mcp":
             from .bridge import run
             return run(**args)
