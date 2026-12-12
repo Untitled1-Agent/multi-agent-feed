@@ -10,6 +10,7 @@ from threading import Lock
 from .delivery import Factory, Snapshot, Unavailable
 from .evidence import METHODS, capability
 from .models import AgentProfile, Post, PostType
+from .preview import MAX_PROFILES, RecipientPreview
 from .routers import HeuristicRelevanceScorer, SelfTuningThreshold
 
 SCHEMA = """
@@ -160,7 +161,7 @@ def history(db, after=0):
 
 
 class Store:
-    def __init__(self, path, *, routing: Factory | None = None, search=None):
+    def __init__(self, path, *, routing: Factory | None = None, search=None, examples=None):
         self.path = path
         self._routing = routing
         self._search = search
@@ -168,6 +169,11 @@ class Store:
         self._snapshot_lock = Lock()
         with self.session() as db:
             db.executescript(SCHEMA)
+        if examples is not None and search is None:
+            raise ValueError("--examples requires --bge-dir")
+        if search is not None:
+            self._preview = RecipientPreview(search.encoder)
+            self._prepare_preview(examples=examples)
 
     @contextmanager
     def session(self, write=False):
@@ -268,7 +274,49 @@ class Store:
         return {"name": name, "members": members}
 
     def capabilities(self):
-        return {"evidence": capability() if self._search is not None else None}
+        if self._search is None:
+            return {"evidence": None, "suggest": None}
+        return {"evidence": capability(), "suggest": {
+            "model": capability()["model"], "mode": self._preview.mode,
+            "limit": 3, "max_profiles": MAX_PROFILES,
+        }}
+
+    def _prepare_preview(self, author=None, examples=None):
+        with self.session() as db:
+            if author is not None:
+                require_agent(db, author)
+            version = roster_revision(db)
+            if version == self._preview.revision:
+                return
+            if self._preview.mode == "examples":
+                raise Invalid("Roster changed. Update the example file and restart the server.", 409)
+            rows = db.execute(
+                "SELECT * FROM agents WHERE role!='' OR tags!='[]' ORDER BY id LIMIT ?",
+                (MAX_PROFILES + 1,),
+            ).fetchall()
+        self._preview.prepare(version, [profile(r) for r in rows], examples)
+
+    def suggest(self, author, body):
+        if self._search is None:
+            raise Invalid("Recipient previews are disabled. Start the server with --bge-dir.", 501)
+        author = identifier(author)
+        body = string(body, "Message", 16000)
+        if not self._search.slot.acquire(blocking=False):
+            raise Invalid("Local scorer is busy", 503)
+        try:
+            self._prepare_preview(author)
+            candidates = self._preview.rank(author, body)
+            with self.session() as db:
+                if roster_revision(db) != self._preview.revision:
+                    raise Invalid("Roster changed during preview. Retry with the updated roster.", 409)
+            return {"candidates": candidates, "mode": self._preview.mode,
+                    "model": capability()["model"], "roster_revision": self._preview.revision}
+        except (Invalid, sqlite3.Error):
+            raise
+        except Exception:
+            raise Invalid("Recipient scoring failed. Check roster size and local model.", 503) from None
+        finally:
+            self._search.slot.release()
 
     def evidence(self, task, limit=4, window=200, before=None, method="cosine"):
         if self._search is None:

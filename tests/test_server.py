@@ -92,6 +92,15 @@ class ServiceTest(unittest.TestCase):
         )
         self.assertEqual(json.loads(result)["messages"][0]["body"], "Fact")
         self.assertEqual(search.rank.call_args.args[0], "Task question")
+        result = subprocess.check_output(
+            [sys.executable, "-m", "multiagentfeed", "suggest", "--author", "reader", "Draft"],
+            timeout=10,
+        )
+        self.assertEqual(json.loads(result)["candidates"], [])
+        self.assertEqual(len(request("messages", {})["messages"]), 1)
+        with self.assertRaises(HTTPError) as error:
+            request("suggest", {"author": "reader", "body": "Draft", "tags": ["bypass"]}, True)
+        self.assertEqual(error.exception.code, 400)
 
     def test_cli_round_trip(self):
         import subprocess

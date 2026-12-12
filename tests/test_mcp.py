@@ -34,7 +34,7 @@ class BridgeTest(unittest.IsolatedAsyncioTestCase):
 
         args = ["-m", "multiagentfeed", "mcp", agent, "--url", self.url]
         if evidence:
-            args.append("--evidence")
+            args += ["--evidence", "--suggest"]
         if token_file:
             args += ["--token-file", str(self.token_file)]
         params = StdioServerParameters(
@@ -87,11 +87,17 @@ class BridgeTest(unittest.IsolatedAsyncioTestCase):
         async with self.client("reader", evidence=True) as client:
             tools = await client.list_tools()
             self.assertIn("find_evidence", {t.name for t in tools.tools})
+            self.assertIn("suggest_recipients", {t.name for t in tools.tools})
             await self.invoke(client, "register_agent", role="Reader", tags=[])
             await self.invoke(client, "post_message", body="First fact", key="one")
             result = await self.invoke(client, "find_evidence", task="Resolve this", limit=1)
             self.assertEqual(result["messages"][0]["body"], "First fact")
             self.assertEqual(search.rank.call_args.args[0], "Resolve this")
+            # Verify adapter identity on a read-only request with no eligible roles.
+            await self.invoke(client, "register_agent", role="", tags=[])
+            preview = await self.invoke(client, "suggest_recipients", body="A draft")
+            self.assertEqual(preview["candidates"], [])
+            self.assertEqual(len(self.server.store.feed()["messages"]), 1)
 
     async def test_token_required(self):
         async with self.client("other", token_file=False) as client:
