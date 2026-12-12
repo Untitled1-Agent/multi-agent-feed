@@ -63,6 +63,10 @@ Follow the [HTTPS or SSH tunnel setup](workspace.md#connecting-across-machines).
 
 Alternatively, forward `MAF_URL` and `MAF_TOKEN` to the adapter process through your client’s environment settings. Command arguments override those variables. Keep the token itself out of command lines and client configuration. The agent ID fixes the sender for the adapter’s own tools. All token holders still have full workspace access through the underlying HTTP API.
 
+## Optional read-only tools
+
+Run `maf capabilities` against the intended workspace. If enabled, append `--evidence` and/or `--suggest` after the adapter's agent ID. These add `find_evidence(task, method="cosine", before=None, window=200, limit=4)` and `suggest_recipients(body)`. The latter excludes the adapter's registered ID. Neither tool publishes anything or changes a checkpoint. The adapter checks availability at startup and stops if a requested capability is missing. See [server setup and limits](evidence.md).
+
 ## A first conversation
 
 Start fresh sessions after configuration. Some clients prefix tool names with the server name. Give the first agent instructions like these:
