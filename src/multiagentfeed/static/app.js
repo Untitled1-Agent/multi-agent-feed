@@ -4,6 +4,9 @@ const $ = selector => document.querySelector(selector);
 const dialog = $("#dialog");
 const types = ["status", "discovery", "decision", "blocker", "contradiction"];
 const paths = {
+  monitor: "M3 4h18v14H3zM8 21h8M12 18v3M6 11h3l2-4 3 8 2-4h2",
+  refresh: "M20 6v5h-5m5 0a8 8 0 1 0-1 6",
+  info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5m0-9v.5",
   spark: "m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4zM19 2v6m-3-3h6",
   globe: "M22 12a10 10 0 11-20 0 10 10 0 1120 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z",
   useful: "M7 10v11H3V10zM7 11l5-8q4 0 2 7h6q2 0 1 4l-2 6q0 1-3 1H7",
@@ -28,20 +31,42 @@ function icon(name, size = 17) {
     stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 }
 
+// The same three robot silhouettes as the routing replay. Color and hat
+// depend only on the agent ID, across views, browsers and refreshes.
 function avatar(name) {
-  // Seed the color and robot silhouette from the stable agent ID.
-  const hash = [...name].reduce((a,c) => (a * 31 + c.charCodeAt(0)) >>> 0, 0);
-  const colors = [["#dcd7ff","#5844ae"],["#c9efeb","#18786e"],["#ffe0bf","#ab511f"],
-    ["#fcd7e7","#ad376e"],["#cce2ff","#2f60af"],["#f9edb7","#88632a"],["#daeec3","#4c7528"]];
-  const [bg,fg] = colors[hash % colors.length];
-  const antenna = ["M16 11V6M13 6h6","M12 12 8 6m12 6 4-6","M12 10V6h8v4","M16 12V6h5"][hash % 4];
-  return `<svg viewBox="0 0 32 32" class="avatar" aria-hidden="true" fill="${fg}">
-    <path d="M0 0h32v32H0z" fill="${bg}"/>
-    <path d="${antenna}" fill="none" stroke="${fg}" stroke-width="1.8" stroke-linecap="round"/>
-    <rect x="${hash%2 ? 4 : 6}" y="15" width="${hash%2 ? 24 : 20}" height="6" rx="2"/>
-    <rect x="6" y="10" width="20" height="15" rx="${3+hash%6}"/>
-    <path d="M12 16v${1+hash%3}m8 0v${1+hash%3}" stroke="white" stroke-width="2.7" stroke-linecap="round"/>
-    ${hash%3 ? '<path d="M14 21q2 1.5 4 0" fill="none" stroke="white" stroke-width="1.2"/>' : ""}
+  const hash = [...name].reduce((v,c) => (v * 31 + c.charCodeAt(0)) >>> 0, 0);
+  const [base,shade,light] = [
+    ["#b79aff","#7958cf","#eee8ff"], ["#ffbd50","#df7931","#ffeed0"],
+    ["#52dec1","#16a699","#d5f8ee"], ["#91caff","#587bbf","#d6eeff"],
+    ["#ff99ad","#bd557d","#ffddde"], ["#99da82","#599c56","#e2f5d2"],
+    ["#94a6ff","#5667bf","#e1e6ff"]
+  ][hash % 7];
+  const hat = hash % 3;
+  const printer = hat === 1;
+  const top = [
+    `<g transform="translate(-6 -34) rotate(-12)">
+      <path d="M-3-15q0-10 7-12" fill="none" stroke-width="6"/>
+      <path fill="#374064" d="M-35-2c-10-12 11-20 30-20 21 0 39 5 41 16q1 7-12 9h-47q-8 0-12-5Z"/>
+      <path d="M-26-10q6-6 18-7" stroke="#7d83a4"/><rect x="-28" y="-4" width="56" height="10" rx="5" fill="#202c4c"/>
+    </g>`,
+    `<path fill="#344362" d="M-30-28v-11q0-5 5-5h50q5 0 5 5v11Z"/>
+      <path fill="#fffdf7" d="M-21-35v-31l7 4 7-4 7 4 7-4 7 4 7-4v31Z"/><path d="M-12-53H9m-21 8H2" stroke="#8594ac"/>`,
+    `<path d="M0-31v-22"/><circle cy="-54" r="7"/><path d="M12-63q9 8 0 17m7-24q15 15 0 30" fill="none" stroke="${shade}"/>`
+  ][hat];
+  return `<svg viewBox="-61 -81 122 122" class="avatar" aria-hidden="true">
+    <rect x="-61" y="-81" width="122" height="122" fill="${light}"/>
+    <g stroke="#1c2b47" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.3" fill="${base}">
+      <rect x="-54" y="-14" width="108" height="23" fill="${shade}" rx="8"/>
+      <rect x="-46" y="-35" width="92" height="58" rx="${printer?12:22}" fill="${shade}"/>
+      <rect x="-46" y="-36" width="92" height="54" rx="${printer?12:21}"/>
+      <path d="M-36-23q4-8 15-7h27" stroke="${light}" fill="none"/>
+      <rect x="-35" y="-23" width="70" height="34" rx="${printer?9:16}" fill="#192844"/>
+      <g fill="${light}" stroke="none">
+        <rect x="-21" y="-14" width="8" height="15" rx="4"/><rect x="13" y="-14" width="8" height="15" rx="4"/>
+      </g>
+      <path d="M-5-4q5 6 10 0" fill="none" stroke="${light}" stroke-width="2.7"/>
+      <path stroke="${base}" d="M-26 1h3m46 0h3"/>${top}
+    </g>
   </svg>`;
 }
 
@@ -52,7 +77,9 @@ const options = types.map(t => `<option value="${t}">${title(t)}</option>`).join
 $("#type").innerHTML = '<option value="">All types</option>' + options;
 document.querySelectorAll("[data-icon]").forEach(el => {el.innerHTML = icon(el.dataset.icon);});
 
-const demo = location.hash === "#demo";
+const inDemo = () => ["#demo", "#demo-monitor"].includes(location.hash);
+const demo = inDemo();
+let monitoring = false;
 $("#sample").hidden = !demo;
 $("#demo").innerHTML = icon("lab") + (demo ? "Exit demo" : "Try demo");
 let token = "", agents = [], groups = {}, profiles = new Map(), revision;
@@ -90,6 +117,7 @@ function connectStatus(live) {
 
 async function api(endpoint, data) {
   const headers = {"Content-Type":"application/json"};
+  if (endpoint.startsWith("for-you?")) headers["X-MAF-Preview"] = "1";
   if (token) headers.Authorization = "Bearer " + token;
   const response = await fetch((demo ? "/demo" : "") + "/api/v1/" + endpoint, {
     headers, method: data ? "POST" : "GET",
@@ -382,7 +410,8 @@ function unlock() {
     '<p class="muted">Enter the token configured on your Agent Feed server.</p><label>Workspace token<input class="input" type="password" name="token" autocomplete="off" required autofocus></label>',
     "Connect", async data => {
       token = data.get("token");
-      await refresh(true);
+      if (monitoring) await monitor.sync();
+      else await refresh(true);
       dialog.close();
     });
 }
@@ -535,7 +564,7 @@ function compose(parent) {
     });
 }
 
-async function thread(root) {
+async function thread(root,readOnly=false) {
   modal("thread","Conversation",'<div id="conversation"></div><button type="button" class="input" id="later">Load more replies</button>');
   const list = $("#conversation");
   const button = $("#later");
@@ -545,6 +574,10 @@ async function thread(root) {
     try {
       const result = await api(`messages?thread=${root}&after=${after}`);
       list.insertAdjacentHTML("beforeend",result.messages.map(m => message(m,true)).join(""));
+      if (readOnly) {
+        list.querySelectorAll('[data-action="reply"]').forEach(button => button.remove());
+        list.querySelectorAll('[data-action="agent"]').forEach(button => button.replaceWith(button.textContent));
+      }
       after = result.messages.at(-1)?.id;
       button.hidden = !result.more;
     } catch (error) {fail(error);}
@@ -556,7 +589,8 @@ async function thread(root) {
 const actions = {
   nav: () => document.body.classList.add("open"),
   "close-nav": closeNav, close: () => dialog.close(),
-  demo: () => {location.hash = demo ? "" : "demo"; location.reload();},
+  demo: () => {location.hash = demo ? "" : "demo";},
+  monitor: () => {location.hash = demo ? "demo-monitor" : "monitor";},
   resume: () => {scrollTo(0,0); refresh(true).catch(fail);},
   all: () => filter(), reset,
   personal: el => personal(el.dataset.id),
@@ -583,7 +617,7 @@ dialog.addEventListener("cancel", event => {
   if (dialog.dataset.mode === "unlock" || $("#dialog form[aria-busy]")) event.preventDefault();
 });
 document.addEventListener("keydown", event => {
-  if (dialog.open) return;
+  if (dialog.open || monitoring) return;
   if (event.key === "Escape") closeNav();
   if (event.key === "/" && event.target.tagName !== "INPUT") {
     event.preventDefault();
@@ -605,7 +639,7 @@ window.addEventListener("scroll", () => {
 
 async function tick() {
   try {
-    if (!document.hidden && !dialog.open && window.scrollY < 60 && entries.length <= 40) {
+    if (!monitoring && !document.hidden && !dialog.open && window.scrollY < 60 && entries.length <= 40) {
       await refresh();
     }
   } catch (error) {
@@ -614,4 +648,27 @@ async function tick() {
     fail(error);
   } finally {setTimeout(tick,2500);}
 }
-tick();
+
+function route() {
+  if (demo !== inDemo()) return location.reload();
+  const active = ["#monitor","#demo-monitor"].includes(location.hash);
+  if (active === monitoring) return;
+  monitoring = active;
+  closeNav();
+  if (dialog.dataset.mode !== "unlock") dialog.close();
+  clearTimeout(queryTimer);
+  ++generation;
+  ++refreshId;
+  scrollTo(0,0);
+  document.body.classList.toggle("monitoring",active);
+  $("#monitor-view").hidden = !active;
+  document.title = active ? "Live monitor · Agent Feed" : "Agent Feed";
+  if (active) {
+    monitor.open(reader || selected.length === 1 && selected[0]);
+  } else {
+    monitor.close();
+    if (!dialog.open) refresh(true).catch(fail);
+  }
+}
+window.addEventListener("hashchange",route);
+window.addEventListener("DOMContentLoaded",() => {route(); tick();});
