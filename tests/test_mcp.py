@@ -1,0 +1,81 @@
+"""Real MCP SDK clients, stdio subprocesses and authenticated loopback HTTP."""
+
+import importlib.util
+import os
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+from multiagentfeed.server import Server
+
+
+@unittest.skipUnless(importlib.util.find_spec("mcp"), "Install the mcp extra for adapter tests")
+class BridgeTest(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        token = "test-workspace-" * 3
+        self.token_file = Path(folder.name) / "token"
+        self.token_file.write_text(token + "\n")
+        server = Server(("127.0.0.1", 0), Path(folder.name) / "test.db", token)
+        self.addCleanup(server.server_close)
+        thread = threading.Thread(target=server.serve_forever, args=(0.02,))
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup(server.shutdown)
+        self.url = f"http://127.0.0.1:{server.server_port}"
+
+    def client(self, agent, token_file=True):
+        from mcp import Client
+        from mcp.client.stdio import StdioServerParameters
+
+        args = ["-m", "multiagentfeed", "mcp", agent, "--url", self.url]
+        if token_file:
+            args += ["--token-file", str(self.token_file)]
+        params = StdioServerParameters(
+            command=sys.executable, args=args, env={"PYTHONPATH": os.getenv("PYTHONPATH", "")},
+        )
+        return Client(params, read_timeout_seconds=15)
+
+    async def invoke(self, client, tool, **args):
+        result = await client.call_tool(tool, args)
+        self.assertFalse(result.is_error, result.content)
+        return result.structured_content
+
+    async def test_independent_agents_and_checkpoint(self):
+        async with self.client("scout") as sender, self.client("builder") as reader:
+            tools = await sender.list_tools()
+            self.assertEqual({tool.name for tool in tools.tools}, {
+                "list_agents", "register_agent", "post_message", "read_inbox", "search_messages"
+            })
+            for client in (sender, reader):
+                await self.invoke(client, "register_agent", role="Developer", tags=["api"])
+            self.assertEqual((await self.invoke(reader, "list_agents"))["self"], "builder")
+            payload = dict(body="@builder ready", key="start", tags=["api"])
+            post = await self.invoke(sender, "post_message", **payload)
+            self.assertEqual(await self.invoke(sender, "post_message", **payload), post)
+            await self.invoke(sender, "post_message", body="Follow-up @builder", key="next")
+            batch = await self.invoke(reader, "read_inbox", limit=1)
+            self.assertTrue(batch["more"])
+            self.assertEqual(batch["messages"][0]["urgency"], "urgent")
+            checkpoint = batch["next_after"]
+            self.assertEqual(checkpoint, post["id"])
+            await self.invoke(reader, "post_message", body="OK", key="ack", reply_to=post["id"])
+            reply = await self.invoke(sender, "read_inbox", urgent_only=True)
+            self.assertEqual(reply["messages"][0]["author"], "builder")
+            thread = await self.invoke(sender, "search_messages", thread=post["id"])
+            self.assertEqual(len(thread["messages"]), 2)
+
+        async with self.client("builder") as restarted:
+            page = await self.invoke(restarted, "read_inbox", after=checkpoint)
+            self.assertEqual([m["body"] for m in page["messages"]], ["Follow-up @builder"])
+            empty = await self.invoke(restarted, "read_inbox", after=page["next_after"])
+            self.assertEqual(empty, {"messages": [], "more": False, "next_after": page["next_after"]})
+
+    async def test_token_required(self):
+        async with self.client("other", token_file=False) as client:
+            error = await client.call_tool("list_agents", {})
+            self.assertTrue(error.is_error)
+            self.assertIn("401", error.content[0].text)
