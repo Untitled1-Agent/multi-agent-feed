@@ -488,6 +488,8 @@ class Store:
         args = []
         with self.session() as db:
             if inbox is not None:
+                if self.swarm and after is not None:
+                    raise Invalid("Async delivery requires unread and ack instead of an inbox cursor")
                 require_agent(db, inbox)
                 fields += ",d.reason,d.urgency"
                 source += " JOIN deliveries d ON d.message=m.id"
