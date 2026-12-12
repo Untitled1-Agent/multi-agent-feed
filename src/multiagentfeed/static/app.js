@@ -180,6 +180,7 @@ async function load(append=false) {
   if ($("#search").value.trim()) query.set("q",$("#search").value.trim());
   if (append && entries.length) query.set("before",entries.at(-1).id);
   $("#more").disabled = true;
+  $("#feed").setAttribute("aria-busy","true");
   try {
     const result = await api("messages?"+query);
     if (id !== generation) return;
@@ -197,7 +198,10 @@ async function load(append=false) {
       fail(error);
     }
   } finally {
-    if (id === generation) $("#more").disabled = false;
+    if (id === generation) {
+      $("#more").disabled = false;
+      $("#feed").setAttribute("aria-busy","false");
+    }
   }
 }
 
