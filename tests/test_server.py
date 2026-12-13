@@ -61,6 +61,17 @@ class ServiceTest(unittest.TestCase):
             self.assertGreater(len(request("state", {})["agents"]), 1)
         self.assertEqual(request("messages", {})["messages"], [])
 
+    def test_create_only_preserves_registered_profile(self):
+        agent = {"id": "operator", "role": "Release coordinator", "tags": ["rollout"]}
+        self.assertEqual(request("agents", {**agent, "create_only": True}, True), agent)
+        before = request("state", {})
+        for flag, code in ((True, 409), ("true", 400), (1, 400), (None, 400)):
+            with self.assertRaises(HTTPError) as error:
+                request("agents", {"id": "operator", "create_only": flag}, True)
+            self.assertEqual(error.exception.code, code)
+        self.assertEqual(request("state", {}), before)
+        self.assertEqual(request("agents", {"id": "operator"}, True)["tags"], [])
+
     def test_malformed_writes(self):
         for data in (None, {"author": "a", "body": "Hello", "now": 1},
                      {"author": [], "body": "Hello"}, {"author": "a", "body": "\ud800"}):

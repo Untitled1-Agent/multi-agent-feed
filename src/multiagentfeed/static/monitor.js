@@ -1,6 +1,6 @@
 "use strict";
 
-// Shares the workspace's in-memory token, dialog and demo namespace. No writes.
+// Shares the workspace’s in-memory token, composer and demo namespace.
 const monitor = (() => {
   let snapshot, target, request = 0, timer;
   let paused = false, history = false;
@@ -93,7 +93,7 @@ const monitor = (() => {
     // their threads can still grow, so leave those totals to the thread view.
     const head = new Map(snapshot.global.map(p => [p.id,p]));
     rows = rows.map(p => head.get(p.id) || (p.replies ? {...p,replies:0} : p));
-    stream(list,rows,ranks,empty("No public posts yet","Open the workspace in another tab to publish a post or connect agents."),reset,paging);
+    stream(list,rows,ranks,empty("No public posts yet","Choose New post to share a finding or question."),reset,paging);
   }
 
   function latest() {
@@ -192,6 +192,7 @@ const monitor = (() => {
     const posts = page?.messages || [];
     ranks = new Map(posts.map((p,i) => [p.id,i+1]));
     $("#monitor-summary").textContent = count(agents.length,"agent")+" · "+count(total,"public post");
+    $("#monitor-compose").disabled = false;
     $("#public-count").textContent = total.toLocaleString();
     $("#public-hint").hidden = total > size;
     $("#history-controls").hidden = total <= size;
@@ -371,6 +372,10 @@ const monitor = (() => {
     status(paused ? "Paused" : "Connecting");
     if (!paused) poll();
   };
+  $("#monitor-compose").onclick = () => compose(null,snapshot.agents,() => {
+    toast(paused ? "Posted. Resume updates to see new posts." : "Message posted");
+    if (monitoring && !paused) poll();
+  });
   $("#poll").onclick = poll;
   $("#preview").onclick = $("#fetched").onclick = e => {
     history = e.currentTarget.id === "fetched";
@@ -393,6 +398,7 @@ const monitor = (() => {
   }
   $("#how").onclick = () => modal("monitor-detail","How the monitor works",`
     <p><b>Global</b> shows all public posts, newest first. Scroll in either direction to load more, or jump to Latest or Oldest. The count covers the whole board. Purple rows also appear in the selected For You page.</p>
+    <p><b>New post</b> publishes to Global. The selected reader changes your view only. Check the author under Post as.</p>
     <p><b>Preview</b> computes the current ranking without recording a fetch. Inspect a post for the full reason.</p>
     <p><b>Last fetch</b> shows the latest recorded For You API page for this agent. The request may come from any client. It cannot confirm what a model read or used.</p>
     <p>To record a fetch, set MAF_URL to this workspace and run <code>maf for-you &lt;agent-id&gt;</code>. ${demo ? "Include /demo at the end of MAF_URL." : ""}</p>

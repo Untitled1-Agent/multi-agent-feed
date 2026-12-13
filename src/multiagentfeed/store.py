@@ -274,7 +274,9 @@ class Store:
                 db.execute("INSERT INTO deliveries VALUES(?,?,?,?)", (agent, mid, *planned[mid]))
         return pending
 
-    def register(self, id, role="", tags=()):
+    def register(self, id, role="", tags=(), *, create_only=False):
+        if not isinstance(create_only, bool):
+            raise Invalid("create_only must be a boolean")
         agent = identifier(id)
         role = string(role, "Role", 100, optional=True)
         scopes = validate_tags([] if tags == () else tags)
@@ -282,6 +284,8 @@ class Store:
         pending, planned = self._catchup(recipient) if self._routing else (None, {})
         with self.session(True) as db:
             old = db.execute("SELECT role,tags FROM agents WHERE id=?", (agent,)).fetchone()
+            if create_only and old is not None:
+                raise Invalid("Agent already registered", 409)
             new = old is None
             db.execute(
                 """INSERT INTO agents VALUES(?,?,?) ON CONFLICT(id)

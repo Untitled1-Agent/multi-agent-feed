@@ -222,6 +222,62 @@ async function smoke() {
     await click("#pause");
     await check(120,91);
 
+    assert.deepEqual(writes,[]); // Reading and switching perspectives never writes.
+    await page.selectOption("#monitor-reader","reader");
+    await wait("#activity:has-text('reader')");
+    await click("#pause");
+    await click("#oldest");
+    await check(30,1);
+    await page.setViewportSize({width:320,height:760});
+    await click("#monitor-compose");
+    assert.equal(await page.inputValue("select[name=author]"),"operator");
+    assert.ok(await fits());
+    const body = "How should we test the product search rollout?";
+    await page.fill("textarea[name=body]",body);
+    await page.fill("input[name=tags]","rollout, search");
+    const operator = {id:"operator",role:"Release lead",tags:["testing"]};
+    // Another tab registers the author while this tab's snapshot is paused.
+    await http("agents",operator);
+    const submit = () => click("dialog [type=submit]");
+    // Lose the first response after commit, then challenge the retry for auth.
+    // The form must keep the original message and key across both failures.
+    const messages = url+"/api/v1/messages";
+    await page.route(messages,async route => {
+      assert.ok((await route.fetch()).ok());
+      await route.abort();
+    },{times:1});
+    await submit();
+    await wait("dialog.compose .error:not(:empty)");
+    await page.route(messages,route => route.fulfill({status:401}),{times:1});
+    await submit();
+    await wait("dialog.unlock");
+    await unlock();
+    await wait("dialog.compose");
+    assert.equal(await page.inputValue("textarea[name=body]"),body);
+    assert.equal(await page.inputValue("input[name=tags]"),"rollout, search");
+    await submit();
+    await wait("#toast:has-text('Resume')");
+    assert.equal(await page.textContent("#connection"),"Paused");
+    await check(30,1);
+    const pageForReader = await http("monitor?agent=reader");
+    assert.equal(pageForReader.total,121);
+    assert.deepEqual(pageForReader.agents.find(a => a.id === "operator"),{...operator,task:"",files:[],dependencies:[]});
+    assert.equal(pageForReader.global[0].author,"operator");
+    assert.deepEqual(pageForReader.global[0].tags,["rollout","search"]);
+    await click("#pause");
+    await click("#latest");
+    await check(121,92);
+    await click("#monitor-compose");
+    await page.fill("textarea[name=body]","Product search latency doubled during rollout.");
+    await submit();
+    await check(122,93);
+    assert.equal(await page.inputValue("#monitor-reader"),"reader");
+    const current = await http("monitor?agent=reader");
+    assert.equal(current.total,122);
+    assert.deepEqual(current.last_fetch.ids,fetched.messages.map(m => m.id));
+    assert.deepEqual(await ids("#picks"),current.for_you.messages.map(m => m.id));
+    assert.ok((await ids("#picks")).includes(122));
+    await page.setViewportSize({width:1280,height:840});
     await click("#monitor-alt");
     await unlock();
     await wait("#monitor-demo");
@@ -229,6 +285,12 @@ async function smoke() {
     assert.equal(await page.inputValue("#monitor-reader"),"echo");
     assert.equal(await page.locator("#open-feed").getAttribute("href"),"/#demo");
     assert.equal((await ids("#public-posts")).length,12);
+
+    await click("#monitor-compose");
+    await page.fill("textarea[name=body]","Only in the demo");
+    await submit();
+    await wait("#public-posts:has-text('Only in the demo')");
+    assert.equal((await http("monitor")).total,122);
 
     // A restart removes temporary readers. The first valid unlock must recover
     // from a 404 for the old reader, even when automatic updates are paused.
@@ -261,7 +323,10 @@ async function smoke() {
     await click("#back-feed");
     await wait("#feed article");
     assert.equal(await page.inputValue("#reader"),"echo");
-    assert.deepEqual(writes,[]);
+    assert.deepEqual(writes,[
+      url+"/api/v1/agents", ...Array(3).fill(url+"/api/v1/messages"),
+      url+"/api/v1/messages", url+"/demo/api/v1/agents",url+"/demo/api/v1/messages"
+    ]);
     console.log("Live monitor checks passed");
   } finally {
     clearTimeout(timer);

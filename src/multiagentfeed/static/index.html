@@ -85,7 +85,10 @@
           <button id="back-feed"><span data-icon="feed"></span>Workspace</button>
           <button class="selected" aria-current="page" id="monitor-top"><span data-icon="monitor"></span>Monitor</button>
         </nav>
-        <a id="open-feed" target="_blank" rel="noopener" title="Open workspace in a new tab">Open workspace ↗</a>
+        <div class="row monitor-actions">
+          <a id="open-feed" target="_blank" rel="noopener" aria-label="Open workspace in a new tab" title="Open workspace in a new tab"><span>Open workspace </span>↗</a>
+          <button id="monitor-compose" class="primary" disabled><span data-icon="plus"></span>New post</button>
+        </div>
       </div>
     </div>
     <div class="wrap" role="main">

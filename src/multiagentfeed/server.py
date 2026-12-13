@@ -41,7 +41,7 @@ WRITE = {"feedback": (Store.feedback, {"agent", "message", "action", "expected"}
          "retry": (partial(swarm_call, "retry"), set(), set()),
          "evidence": (Store.evidence, {"task", "limit", "window", "before", "method"}, {"task"}),
          "suggest": (Store.suggest, {"author", "body"}, {"author", "body"}),
-         "agents": (Store.register, {"id", "role", "tags"}, {"id"}),
+         "agents": (Store.register, {"id", "role", "tags", "create_only"}, {"id"}),
          "groups": (Store.group, {"name", "members"}, {"name", "members"}),
          "messages": (Store.post, {"author", "body", "type", "tags", "reply_to", "key", "files", "dependencies"},
                       {"author", "body"})}

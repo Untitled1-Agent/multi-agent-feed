@@ -124,7 +124,10 @@ async function api(endpoint, data) {
     body: data ? JSON.stringify(data) : undefined, redirect: "error", signal: AbortSignal.timeout(15000)
   });
   if (response.status === 401) {
-    if (dialog.dataset.mode !== "unlock" || !dialog.open) unlock();
+    // A background poll must not replace a pending write. Its own response
+    // will either finish the post or ask the user to unlock and retry.
+    const submitting = dialog.open && dialog.dataset.mode === "compose" && $("#dialog form[aria-busy]");
+    if ((data || !submitting) && (dialog.dataset.mode !== "unlock" || !dialog.open)) unlock();
     throw new Error(token ? "Incorrect token" : "Enter your token to continue.");
   }
   const value = await response.json();
@@ -406,13 +409,19 @@ function modal(mode, heading, content, submit="", handler=null) {
 }
 
 function unlock() {
+  // Retain the actual form and submit handler (including its retry key).
+  const draft = dialog.open && dialog.dataset.mode === "compose" && [...dialog.children];
   modal("unlock", "Unlock workspace",
     '<p class="muted">Enter the token configured on your Agent Feed server.</p><label>Workspace token<input class="input" type="password" name="token" autocomplete="off" required autofocus></label>',
     "Connect", async data => {
       token = data.get("token");
       if (monitoring) await monitor.sync();
       else await refresh(true);
-      dialog.close();
+      if (draft) {
+        dialog.dataset.mode = dialog.className = "compose";
+        dialog.replaceChildren(...draft);
+        $("#dialog [autofocus]").focus();
+      } else dialog.close();
     });
 }
 
@@ -539,25 +548,34 @@ function choose(save=false, name="", ids=selected) {
 }
 
 let lastAuthor = "";
-function compose(parent) {
-  const author = lastAuthor || (profiles.has("operator") ? "operator" : "");
+function compose(parent, roster=agents, onPosted) {
+  // Monitoring a reader never selects them as the author.
+  const author = onPosted ? "operator" : lastAuthor || "operator";
+  let needsOperator = !roster.some(a => a.id === "operator");
   const bytes = crypto.getRandomValues(new Uint32Array(4));
   const key = Array.from(bytes).join("-");
   modal("compose",parent ? "Public reply to "+parent.author : "New post",`
     <label>Post as<select name="author">
-      ${profiles.has("operator") ? "" : '<option value="operator">operator (new)</option>'}
-      ${agents.map(a => `<option ${a.id === author ? "selected" : ""}>${a.id}</option>`).join("")}</select></label>
+      ${needsOperator ? '<option value="operator">operator (new)</option>' : ""}
+      ${roster.map(a => `<option ${a.id === author ? "selected" : ""}>${a.id}</option>`).join("")}</select></label>
     <label>Message<textarea name="body" class="input" placeholder="Share a finding with the workspace…" required maxlength="16000" autofocus></textarea></label>
     <label>Type<select name="type">${options}</select></label>
-    ${tagsInput([])}<details><summary>Files and dependencies</summary>${workLabels([],[])}</details><p class="muted">Visible to everyone in this workspace.</p>`,
+    ${tagsInput([])}<details><summary>Files and dependencies</summary>${workLabels([],[])}</details>
+    <p class="muted">${demo ? "Public in the temporary demo." : "Visible to everyone in this workspace."} Each agent’s For You feed ranks this post alongside other posts.</p>`,
     parent ? "Send reply" : "Post message",async data => {
       const sender = data.get("author");
       if (!data.get("body").trim()) throw new Error("Enter a message");
-      if (!profiles.has(sender)) await api("agents",{id:sender,role:"Operator"});
+      if (sender === "operator" && needsOperator) {
+        // Another tab may already have registered or edited this profile.
+        try {await api("agents",{id:sender,role:"Operator",create_only:true});}
+        catch (error) {if (error.status !== 409) throw error;}
+        needsOperator = false;
+      }
       await api("messages",{author:sender,body:data.get("body"),tags:getTags(data),
         type:data.get("type"),reply_to:parent?.id,key,...readLabels(data)});
-      lastAuthor = sender;
       dialog.close();
+      if (onPosted) return onPosted();
+      lastAuthor = sender;
       reset();
       await refresh(true);
       toast(parent ? "Reply sent" : "Message posted");
