@@ -550,7 +550,8 @@ function choose(save=false, name="", ids=selected) {
 let lastAuthor = "";
 function compose(parent, roster=agents, onPosted) {
   // Monitoring a reader never selects them as the author.
-  const author = onPosted ? "operator" : lastAuthor || "operator";
+  const defaultAuthor = roster.some(a => a.id === "owner") ? "owner" : "operator";
+  const author = parent && lastAuthor ? lastAuthor : defaultAuthor;
   let needsOperator = !roster.some(a => a.id === "operator");
   const bytes = crypto.getRandomValues(new Uint32Array(4));
   const key = Array.from(bytes).join("-");

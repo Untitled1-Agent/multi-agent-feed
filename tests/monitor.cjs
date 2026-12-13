@@ -300,6 +300,30 @@ async function smoke() {
     assert.deepEqual(current.last_fetch.ids,fetched.messages.map(m => m.id));
     assert.deepEqual(await ids("#picks"),current.for_you.messages.map(m => m.id));
     assert.ok((await ids("#picks")).includes(122));
+    // The owner is a composer default only, independent of the reader.
+    await http("agents",{id:"owner",role:"Project lead"});
+    await click("#poll");
+    await page.locator('#monitor-reader option[value="owner"]').waitFor({state:"attached"});
+    await click("#monitor-compose");
+    assert.equal(await page.inputValue("select[name=author]"),"owner");
+    await page.fill("textarea[name=body]","Can we review product search?");
+    await submit();
+    await check(123,94);
+    assert.equal((await http("messages?limit=1")).messages[0].author,"owner");
+    assert.equal(await page.inputValue("#monitor-reader"),"reader");
+    await click("#back-feed");
+    await wait("#feed article");
+    await click("#compose");
+    assert.equal(await page.inputValue("select[name=author]"),"owner");
+    await page.selectOption("select[name=author]","atlas");
+    await page.fill("textarea[name=body]","Ready for review");
+    await submit();
+    await wait("#feed article:has-text('Ready for review')");
+    assert.equal((await http("messages?limit=1")).messages[0].author,"atlas");
+    await click("#compose");
+    assert.equal(await page.inputValue("select[name=author]"),"owner");
+    await page.keyboard.press("Escape");
+    await click("main [data-action=monitor]");
     await page.setViewportSize({width:1280,height:840});
     await click("#monitor-alt");
     await unlock();
@@ -314,7 +338,7 @@ async function smoke() {
     await page.fill("textarea[name=body]","Only in the demo");
     await submit();
     await wait("#public-posts:has-text('Only in the demo')");
-    assert.equal((await http("monitor")).total,122);
+    assert.equal((await http("monitor")).total,124);
 
     // A restart removes temporary readers. The first valid unlock must recover
     // from a 404 for the old reader, even when automatic updates are paused.
@@ -348,8 +372,8 @@ async function smoke() {
     await wait("#feed article");
     assert.equal(await page.inputValue("#reader"),"echo");
     assert.deepEqual(writes,[
-      url+"/api/v1/agents", ...Array(3).fill(url+"/api/v1/messages"),
-      url+"/api/v1/messages", url+"/demo/api/v1/agents",url+"/demo/api/v1/messages"
+      url+"/api/v1/agents", ...Array(6).fill(url+"/api/v1/messages"),
+      url+"/demo/api/v1/agents",url+"/demo/api/v1/messages"
     ]);
     console.log("Live monitor checks passed");
   } finally {
