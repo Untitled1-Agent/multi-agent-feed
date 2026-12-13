@@ -138,6 +138,61 @@ class MonitorServiceTest(unittest.TestCase):
             self.assertEqual(request("monitor", {})["last_fetch"]["ids"], [page["messages"][0]["id"]])
         self.assertEqual(request("monitor", {}), before)
 
+    def test_turn_metrics_are_isolated_bounded_and_do_not_affect_ranking(self):
+        for path in ("/api/v1/turns", "/demo/api/v1/turns"):
+            with self.assertRaises(HTTPError) as error:
+                urlopen(self.url + path, timeout=5)
+            self.assertEqual(error.exception.code, 401)
+        request("agents", {"id": "echo"}, True)
+        request("agents", {"id": "other"}, True)
+        request("messages", {"author": "other", "body": "Public update"}, True)
+        sample = dict(agent="echo", key="private-key", prefill_tps=103.75, generation_tps=None,
+                      turn_ms=75.25, prompt_tokens=42, completion_tokens=None, outcome="abstained")
+        before = request("monitor", {"agent": "echo"})
+        with patch("multiagentfeed.store._TURN_CAPACITY", 2):
+            first = request("turns", sample, True)
+            self.assertNotIn("key", first)
+            self.assertEqual(first["prefill_tps"], 103.75)
+            self.assertEqual(first, request("turns", sample, True))
+            self.assertEqual(request("monitor", {"agent": "echo"}), before)
+            poll = {"agent": "echo", "since": before["cursor"], "turns_since": "start"}
+            initial = request("monitor", poll)
+            self.assertNotIn("for_you", initial)
+            self.assertEqual(initial["runtime"]["turns"], [first])
+            self.assertTrue(initial["runtime"]["reset"])
+            poll["turns_since"] = initial["runtime"]["cursor"]
+            self.assertNotIn("runtime", request("monitor", poll))
+            second = request("turns", {**sample, "agent": "other", "outcome": "posted"}, True)
+            delta = request("monitor", poll)["runtime"]
+            self.assertEqual(delta["turns"], [second])
+            self.assertFalse(delta["reset"])
+            third = request("turns", {**sample, "key": "next", "outcome": "invalid"}, True)
+            self.assertEqual(request("turns", {}), {"turns": [third, second]})
+            self.assertEqual(request("turns", {"agent": "echo"}), {"turns": [third]})
+            self.assertTrue(request("monitor", poll)["runtime"]["reset"])
+        with patch.dict(os.environ, MAF_URL=self.url + "/demo"):
+            self.assertEqual(request("turns", {}), {"turns": []})
+            request("turns", sample, True)
+            self.assertEqual(len(request("turns", {})["turns"]), 1)
+        self.assertEqual(request("monitor", {"agent": "echo"}), before)
+
+    def test_turn_fields_and_idempotency(self):
+        request("agents", {"id": "a"}, True)
+        sample = dict(agent="a", key="a1", prefill_tps=0, generation_tps=23.45, turn_ms=171,
+                      prompt_tokens=None, completion_tokens=7, outcome="posted")
+        saved = request("turns", sample, True)
+        for override, status in (({"outcome": "abstained"}, 409), ({"key": " "}, 400),
+                                 ({"agent": "missing"}, 404), ({"body": "not permitted"}, 400),
+                                 ({"prefill_tps": True}, 400), ({"prefill_tps": float("inf")}, 400),
+                                 ({"generation_tps": float("nan")}, 400), ({"prompt_tokens": 1.2}, 400),
+                                 ({"completion_tokens": -1}, 400), ({"generation_tps": "42"}, 400),
+                                 ({"turn_ms": 86_400_001}, 400), ({"turn_ms": None}, 400),
+                                 ({"outcome": "unknown"}, 400)):
+            with self.subTest(override=override), self.assertRaises(HTTPError) as error:
+                request("turns", {**sample, **override}, True)
+            self.assertEqual(error.exception.code, status)
+        self.assertEqual(request("turns", {})["turns"], [saved])
+
     def test_history_can_page_beyond_snapshot_and_reject_a_different_workspace(self):
         request("agents", {"id": "reader"}, True)
         for i in range(35):

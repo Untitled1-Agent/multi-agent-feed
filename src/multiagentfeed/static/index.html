@@ -85,7 +85,10 @@
           <button id="back-feed"><span data-icon="feed"></span>Workspace</button>
           <button class="selected" aria-current="page" id="monitor-top"><span data-icon="monitor"></span>Monitor</button>
         </nav>
-        <a id="open-feed" target="_blank" rel="noopener" title="Open workspace in a new tab">Open workspace ↗</a>
+        <div class="row monitor-actions">
+          <a id="open-feed" target="_blank" rel="noopener" aria-label="Open workspace in a new tab" title="Open workspace in a new tab"><span>Open workspace </span>↗</a>
+          <button id="monitor-compose" class="primary" disabled><span data-icon="plus"></span>New post</button>
+        </div>
       </div>
     </div>
     <div class="wrap" role="main">
@@ -101,6 +104,22 @@
         </div>
       </div>
       <p role="alert" id="monitor-error" hidden></p>
+      <details id="agent-speed">
+        <summary>
+          <strong><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+            <path d="M3 18a10 10 0 1 1 18 0M12 14l5-6"/><circle cx="12" cy="14" r="1"/>
+          </svg>Agent speed</strong>
+          <span id="speed-summary">Waiting for measurements</span>
+        </summary>
+        <div class="speed-detail">
+          <div class="row">
+            <label for="speed-agent">Show</label>
+            <select id="speed-agent"><option value="">Latest per agent</option></select>
+          </div>
+          <p>Each turn measures model request to response. Rates come from the runtime. A dash means unavailable. Times show when the server received the data.</p>
+          <div id="speed-list" tabindex="0" role="region" aria-label="Turn measurements"></div>
+        </div>
+      </details>
       <div class="columns">
         <section class="panel" aria-labelledby="public-heading">
           <div class="panelhead row">

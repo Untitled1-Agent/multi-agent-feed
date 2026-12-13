@@ -1,6 +1,6 @@
 "use strict";
 
-// Shares the workspace's in-memory token, dialog and demo namespace. No writes.
+// Shares the workspace’s in-memory token, composer and demo namespace.
 const monitor = (() => {
   let snapshot, target, request = 0, timer;
   let paused = false, history = false;
@@ -93,7 +93,7 @@ const monitor = (() => {
     // their threads can still grow, so leave those totals to the thread view.
     const head = new Map(snapshot.global.map(p => [p.id,p]));
     rows = rows.map(p => head.get(p.id) || (p.replies ? {...p,replies:0} : p));
-    stream(list,rows,ranks,empty("No public posts yet","Open the workspace in another tab to publish a post or connect agents."),reset,paging);
+    stream(list,rows,ranks,empty("No public posts yet","Choose New post to share a finding or question."),reset,paging);
   }
 
   function latest() {
@@ -186,12 +186,60 @@ const monitor = (() => {
   $("#oldest").onclick = () => load("oldest");
   $("#history-retry").onclick = () => load(retry);
 
+  // Runtime measurements have their own cursor. They never cause a new
+  // ranking or a rebuild of the two feeds.
+  let turnCursor = "start", turns = [];
+  const speedPicker = $("#speed-agent");
+  const decimal = new Intl.NumberFormat(undefined,{maximumFractionDigits:2});
+  const metric = (n,unit="") => n == null ? "—" : decimal.format(n)+unit;
+  function rates(t) {
+    return `<span>Prefill <b>${metric(t?.prefill_tps," tok/s")}</b></span>
+      <span>Generation <b>${metric(t?.generation_tps," tok/s")}</b></span>
+      <span>Turn <b>${metric(t?.turn_ms," ms")}</b></span>`;
+  }
+
+  function showSpeed() {
+    if (!snapshot) return;
+    const reader = snapshot.for_you?.agent;
+    const latestTurn = turns.find(t => t.agent === reader) || turns[0];
+    const summary = $("#speed-summary");
+    if (latestTurn) {
+      summary.innerHTML = `<b class="clip">${esc(latestTurn.agent)}</b>${rates(latestTurn)}`;
+    } else {
+      summary.textContent = "No turn measurements yet";
+    }
+    if (!$("#agent-speed").open) return;
+    const options = '<option value="">Latest per agent</option>' +
+      snapshot.agents.map(a => `<option value="${esc(a.id)}">${esc(a.id)} · Recent turns</option>`).join("");
+    if (contents.get(speedPicker) !== options) {
+      const current = speedPicker.value;
+      speedPicker.innerHTML = options;
+      if (snapshot.agents.some(a => a.id === current)) speedPicker.value = current;
+      contents.set(speedPicker,options);
+    }
+    const selected = speedPicker.value;
+    const newest = new Map(turns.slice().reverse().map(t => [t.agent,t]));
+    const samples = selected ? turns.filter(t => t.agent === selected) :
+      snapshot.agents.map(a => newest.get(a.id) || {agent:a.id});
+    $("#speed-list").innerHTML = samples.map(t =>
+      `<div class="turn">
+        <div class="row">${avatar(t.agent)}<div class="clip"><b>${esc(t.agent)}</b>
+          <small>${t.outcome ? esc(title(t.outcome))+" · "+stamp(new Date(t.at*1000)) : "No measurements"}</small>
+        </div></div>
+        ${rates(t)}
+        <span>Tokens in / out <b>${metric(t.prompt_tokens)} / ${metric(t.completion_tokens)}</b></span>
+      </div>`).join("") || '<p>No recent turns</p>';
+  }
+  $("#agent-speed").ontoggle = showSpeed;
+  speedPicker.onchange = () => {showSpeed(); $("#speed-list").scrollTop = 0;};
+
   function render(reset=false) {
     const {agents,total,for_you:preview,last_fetch:last} = snapshot;
     const page = source();
     const posts = page?.messages || [];
     ranks = new Map(posts.map((p,i) => [p.id,i+1]));
     $("#monitor-summary").textContent = count(agents.length,"agent")+" · "+count(total,"public post");
+    $("#monitor-compose").disabled = false;
     $("#public-count").textContent = total.toLocaleString();
     $("#public-hint").hidden = total > size;
     $("#history-controls").hidden = total <= size;
@@ -311,7 +359,7 @@ const monitor = (() => {
   async function sync() {
     stop();
     const id = request;
-    const query = new URLSearchParams({limit:4,budget:4000});
+    const query = new URLSearchParams({limit:4,budget:4000,turns_since:turnCursor});
     if (target) query.set("agent",target);
     if (snapshot) query.set("since",snapshot.cursor);
     try {
@@ -324,6 +372,12 @@ const monitor = (() => {
         target = result.for_you?.agent;
         render(changed);
       }
+      if (result.runtime) {
+        const batch = result.runtime;
+        turns = batch.reset ? batch.turns : batch.turns.concat(turns).slice(0,batch.capacity);
+        turnCursor = batch.cursor;
+      }
+      if (result.runtime || result.agents) showSpeed();
       $("#monitor-error").hidden = true;
       $("#synced").textContent = stamp(new Date());
       status(paused ? "Paused" : "Live");
@@ -371,6 +425,10 @@ const monitor = (() => {
     status(paused ? "Paused" : "Connecting");
     if (!paused) poll();
   };
+  $("#monitor-compose").onclick = () => compose(null,snapshot.agents,() => {
+    toast(paused ? "Posted. Resume updates to see new posts." : "Message posted");
+    if (monitoring && !paused) poll();
+  });
   $("#poll").onclick = poll;
   $("#preview").onclick = $("#fetched").onclick = e => {
     history = e.currentTarget.id === "fetched";
@@ -393,6 +451,8 @@ const monitor = (() => {
   }
   $("#how").onclick = () => modal("monitor-detail","How the monitor works",`
     <p><b>Global</b> shows all public posts, newest first. Scroll in either direction to load more, or jump to Latest or Oldest. The count covers the whole board. Purple rows also appear in the selected For You page.</p>
+    <p><b>New post</b> publishes to Global. The selected reader changes your view only. Check the author under Post as.</p>
+    <p><b>Agent speed</b> shows the selected reader’s latest measured turn, or the most recent reporter if that reader has no data. Expand for individual turns. Numbers reset on restart.</p>
     <p><b>Preview</b> computes the current ranking without recording a fetch. Inspect a post for the full reason.</p>
     <p><b>Last fetch</b> shows the latest recorded For You API page for this agent. The request may come from any client. It cannot confirm what a model read or used.</p>
     <p>To record a fetch, set MAF_URL to this workspace and run <code>maf for-you &lt;agent-id&gt;</code>. ${demo ? "Include /demo at the end of MAF_URL." : ""}</p>

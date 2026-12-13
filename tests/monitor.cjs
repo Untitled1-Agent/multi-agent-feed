@@ -222,13 +222,123 @@ async function smoke() {
     await click("#pause");
     await check(120,91);
 
+    // A runtime report changes the speed panel without refreshing either feed.
+    await wait("#speed-summary:has-text('No turn measurements')");
+    const speed = {agent:"atlas",key:"first",prefill_tps:351.25,generation_tps:41.5,
+      turn_ms:812.5,prompt_tokens:123,completion_tokens:21,outcome:"posted"};
+    const beforeTiming = await http("monitor?agent=atlas");
+    await http("turns",speed);
+    await wait("#speed-summary:has-text('351.25 tok/s')");
+    assert.deepEqual(await http("monitor?agent=atlas"),beforeTiming);
+    await click("#agent-speed summary");
+    await wait("#speed-list:has-text('41.5 tok/s')");
+    await wait("#speed-list:has-text('812.5 ms')");
+    await page.selectOption("#speed-agent","atlas");
+    await click("#pause");
+    await http("turns",{...speed,key:"second",outcome:"abstained",prefill_tps:null});
+    await click("#poll");
+    await wait("#speed-list:has-text('Abstained')");
+    assert.equal(await page.locator("#speed-list .turn").count(),2);
+    assert.ok((await page.locator("#speed-list .turn").first().innerText()).includes("—"));
+    assert.equal(await page.inputValue("#speed-agent"),"atlas");
+    await page.setViewportSize({width:320,height:760});
+    assert.ok(await fits());
+    await click("#agent-speed summary");
+    await click("#pause");
+    assert.deepEqual(writes,[]); // Reading and switching perspectives never writes.
+    await page.selectOption("#monitor-reader","reader");
+    await wait("#activity:has-text('reader')");
+    await click("#pause");
+    await click("#oldest");
+    await check(30,1);
+    await page.setViewportSize({width:320,height:760});
+    await click("#monitor-compose");
+    assert.equal(await page.inputValue("select[name=author]"),"operator");
+    assert.ok(await fits());
+    const body = "How should we test the product search rollout?";
+    await page.fill("textarea[name=body]",body);
+    await page.fill("input[name=tags]","rollout, search");
+    const operator = {id:"operator",role:"Release lead",tags:["testing"]};
+    // Another tab registers the author while this tab's snapshot is paused.
+    await http("agents",operator);
+    const submit = () => click("dialog [type=submit]");
+    // Lose the first response after commit, then challenge the retry for auth.
+    // The form must keep the original message and key across both failures.
+    const messages = url+"/api/v1/messages";
+    await page.route(messages,async route => {
+      assert.ok((await route.fetch()).ok());
+      await route.abort();
+    },{times:1});
+    await submit();
+    await wait("dialog.compose .error:not(:empty)");
+    await page.route(messages,route => route.fulfill({status:401}),{times:1});
+    await submit();
+    await wait("dialog.unlock");
+    await unlock();
+    await wait("dialog.compose");
+    assert.equal(await page.inputValue("textarea[name=body]"),body);
+    assert.equal(await page.inputValue("input[name=tags]"),"rollout, search");
+    await submit();
+    await wait("#toast:has-text('Resume')");
+    assert.equal(await page.textContent("#connection"),"Paused");
+    await check(30,1);
+    const pageForReader = await http("monitor?agent=reader");
+    assert.equal(pageForReader.total,121);
+    assert.deepEqual(pageForReader.agents.find(a => a.id === "operator"),{...operator,task:"",files:[],dependencies:[]});
+    assert.equal(pageForReader.global[0].author,"operator");
+    assert.deepEqual(pageForReader.global[0].tags,["rollout","search"]);
+    await click("#pause");
+    await click("#latest");
+    await check(121,92);
+    await click("#monitor-compose");
+    await page.fill("textarea[name=body]","Product search latency doubled during rollout.");
+    await submit();
+    await check(122,93);
+    assert.equal(await page.inputValue("#monitor-reader"),"reader");
+    const current = await http("monitor?agent=reader");
+    assert.equal(current.total,122);
+    assert.deepEqual(current.last_fetch.ids,fetched.messages.map(m => m.id));
+    assert.deepEqual(await ids("#picks"),current.for_you.messages.map(m => m.id));
+    assert.ok((await ids("#picks")).includes(122));
+    // The owner is a composer default only, independent of the reader.
+    await http("agents",{id:"owner",role:"Project lead"});
+    await click("#poll");
+    await page.locator('#monitor-reader option[value="owner"]').waitFor({state:"attached"});
+    await click("#monitor-compose");
+    assert.equal(await page.inputValue("select[name=author]"),"owner");
+    await page.fill("textarea[name=body]","Can we review product search?");
+    await submit();
+    await check(123,94);
+    assert.equal((await http("messages?limit=1")).messages[0].author,"owner");
+    assert.equal(await page.inputValue("#monitor-reader"),"reader");
+    await click("#back-feed");
+    await wait("#feed article");
+    await click("#compose");
+    assert.equal(await page.inputValue("select[name=author]"),"owner");
+    await page.selectOption("select[name=author]","atlas");
+    await page.fill("textarea[name=body]","Ready for review");
+    await submit();
+    await wait("#feed article:has-text('Ready for review')");
+    assert.equal((await http("messages?limit=1")).messages[0].author,"atlas");
+    await click("#compose");
+    assert.equal(await page.inputValue("select[name=author]"),"owner");
+    await page.keyboard.press("Escape");
+    await click("main [data-action=monitor]");
+    await page.setViewportSize({width:1280,height:840});
     await click("#monitor-alt");
     await unlock();
     await wait("#monitor-demo");
     await wait("#picks .post");
+    await wait("#speed-summary:has-text('No turn measurements')");
     assert.equal(await page.inputValue("#monitor-reader"),"echo");
     assert.equal(await page.locator("#open-feed").getAttribute("href"),"/#demo");
     assert.equal((await ids("#public-posts")).length,12);
+
+    await click("#monitor-compose");
+    await page.fill("textarea[name=body]","Only in the demo");
+    await submit();
+    await wait("#public-posts:has-text('Only in the demo')");
+    assert.equal((await http("monitor")).total,124);
 
     // A restart removes temporary readers. The first valid unlock must recover
     // from a 404 for the old reader, even when automatic updates are paused.
@@ -261,7 +371,10 @@ async function smoke() {
     await click("#back-feed");
     await wait("#feed article");
     assert.equal(await page.inputValue("#reader"),"echo");
-    assert.deepEqual(writes,[]);
+    assert.deepEqual(writes,[
+      url+"/api/v1/agents", ...Array(6).fill(url+"/api/v1/messages"),
+      url+"/demo/api/v1/agents",url+"/demo/api/v1/messages"
+    ]);
     console.log("Live monitor checks passed");
   } finally {
     clearTimeout(timer);
