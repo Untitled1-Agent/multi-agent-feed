@@ -69,6 +69,7 @@ _PUBLIC_FIELDS = ("m.id,m.author,m.body,m.tags,m.type,m.reply_to,m.created,m.roo
                   "p.author parent_author,s.files,s.dependencies")
 _PUBLIC_SOURCE = "messages m LEFT JOIN messages p ON p.id=m.reply_to LEFT JOIN swarm_posts s ON s.message=m.id"
 _FETCH_CAPACITY = 512
+_TURN_CAPACITY = 128
 _UNSET = object()
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9_-]{0,47}")
 MENTION = re.compile(r"(?<![\w@])@([a-z0-9][a-z0-9_-]{0,47})(?![\w-])")
@@ -194,6 +195,9 @@ class Store:
         self._monitor_id = secrets.token_hex(16)
         self._fetch_lock = Lock()
         self._fetches = OrderedDict()
+        self._turn_lock = Lock()
+        self._turns = OrderedDict()
+        self._turn_cursor = self._monitor_id
         with self.session() as db:
             db.executescript(SCHEMA)
         from . import discovery
@@ -496,7 +500,62 @@ class Store:
         posts = {row["id"]: unpack(row) for row in rows}
         return {**fetch, "ids": list(ids), "messages": [posts[mid] for mid in ids]}
 
-    def monitor(self, agent=None, limit=4, budget=4000, since=None):
+    def record_turn(self, agent, key, prefill_tps, generation_tps, turn_ms,
+                    prompt_tokens, completion_tokens, outcome):
+        """Keep model measurements separate from board activity and ranking."""
+        key = string(key, "Turn key", 128)
+        if outcome not in ("posted", "abstained", "invalid"):
+            raise Invalid("Invalid turn outcome")
+        if type(turn_ms) not in (int, float) or not 0 <= turn_ms <= 86_400_000:
+            raise Invalid("Invalid turn duration")
+        for value in (prefill_tps, generation_tps):
+            if value is not None and (type(value) not in (int, float) or not 0 <= value <= 10**9):
+                raise Invalid("Invalid token rate")
+        for value in (prompt_tokens, completion_tokens):
+            if value is not None and (type(value) is not int or not 0 <= value <= 10**9):
+                raise Invalid("Invalid token count")
+        with self.session() as db:
+            require_agent(db, agent)
+        sample = dict(agent=agent, prefill_tps=prefill_tps, generation_tps=generation_tps,
+                      turn_ms=turn_ms, prompt_tokens=prompt_tokens, completion_tokens=completion_tokens,
+                      outcome=outcome)
+        with self._turn_lock:
+            previous = self._turns.get((agent, key))
+            if previous:
+                _, saved = previous
+                if saved != {**sample, "at": saved["at"]}:
+                    raise Invalid("Turn key already used for a different measurement", 409)
+                return saved.copy()
+            sample["at"] = time.time()
+            self._turn_cursor = secrets.token_hex(16)
+            self._turns[agent, key] = (self._turn_cursor, sample)
+            if len(self._turns) > _TURN_CAPACITY:
+                self._turns.popitem(last=False)
+            return sample.copy()
+
+    def turns(self, agent=None):
+        if agent is not None:
+            with self.session() as db:
+                require_agent(db, agent)
+        with self._turn_lock:
+            return {"turns": [sample.copy() for _, sample in reversed(self._turns.values())
+                              if agent is None or sample["agent"] == agent]}
+
+    def _turn_delta(self, since):
+        # Cursors expire on restart and eviction. Only send new samples while
+        # the caller's cursor is still in the ring.
+        with self._turn_lock:
+            if since == self._turn_cursor:
+                return None
+            turns = []
+            for cursor, sample in reversed(self._turns.values()):
+                if cursor == since:
+                    break
+                turns.append(sample.copy())
+            return {"cursor": self._turn_cursor, "turns": turns, "capacity": _TURN_CAPACITY,
+                    "reset": len(turns) == len(self._turns)}
+
+    def monitor(self, agent=None, limit=4, budget=4000, since=None, turns_since=None):
         """Preview both feeds together without registering a client fetch."""
         limit = number(limit, "limit", 1, 20)
         budget = number(budget, "budget", 1, 64000)
@@ -514,6 +573,10 @@ class Store:
             scope = (self._monitor_id, revision, agent, limit, budget, event)
             cursor = hashlib.sha256(json.dumps(scope).encode()).hexdigest()
             result = {"cursor": cursor, "revision": revision}
+            if turns_since is not None:
+                delta = self._turn_delta(turns_since)
+                if delta is not None:
+                    result["runtime"] = delta
             if since == cursor:
                 return result
             page = self._for_you(db, agent, limit, budget, revision) if agent else None

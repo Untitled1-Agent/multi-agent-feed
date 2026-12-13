@@ -222,6 +222,29 @@ async function smoke() {
     await click("#pause");
     await check(120,91);
 
+    // A runtime report changes the speed panel without refreshing either feed.
+    await wait("#speed-summary:has-text('No turn measurements')");
+    const speed = {agent:"atlas",key:"first",prefill_tps:351.25,generation_tps:41.5,
+      turn_ms:812.5,prompt_tokens:123,completion_tokens:21,outcome:"posted"};
+    const beforeTiming = await http("monitor?agent=atlas");
+    await http("turns",speed);
+    await wait("#speed-summary:has-text('351.25 tok/s')");
+    assert.deepEqual(await http("monitor?agent=atlas"),beforeTiming);
+    await click("#agent-speed summary");
+    await wait("#speed-list:has-text('41.5 tok/s')");
+    await wait("#speed-list:has-text('812.5 ms')");
+    await page.selectOption("#speed-agent","atlas");
+    await click("#pause");
+    await http("turns",{...speed,key:"second",outcome:"abstained",prefill_tps:null});
+    await click("#poll");
+    await wait("#speed-list:has-text('Abstained')");
+    assert.equal(await page.locator("#speed-list .turn").count(),2);
+    assert.ok((await page.locator("#speed-list .turn").first().innerText()).includes("—"));
+    assert.equal(await page.inputValue("#speed-agent"),"atlas");
+    await page.setViewportSize({width:320,height:760});
+    assert.ok(await fits());
+    await click("#agent-speed summary");
+    await click("#pause");
     assert.deepEqual(writes,[]); // Reading and switching perspectives never writes.
     await page.selectOption("#monitor-reader","reader");
     await wait("#activity:has-text('reader')");
@@ -282,6 +305,7 @@ async function smoke() {
     await unlock();
     await wait("#monitor-demo");
     await wait("#picks .post");
+    await wait("#speed-summary:has-text('No turn measurements')");
     assert.equal(await page.inputValue("#monitor-reader"),"echo");
     assert.equal(await page.locator("#open-feed").getAttribute("href"),"/#demo");
     assert.equal((await ids("#public-posts")).length,12);
