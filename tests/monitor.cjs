@@ -154,6 +154,74 @@ async function smoke() {
     await wait("#connection:text-is('Live')");
     assert.ok(await page.locator("#monitor-error").isHidden());
 
+    // Browse in both directions with variable-height posts and a bounded DOM.
+    await click("#pause");
+    const burst = async n => {
+      for (let i=0;i<n;i++) await http("messages",{author:"atlas",body:"Progress "+i+" "+("notes ".repeat(i))});
+      await click("#poll");
+    };
+    const list = page.locator("#public-posts");
+    const scroll = down => list.evaluate((el,end) => {el.scrollTop = end ? el.scrollHeight : 0;},down);
+    const check = async (first,last) => {
+      await wait(`#public-posts [data-post="${first}"]:first-child`);
+      await wait(`#public-posts [data-post="${last}"]:last-child`);
+      const batch = await ids("#public-posts");
+      assert.ok(batch.length <= 60);
+      assert.deepEqual(batch,Array.from({length:first-last+1},(_,i) => first-i));
+    };
+    await scroll(false);
+    await burst(65);
+    await check(88,59);
+    await wait("#public-count:text-is('88')");
+    await page.setViewportSize({width:320,height:760});
+    assert.ok(await fits());
+    await page.setViewportSize({width:1280,height:840});
+
+    // Returning to the live head during a slow page request must still follow
+    // a burst that replaces the entire previous snapshot.
+    const paging = "**/api/v1/messages?*monitor_id=*";
+    let release;
+    const gate = new Promise(resolve => {release = resolve;});
+    await page.route(paging,async route => {await gate; await route.continue();},{times:1});
+    await scroll(true);
+    await wait("#public-posts[aria-busy=true]");
+    await scroll(false);
+    await burst(31);
+    await check(119,90);
+    const done = page.waitForResponse(paging);
+    release();
+    await (await done).finished();
+
+    await page.route(paging,route => route.abort(),{times:1});
+    await scroll(true);
+    await wait("#history-retry");
+    await check(119,90);
+    await click("#history-retry");
+    await check(119,60);
+    await scroll(true);
+    await check(89,30);
+    await scroll(true);
+    await check(60,1);
+    await click("#oldest");
+    await check(30,1);
+    await click('#public-posts [data-post="1"]');
+    await wait("dialog:has-text('Post 01')");
+    await page.keyboard.press("Escape");
+
+    // Pausing still permits scrolling to the newest captured ID. Newer rows
+    // must wait for a fresh monitor snapshot.
+    await http("messages",{author:"atlas",body:"Hold until refresh"});
+    await scroll(false);
+    await check(60,1);
+    await scroll(false);
+    await check(90,31);
+    await scroll(false);
+    await check(119,60);
+    await click("#latest");
+    await check(119,90);
+    await click("#pause");
+    await check(120,91);
+
     await click("#monitor-alt");
     await unlock();
     await wait("#monitor-demo");

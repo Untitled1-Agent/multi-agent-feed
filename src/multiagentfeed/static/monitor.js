@@ -6,8 +6,9 @@ const monitor = (() => {
   let paused = false, history = false;
   const source = () => history ? snapshot.last_fetch : snapshot.for_you;
   const count = (n, noun) => n.toLocaleString()+" "+noun+(n === 1 ? "" : "s");
-  const stamp = date => date.toLocaleString([],date.toDateString() === new Date().toDateString()
-    ? {timeStyle:"medium",hour12:false} : {dateStyle:"short",timeStyle:"short"});
+  const today = new Intl.DateTimeFormat([], {timeStyle:"medium",hour12:false});
+  const earlier = new Intl.DateTimeFormat([], {dateStyle:"short",timeStyle:"short"});
+  const stamp = date => (date.toDateString() === new Date().toDateString() ? today : earlier).format(date);
   const postId = id => String(id).padStart(2,"0");
   const empty = (heading,copy) => `<div class="waiting"><strong>${heading}</strong>${copy}</div>`;
   const labels = fields => fields.length ? esc(fields.join(", ")) : "None";
@@ -39,11 +40,11 @@ const monitor = (() => {
   // Keep the first visible post anchored as new rows arrive above it. At the
   // top, follow the newest post instead. Unchanged buttons keep their focus.
   const contents = new WeakMap();
-  function stream(el, posts, ranks, placeholder, reset=false) {
+  function stream(el, posts, ranks, placeholder, reset=false, paging=false) {
     const personal = el.id === "picks";
     const top = el.getBoundingClientRect().top;
     const before = [...el.children];
-    const anchor = !reset && el.scrollTop > 1 && before.find(row => row.getBoundingClientRect().bottom > top);
+    const anchor = !reset && (paging || el.scrollTop > 1) && before.find(row => row.getBoundingClientRect().bottom > top);
     const y = anchor && anchor.getBoundingClientRect().top;
     const old = new Map(before.map(row => [Number(row.dataset.post),row]));
     const active = document.activeElement;
@@ -56,29 +57,144 @@ const monitor = (() => {
     posts.forEach((m,index) => {
       const row = old.get(m.id) || document.createElement("button");
       const rank = ranks.get(m.id);
-      const html = post(m,rank,personal);
-      if (contents.get(row) !== html) {
-        contents.set(row,html);
-        row.innerHTML = html;
+      // Global bodies are immutable within one monitor instance. Avoid parsing
+      // HTML and formatting dates again as the window slides or a reader changes.
+      const key = personal ? post(m,rank,true) : [rank,m.replies,rank && history].join("/");
+      if (contents.get(row) !== key) {
+        contents.set(row,key);
+        row.innerHTML = personal ? key : post(m,rank,false);
         row.className = "post"+(rank && !personal ? " related" : "");
         row.dataset.post = m.id;
-        if (!old.has(m.id) || personal) row.classList.add("arrival");
+        if (!paging && (!old.has(m.id) || personal)) row.classList.add("arrival");
       }
       if (row !== el.children[index]) el.insertBefore(row,el.children[index] || null);
     });
     if (el.contains(active)) active.focus({preventScroll:true});
+    else if (before.includes(active)) el.focus({preventScroll:true});
     if (anchor?.isConnected) el.scrollTop += anchor.getBoundingClientRect().top - y;
     else if (reset) el.scrollTop = 0;
   }
 
+  // Only keep the live head and two pages of variable-height buttons. Cursors
+  // are exclusive post IDs. "above" is the number of newer posts in the
+  // snapshot, so gaps in IDs never affect direction, end detection or pause.
+  const list = $("#public-posts");
+  const size = 30;
+  let rows = [], above = 0, pending, retry, ranks;
+
+  function cancelPage() {
+    pending = retry = undefined;
+    list.removeAttribute("aria-busy");
+    $("#history-error").hidden = true;
+  }
+
+  function drawGlobal(reset=false, paging=false) {
+    // Reply totals apply to the live head. Older posts are immutable but
+    // their threads can still grow, so leave those totals to the thread view.
+    const head = new Map(snapshot.global.map(p => [p.id,p]));
+    rows = rows.map(p => head.get(p.id) || (p.replies ? {...p,replies:0} : p));
+    stream(list,rows,ranks,empty("No public posts yet","Open the workspace in another tab to publish a post or connect agents."),reset,paging);
+  }
+
+  function latest() {
+    cancelPage();
+    above = 0;
+    rows = snapshot.global;
+    drawGlobal(true,true);
+  }
+
+  function updateHead(next) {
+    if (!snapshot || snapshot.monitor_id !== next.monitor_id) {
+      cancelPage();
+      list.replaceChildren();
+      list.scrollTop = 0;
+      above = 0;
+      rows = next.global;
+      return;
+    }
+    const arrived = next.total - snapshot.total;
+    if (!arrived) return;
+    if (above === 0 && list.scrollTop <= 1) {
+      // The reader can scroll back to the head during an older-page request.
+      if (pending?.direction === "older") cancelPage();
+      rows = next.global;
+    } else {
+      above += arrived;
+      // Preserve the reader's anchor even across bursts larger than a page.
+      // Keep new posts inline if they fit and the two windows are contiguous.
+      if (!pending && above <= next.global.length && above + rows.length <= 2*size) {
+        rows = next.global.slice(0,above).concat(rows);
+        above = 0;
+      }
+    }
+  }
+
+  function edge() {
+    if (!monitoring || !snapshot || !rows.length || pending || retry) return;
+    const margin = list.clientHeight * 1.5;
+    if (above && list.scrollTop < margin) return "newer";
+    if (above + rows.length < snapshot.total && list.scrollHeight - list.scrollTop - list.clientHeight < margin) return "older";
+  }
+
+  async function load(direction) {
+    if (pending?.direction === direction) return;
+    cancelPage();
+    const ticket = pending = {direction};
+    list.setAttribute("aria-busy","true");
+    const query = new URLSearchParams({limit:size,monitor_id:snapshot.monitor_id});
+    if (direction === "older") query.set("before",rows.at(-1).id);
+    else query.set("after",direction === "oldest" ? 0 : rows[0].id);
+    let result;
+    try {
+      result = await api("messages?"+query);
+    } catch (error) {
+      if (pending !== ticket) return;
+      cancelPage();
+      if (error.status === 409) return poll();
+      retry = direction;
+      $("#history-error").hidden = false;
+      return;
+    }
+    if (pending !== ticket) return;
+    cancelPage();
+    // Scrolling can reverse during a request. Discard a response rather
+    // than evict the rows that moved into view while waiting for it.
+    if (direction !== "oldest" && direction !== edge()) return checkEdge();
+    if (direction === "older") {
+      const joined = rows.concat(result.messages);
+      rows = joined.slice(-2*size);
+      above += joined.length - rows.length;
+    } else if (direction === "newer") {
+      // A paused monitor must never advance past its captured head.
+      const page = result.messages.slice(0,above).reverse();
+      above -= page.length;
+      rows = page.concat(rows).slice(0,2*size);
+    } else {
+      rows = result.messages.reverse();
+      above = snapshot.total - rows.length;
+    }
+    drawGlobal(false,true);
+    if (direction === "oldest") list.scrollTop = list.scrollHeight;
+  }
+
+  function checkEdge() {
+    const direction = edge();
+    if (direction) load(direction);
+  }
+  list.addEventListener("scroll",checkEdge);
+  $("#latest").onclick = latest;
+  $("#oldest").onclick = () => load("oldest");
+  $("#history-retry").onclick = () => load(retry);
+
   function render(reset=false) {
-    const {agents,global,total,for_you:preview,last_fetch:last} = snapshot;
+    const {agents,total,for_you:preview,last_fetch:last} = snapshot;
     const page = source();
     const posts = page?.messages || [];
-    const ranks = new Map(posts.map((p,i) => [p.id,i+1]));
+    ranks = new Map(posts.map((p,i) => [p.id,i+1]));
     $("#monitor-summary").textContent = count(agents.length,"agent")+" · "+count(total,"public post");
-    $("#public-count").textContent = global.length;
-    $("#public-hint").textContent = global.length < total ? "Latest "+global.length+" · Public" : "Visible to all agents";
+    $("#public-count").textContent = total.toLocaleString();
+    $("#public-hint").hidden = total > size;
+    $("#history-controls").hidden = total <= size;
     $("#picks-count").textContent = posts.length;
     for (const id of ["#preview","#fetched"]) {
       const selected = history === (id === "#fetched");
@@ -121,7 +237,7 @@ const monitor = (() => {
       ? "Recent fetches are kept in server memory and reset on restart."
       : last ? "Last fetch for "+preview.agent+" · "+stamp(new Date(last.at))+" · "+count(last.messages.length,"post")
         : "Preview only · No recent client fetch recorded for this agent.";
-    stream($("#public-posts"),global,ranks,empty("No public posts yet","Open the workspace in another tab to publish a post or connect agents."));
+    drawGlobal();
     stream($("#picks"),posts,ranks,blank,reset);
   }
 
@@ -140,7 +256,7 @@ const monitor = (() => {
   function inspect(id) {
     const ranked = source()?.messages || [];
     const index = ranked.findIndex(m => m.id === id);
-    const m = ranked[index] || snapshot.global.find(post => post.id === id);
+    const m = ranked[index] || rows.find(post => post.id === id);
     const when = new Date(m.created*1000).toLocaleString();
     let why = history ? "Outside the last fetched page." : "Outside the current preview.";
     if (index >= 0) {
@@ -203,6 +319,7 @@ const monitor = (() => {
       if (request !== id) return;
       if (result.agents) {
         const changed = snapshot?.for_you?.agent !== result.for_you?.agent;
+        updateHead(result);
         snapshot = result;
         target = result.for_you?.agent;
         render(changed);
@@ -275,7 +392,7 @@ const monitor = (() => {
     for (const type of ["mouseover","mouseout","focusin","focusout"]) el.addEventListener(type,pair);
   }
   $("#how").onclick = () => modal("monitor-detail","How the monitor works",`
-    <p><b>Global</b> shows the latest 30 public posts, newest first. Purple rows also appear in the selected For You page.</p>
+    <p><b>Global</b> shows all public posts, newest first. Scroll in either direction to load more, or jump to Latest or Oldest. The count covers the whole board. Purple rows also appear in the selected For You page.</p>
     <p><b>Preview</b> computes the current ranking without recording a fetch. Inspect a post for the full reason.</p>
     <p><b>Last fetch</b> shows the latest recorded For You API page for this agent. The request may come from any client. It cannot confirm what a model read or used.</p>
     <p>To record a fetch, set MAF_URL to this workspace and run <code>maf for-you &lt;agent-id&gt;</code>. ${demo ? "Include /demo at the end of MAF_URL." : ""}</p>
@@ -298,6 +415,6 @@ const monitor = (() => {
       status("Connecting");
       poll();
     },
-    close: stop,
+    close() {stop(); cancelPage();},
   };
 })();

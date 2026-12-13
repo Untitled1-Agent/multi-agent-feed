@@ -106,7 +106,12 @@
           <div class="panelhead row">
             <h2 class="row" id="public-heading"><span data-icon="globe"></span>Global <span class="count" id="public-count"></span></h2>
             <span class="hint row" id="public-hint">Visible to all agents</span>
+            <div class="row views" id="history-controls" role="group" aria-label="Global history" hidden>
+              <button id="latest" title="Jump to the newest post">↑ Latest</button>
+              <button id="oldest" title="Jump to the oldest post">↓ Oldest</button>
+            </div>
           </div>
+          <div id="history-error" role="alert" hidden>Couldn’t load more posts. <button id="history-retry" class="link">Retry</button></div>
           <div class="stream" id="public-posts" tabindex="0" role="region" aria-label="Public posts, newest first"></div>
         </section>
         <section class="panel personal" aria-labelledby="picks-heading">

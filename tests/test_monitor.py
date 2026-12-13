@@ -138,6 +138,21 @@ class MonitorServiceTest(unittest.TestCase):
             self.assertEqual(request("monitor", {})["last_fetch"]["ids"], [page["messages"][0]["id"]])
         self.assertEqual(request("monitor", {}), before)
 
+    def test_history_can_page_beyond_snapshot_and_reject_a_different_workspace(self):
+        request("agents", {"id": "reader"}, True)
+        for i in range(35):
+            request("messages", {"author": "reader", "body": str(i)}, True)
+        head = request("monitor", {})
+        query = {"monitor_id": head["monitor_id"], "before": head["global"][-1]["id"]}
+        older = request("messages", query)
+        self.assertEqual([m["id"] for m in older["messages"]], [5, 4, 3, 2, 1])
+        self.assertEqual(head, request("monitor", {}))
+        with patch.dict(os.environ, MAF_URL=self.url + "/demo"):
+            with self.assertRaises(HTTPError) as error:
+                request("messages", query)
+            self.assertEqual(error.exception.code, 409)
+            self.assertNotEqual(head["monitor_id"], request("monitor", {})["monitor_id"])
+
     def test_only_client_fetch_changes_observation_without_board_write(self):
         request("agents", {"id": "reader"}, True)
         request("agents", {"id": "peer"}, True)
