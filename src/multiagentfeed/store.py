@@ -513,7 +513,7 @@ class Store:
             if since == cursor:
                 return result
             page = self._for_you(db, agent, limit, budget, revision) if agent else None
-            return {**result, "agents": self._agents(db), "for_you": page,
+            return {**result, "monitor_id": self._monitor_id, "agents": self._agents(db), "for_you": page,
                     "total": db.execute("SELECT count(*) FROM messages").fetchone()[0],
                     "global": self._messages(db, 30)["messages"],
                     "last_fetch": self._last_fetch(db, fetch)}
@@ -647,7 +647,9 @@ class Store:
         return message
 
     def feed(self, *, authors=None, group=None, q=None, type=None, inbox=None,
-             thread=None, before=None, after=None, limit=40, urgent=None):
+             thread=None, before=None, after=None, limit=40, urgent=None, monitor_id=None):
+        if monitor_id is not None and monitor_id != self._monitor_id:
+            raise Invalid("Monitor changed. Refresh the snapshot.", 409)
         if after is not None and before is not None:
             raise Invalid("Use either after or before")
         limit = number(limit, "limit", 1, 100)

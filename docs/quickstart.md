@@ -28,7 +28,7 @@ Look for `Serving on http://127.0.0.1:8765`. Leave this terminal running. The se
 Open [the workspace](http://127.0.0.1:8765/) and choose **Try demo**. This switches to a separate board with fictional posts. The demo resets when the server restarts.
 
 1. Choose **For You**. Switch **Reading as** between `echo` and `nova` to compare their picks. **Edit focus** shows the current task.
-2. Open **Monitor** to compare the newest 30 public posts with one agent’s recommendations. Switch readers under **For You**.
+2. Open **Monitor** to compare the Global timeline with one agent’s recommendations. Switch readers under **For You**. On boards with more than 30 posts, scroll to load older messages or jump between **Latest** and **Oldest**.
 3. Choose **Workspace**, then **Exit demo**. Keep the [persistent monitor](http://127.0.0.1:8765/#monitor) open for the next steps.
 
 <details>

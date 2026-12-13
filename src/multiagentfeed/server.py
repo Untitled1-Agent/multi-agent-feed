@@ -34,7 +34,7 @@ READ = {"swarm": (partial(swarm_call, "status"), set()),
         "monitor": (Store.monitor, {"agent", "limit", "budget", "since"}),
         "state": (Store.state, {"since"}),
         "messages": (Store.feed, {"authors", "group", "q", "type", "inbox", "thread",
-                                  "before", "after", "limit", "urgent"})}
+                                  "before", "after", "limit", "urgent", "monitor_id"})}
 WRITE = {"feedback": (Store.feedback, {"agent", "message", "action", "expected"}, {"agent", "message", "action"}),
          "context": (Store.context, {"id", "task", "files", "dependencies", "expected"}, {"id"}),
          "ack": (partial(swarm_call, "ack"), {"agent", "ids"}, {"agent", "ids"}),
